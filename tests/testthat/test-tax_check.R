@@ -13,7 +13,6 @@ test_that("basic behaviour works", {
   expect_equal(
     tax_check(dat),
     data.frame(
-      group = c("F", "J"),
       greater = c("Facsimilu", "Joebloggsia"),
       lesser = c("Facsimilus", "Joebloggia"),
       count_greater = c(2, 1),
@@ -27,12 +26,11 @@ test_that("basic behaviour works", {
   )
   expect_equal(nrow(x), 1)
   expect_equal(attr(x, "non_letter_name"), "Automaton2")
-  expect_null(attr(x, "non_letter_group"))
 
   # input checks
   expect_snapshot(tax_check(data.frame()), error = TRUE)
   expect_snapshot(tax_check(1), error = TRUE)
-  expect_snapshot(tax_check(data.frame(genus = c(NA, ""))), error = TRUE)
+  expect_equal(nrow(tax_check(data.frame(genus = c(NA, "")))), 0)
 })
 
 test_that("piping and not piping the first argument give the same result", {
@@ -49,7 +47,7 @@ test_that("tax_check errors with unnamed args", {
   expect_snapshot(tax_check(dat, "genus"), error = TRUE)
   expect_snapshot(tax_check(data = dat, "genus"), error = TRUE)
   expect_snapshot(tax_check(dat, "genus", NULL), error = TRUE)
-  expect_snapshot(tax_check(dat, "genus", group = NULL), error = TRUE)
+  expect_snapshot(tax_check(dat, "genus", dis = 0.1), error = TRUE)
 })
 
 test_that("arg 'name' works", {
@@ -71,7 +69,6 @@ test_that("arg 'name' works", {
   expect_equal(
     tax_check(dat, name = "foo"),
     data.frame(
-      group = c("F", "J"),
       greater = c("Facsimilu", "Joebloggsia"),
       lesser = c("Facsimilus", "Joebloggia"),
       count_greater = c(2, 1),
@@ -87,7 +84,7 @@ test_that("arg 'name' works", {
   expect_snapshot(tax_check(dat, name = ""), error = TRUE)
 })
 
-test_that("arg 'group' works", {
+test_that("works with group_apply()", {
   dat <- data.frame(
     family = c(
       "Foo",
@@ -105,37 +102,30 @@ test_that("arg 'group' works", {
     )
   )
 
-  # Without "group", we would have two groups "F" and "J"
+  # Without grouping, "Joebloggsia" and "Joebloggia" would be reported
   expect_equal(
-    tax_check(dat, group = "family"),
+    group_apply(dat, group = "family", fun = tax_check),
     data.frame(
-      group = "Examplidae",
-      greater = "Facsimilu",
-      lesser = "Facsimilus",
-      count_greater = 2L,
-      count_lesser = 1L
+      greater = "Facsimilus",
+      lesser = "Facsimilu",
+      count_greater = 1L,
+      count_lesser = 1L,
+      family = "Examplidae"
     )
   )
 
   # Capture warning on non-letter characters
   expect_snapshot(
-    x <- tax_check(
+    x <- group_apply(
       data.frame(
-        genus = c("Automaton", "Automaton"),
-        family = c("Foo", "Examplidae2")
+        genus = c("Automaton", "Automaton2"),
+        family = c("Foo", "Examplidae")
       ),
-      group = "family"
+      group = "family",
+      fun = tax_check
     )
   )
-  expect_equal(nrow(x), 0)
-  expect_equal(attr(x, "non_letter_group"), "Examplidae2")
-  expect_null(attr(x, "non_letter_name"))
-
-  # input checks
-  expect_snapshot(tax_check(dat, group = "nonexistent"), error = TRUE)
-  expect_snapshot(tax_check(dat, group = 1), error = TRUE)
-  expect_snapshot(tax_check(dat, group = character(0)), error = TRUE)
-  expect_snapshot(tax_check(dat, group = ""), error = TRUE)
+  expect_null(x)
 })
 
 test_that("arg 'dis' works", {
@@ -154,7 +144,6 @@ test_that("arg 'dis' works", {
   expect_equal(
     tax_check(dat, dis = 0.5),
     data.frame(
-      group = c("F", "F", "F", "J"),
       greater = c("Facsimilu", "Facsimilus", "Facsimilus", "Joebloggsia"),
       lesser = c("Facstlwe", "Facsimilu", "Facstlwe", "Joebloggia"),
       count_greater = 1L,
@@ -185,7 +174,6 @@ test_that("arg 'start' works", {
   expect_equal(
     tax_check(dat),
     data.frame(
-      group = "K",
       greater = "Kunlungoides sp",
       lesser = "Kunmungoides sp",
       count_greater = 1L,
@@ -198,7 +186,6 @@ test_that("arg 'start' works", {
   expect_equal(
     tax_check(dat, start = 4),
     data.frame(
-      group = character(0),
       greater = character(0),
       lesser = character(0),
       count_greater = integer(0),
