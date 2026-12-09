@@ -67,6 +67,7 @@ Suggests:
     paleotree,
     phytools,
     rmarkdown,
+    rnaturalearthdata,
     testthat (>= 3.0.0),
     vcr,
     vdiffr (>= 1.0.0)
@@ -78,4 +79,4 @@ URL: https://palaeoverse.palaeoverse.org,
      https://github.com/palaeoverse/palaeoverse,
      https://palaeoverse.org
 BugReports: https://github.com/palaeoverse/palaeoverse/issues
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1
