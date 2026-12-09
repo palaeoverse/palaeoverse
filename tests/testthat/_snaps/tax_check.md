@@ -23,14 +23,6 @@
       Error in `tax_check()`:
       ! `data` must be of class <data.frame>, not the number 1.
 
----
-
-    Code
-      tax_check(data.frame(genus = c(NA, "")))
-    Condition
-      Error in `tax_check()`:
-      ! Column "genus" in `data` must have at least one entry that is not NA or empty.
-
 # tax_check errors with unnamed args
 
     Code
@@ -61,7 +53,7 @@
 ---
 
     Code
-      tax_check(dat, "genus", group = NULL)
+      tax_check(dat, "genus", dis = 0.1)
     Condition
       Error in `tax_check()`:
       ! All arguments must be named (except for `data`).
@@ -115,47 +107,15 @@
       Error in `tax_check()`:
       ! Column "" not found in `data`.
 
-# arg 'group' works
+# works with group_apply()
 
     Code
-      x <- tax_check(data.frame(genus = c("Automaton", "Automaton"), family = c("Foo",
-        "Examplidae2")), group = "family")
+      x <- group_apply(data.frame(genus = c("Automaton", "Automaton2"), family = c(
+        "Foo", "Examplidae")), group = "family", fun = tax_check)
     Condition
       Warning:
-      Some groups had non-letter characters.
-      i See which ones with `attr(<output>, "non_letter_group")`.
-
----
-
-    Code
-      tax_check(dat, group = "nonexistent")
-    Condition
-      Error in `tax_check()`:
-      ! Column "nonexistent" not found in `data`.
-
----
-
-    Code
-      tax_check(dat, group = 1)
-    Condition
-      Error in `tax_check()`:
-      ! `group` must be a single string, not the number 1.
-
----
-
-    Code
-      tax_check(dat, group = character(0))
-    Condition
-      Error in `tax_check()`:
-      ! `group` must be a single string, not an empty character vector.
-
----
-
-    Code
-      tax_check(dat, group = "")
-    Condition
-      Error in `tax_check()`:
-      ! Column "" not found in `data`.
+      Some names had non-letter characters.
+      i See which ones with `attr(<output>, "non_letter_name")`.
 
 # arg 'dis' works
 

@@ -4,22 +4,15 @@
 \alias{tax_check}
 \title{Taxonomic spell check}
 \usage{
-tax_check(data, name = "genus", group = NULL, dis = 0.05, start = 1)
+tax_check(data, name = "genus", dis = 0.05, start = 1)
 }
 \arguments{
-\item{data}{\code{data.frame}. A dataframe with named columns containing
-taxon names (e.g. "species", "genus"). An optional column
-containing the groups (e.g. "family", "order") which taxon names
-belong to may also be provided (see \code{group} for details).
-NA values or empty strings in the name and group columns (i.e. "" and " ")
-are ignored.}
+\item{data}{\code{data.frame}. A dataframe with a named column containing
+taxon names (e.g. "species", "genus"). NA values or empty strings in this
+column (i.e. "" and " ") are ignored.}
 
 \item{name}{\code{character}. The column name of the taxon names you wish
 to check (e.g. "genus").}
-
-\item{group}{\code{character}. The column name of the higher taxonomic
-assignments in \code{data} you wish to group by. If \code{NULL} (default), name
-comparison will be conducted within alphabetical groups.}
 
 \item{dis}{\code{numeric}. The dissimilarity threshold: a value greater than
 0 (completely dissimilar), and less than 1 (completely similar).
@@ -36,35 +29,25 @@ the first letter of synonyms must match).}
 A \code{data.frame} with each row reporting a pair of potential synonyms
 (this \code{data.frame} can have zero rows) with the following columns:
 \itemize{
-\item \code{"group"} contains the grouping variable in which they occur (alphabetical groupings
-if \code{group} is not provided).
 \item \code{"greater"} contains the most common synonym in each pair.
 \item \code{"lesser"} contains the least common synonym in each pair.
 \item \code{"count_greater"} and \code{"count_lesser"} contain the respective counts of each
 synonym in a pair.
 }
 
-This \code{data.frame} may also have the following attributes if non-letter names and/or groups are detected:
-\itemize{
-\item \code{non_letter_name} is a vector of taxon names which contain non-letter characters,
-or \code{NULL} if none were detected.
-\item \code{non_letter_group} is a vector of taxon groups which contain non-letter characters, or
-\code{NULL} if none were detected.
-}
+This \code{data.frame} may also have the attribute \code{non_letter_name}, a vector of
+taxon names which contain non-letter characters, if any were detected.
 }
 \description{
 A function to check for and count potential spelling variations of the same
-taxon. Spelling variations are checked within alphabetical groups (default),
-or within higher taxonomic groups if provided.
+taxon. To check them within higher taxonomic groups (e.g. "family"), use
+\code{\link[=group_apply]{group_apply()}} (see examples).
 }
 \details{
-When higher taxonomy is provided, but some entries are missing,
-comparisons will still be made within alphabetical groups of taxa which lack
-higher taxonomic affiliations. The function also performs a check for
-non-letter characters which are not expected to be present in
-correctly-formatted taxon names. Names and groups that contain non-letter
-characters can be found with \verb{attr(<output>, "non_letter_name")} and
-\verb{attr(<output>, "non_letter_group")} respectively.
+The function also performs a check for non-letter characters which
+are not expected to be present in correctly-formatted taxon names. Names that
+contain non-letter characters can be found with
+\verb{attr(<output>, "non_letter_name")}.
 
 Comparisons are performed using the Jaro dissimilarity metric via
 \code{\link[stringdist:stringdistmatrix]{stringdist::stringdistmatrix()}}.
@@ -97,10 +80,10 @@ Lewis A. Jones, Kilian Eichenseer & Christopher D. Dean
 \dontrun{
 # load occurrence data
 data("tetrapods")
-# Check taxon names alphabetically
+# Check all taxon names
 ex1 <- tax_check(data = tetrapods, name = "genus", dis = 0.1)
-# Check taxon names by group
-ex2 <- tax_check(data = tetrapods, name = "genus",
-                 group = "family", dis = 0.1)
+# Check taxon names by family
+ex2 <- group_apply(tetrapods, group = "family", fun = tax_check,
+                   name = "genus", dis = 0.1)
 }
 }
