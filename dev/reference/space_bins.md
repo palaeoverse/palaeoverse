@@ -143,7 +143,7 @@ space_bins(resolution = 1)
 #> ℹ Average spacing between adjacent cells: 725.17 km.
 #> ℹ Average cell area: 609,788.4 sq. km.
 #> Geometry set for 842 features 
-#> Geometry type: eoverse_space_bins
+#> Geometry type: POLYGON
 #> Dimension:     XY
 #> Bounding box:  xmin: -179.7613 ymin: -87.80824 xmax: 179.9534 ymax: 87.82362
 #> Geodetic CRS:  WGS 84
@@ -159,7 +159,7 @@ space_bins(spacing = 1000)
 #> ℹ Average spacing between adjacent cells: 725.17 km.
 #> ℹ Average cell area: 609,788.4 sq. km.
 #> Geometry set for 842 features 
-#> Geometry type: eoverse_space_bins
+#> Geometry type: POLYGON
 #> Dimension:     XY
 #> Bounding box:  xmin: -179.7613 ymin: -87.80824 xmax: 179.9534 ymax: 87.82362
 #> Geodetic CRS:  WGS 84
@@ -175,7 +175,7 @@ space_bins(area = 100000)
 #> ℹ Average spacing between adjacent cells: 274.09 km.
 #> ℹ Average cell area: 86,801.78 sq. km.
 #> Geometry set for 5882 features 
-#> Geometry type: eoverse_space_bins
+#> Geometry type: POLYGON
 #> Dimension:     XY
 #> Bounding box:  xmin: -179.9789 ymin: -89.07415 xmax: 179.9829 ymax: 89.07415
 #> Geodetic CRS:  WGS 84
