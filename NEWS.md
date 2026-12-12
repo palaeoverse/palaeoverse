@@ -31,6 +31,9 @@ guidance to update existing code.
 
 * `tax_check()` now errors if `start = NULL` (#336).
 
+* `tax_certainty()` now handles data frames with zero or one row correctly
+  (@chenyangsu, #396).
+
 # palaeoverse 1.5.0
 
 ## New features
