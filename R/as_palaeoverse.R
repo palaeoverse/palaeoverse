@@ -38,7 +38,8 @@
 #'
 #' @section Templates:
 #' We provide pre-filled templates for common data sources. You can use these templates in your
-#' code but you should ensure that they match your data.
+#' code but you should ensure that they match your data. Feel free to open an issue at
+#' <https://github.com/palaeoverse/palaeoverse/issues> to suggest additional templates.
 #'
 #' **Paleobiology Database (PBDB)**
 #'
@@ -51,6 +52,7 @@
 #' ```r
 #' as_palaeoverse(data, lat = "decimalLatitude", lng = "decimalLongitude")
 #' ```
+#'
 #'
 #' @export
 #'

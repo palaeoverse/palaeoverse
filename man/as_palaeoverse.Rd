@@ -48,7 +48,8 @@ the other \code{palaeoverse} functions.
 \section{Templates}{
 
 We provide pre-filled templates for common data sources. You can use these templates in your
-code but you should ensure that they match your data.
+code but you should ensure that they match your data. Feel free to open an issue at
+\url{https://github.com/palaeoverse/palaeoverse/issues} to suggest additional templates.
 
 \strong{Paleobiology Database (PBDB)}
 
