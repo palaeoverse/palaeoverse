@@ -58,6 +58,20 @@
         * lat: "lat"
         * lng: "lng"
 
+# as_palaeoverse() informs about overwritten attributes
+
+    Code
+      dat2 <- as_palaeoverse(dat, lat = "lat2", lng = "lng")
+    Message
+      i Overwriting attribute set in a previous `as_palaeoverse()` call: `lat`.
+
+---
+
+    Code
+      dat2 <- as_palaeoverse(dat, lat = "lat2", lng = "lng2")
+    Message
+      i Overwriting attributes set in a previous `as_palaeoverse()` call: `lat` and `lng`.
+
 # args must be named
 
     Code

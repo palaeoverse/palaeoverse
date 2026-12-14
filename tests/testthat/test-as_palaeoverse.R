@@ -31,7 +31,10 @@ test_that("calling as_palaeoverse() several times works", {
   dat <- as_palaeoverse(dat, lat = "lat", lng = "lng")
 
   names(dat) <- c("lat2", "lon2")
-  dat <- as_palaeoverse(dat, lat = "lat2", lng = "lon2")
+  expect_message(
+    dat <- as_palaeoverse(dat, lat = "lat2", lng = "lon2"),
+    "Overwriting attributes"
+  )
 
   # jarl-ignore expect_s3_class: we want to test that "palaeoverse_data" is not
   # duplicated, which wouldn't be possible with expect_s3_class().
@@ -67,9 +70,35 @@ test_that("consecutive as_palaeoverse() work correctly", {
 
   # Can overwrite an attribute previously set
   names(dat)[names(dat) == "lat"] <- "my_lat"
-  dat <- as_palaeoverse(dat, lat = "my_lat", lng = "long")
+  expect_message(
+    dat <- as_palaeoverse(dat, lat = "my_lat", lng = "long"),
+    "Overwriting attribute"
+  )
   expect_equal(attr(dat, "palaeoverse_lat"), "my_lat")
   expect_equal(attr(dat, "palaeoverse_lng"), "long")
+})
+
+test_that("as_palaeoverse() informs about overwritten attributes", {
+  dat <- data.frame(lat = 1, lng = 2, lat2 = 3, lng2 = 4)
+  dat <- as_palaeoverse(dat, lat = "lat", lng = "lng")
+
+  # Only changed values are reported
+  expect_snapshot(dat2 <- as_palaeoverse(dat, lat = "lat2", lng = "lng"))
+  expect_equal(attr(dat2, "palaeoverse_lat"), "lat2")
+  expect_equal(attr(dat2, "palaeoverse_lng"), "lng")
+
+  expect_snapshot(dat2 <- as_palaeoverse(dat, lat = "lat2", lng = "lng2"))
+  expect_equal(attr(dat2, "palaeoverse_lat"), "lat2")
+  expect_equal(attr(dat2, "palaeoverse_lng"), "lng2")
+
+  # Attributes not passed in the new call are kept
+  expect_silent(dat2 <- as_palaeoverse(dat, lat = "lat"))
+  expect_equal(attr(dat2, "palaeoverse_lng"), "lng")
+
+  # Setting an attribute for the first time or with the same value is silent
+  dat <- data.frame(lat = 1, lng = 2)
+  dat <- as_palaeoverse(dat, lat = "lat")
+  expect_silent(as_palaeoverse(dat, lat = "lat", lng = "lng"))
 })
 
 test_that("args must be named", {

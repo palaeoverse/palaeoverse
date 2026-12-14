@@ -76,10 +76,23 @@ as_palaeoverse <- function(data, lat, lng) {
   # Automatically loop through all arguments except for "data".
   args_attributes <- names(match.call())
   args_attributes <- args_attributes[!args_attributes %in% c("", "data")]
+  overwritten <- character(0)
   for (arg in args_attributes) {
     value <- get(arg)
     check_column_presence(data, value, arg = arg)
-    attr(data, paste0("palaeoverse_", arg)) <- value
+    attr_name <- paste0("palaeoverse_", arg)
+    old_value <- attr(data, attr_name)
+    if (!is.null(old_value) && !identical(old_value, value)) {
+      overwritten <- c(overwritten, arg)
+    }
+    attr(data, attr_name) <- value
+  }
+  if (length(overwritten) > 0) {
+    cli::cli_inform(
+      c(
+        "i" = "Overwriting attribute{?s} set in a previous {.fn as_palaeoverse} call: {.arg {overwritten}}."
+      )
+    )
   }
 
   # We don't accumulate "palaeoverse_data" classes.
