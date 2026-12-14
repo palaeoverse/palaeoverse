@@ -70,7 +70,7 @@ names(dat)[names(dat) == "lat"] <- "my_lat"
 # We can store this information as an attribute with as_palaeoverse()
 dat <- as_palaeoverse(dat, lat = "my_lat", lng = "lng")
 
-# Other palaeoverse functions that have a "lat" argument will automatically use
+# Other palaeoverse functions that have a "lat" argument will now automatically use
 # this information (unless another value is explicitly passed in the call)
 bins <- lat_bins_degrees(size = 10)
 bin_lat(data = dat, bins = bins)
