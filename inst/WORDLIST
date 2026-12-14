@@ -41,6 +41,7 @@ Mannion
 Merdith
 Myr
 ORCID
+Okabe
 Oligocene
 Ornithomimus
 Ornithominus
@@ -72,16 +73,17 @@ Uber's
 Uhen
 Zahirovic
 Zenodo
+Zulip
 abbr
 aff
 allcontributors
+antimeridian
 az
 behavior
 bg
 butitsuremakesthingseasiertoread
 center
 centered
-cex
 cf
 cfr
 codecov
@@ -105,7 +107,6 @@ exuviae
 fam
 gcd
 georeferenced
-grid’
 hackiness
 inc
 incerta
@@ -119,8 +120,6 @@ labeled
 lat
 lintr
 lng
-lty
-lwd
 myr
 nomina
 occ
@@ -134,7 +133,6 @@ palaeorotation
 palaeoverse's
 paleobiology
 paleogeographic
-pch
 phylo
 pmag
 problematica
@@ -154,7 +152,5 @@ th
 tibble
 tidyverse
 ultrametric
-xlab
-ylab
 youtube
 zenodo
