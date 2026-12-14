@@ -29,7 +29,8 @@ Authors@R: c(
     person(given = "Erin M.", family = "Dillon", email = "emdillon23@gmail.com",
       role = c("ctb"), comment = c(ORCID = "0000-0003-0249-027X")),
     person(given = "A. Alessandro", family = "Chiarenza", email = "a.chiarenza15@gmail.com",
-      role = c("ctb"), comment = c(ORCID = "0000-0001-5525-6730")))
+      role = c("ctb"), comment = c(ORCID = "0000-0001-5525-6730")),
+    person(given = "Chen-Yang", family = "Su", role = "ctb"))
 Description: Provides functionality to support data preparation and exploration for
   palaeobiological analyses, improving code reproducibility and accessibility. The
   wider aim of 'palaeoverse' is to bring the palaeobiological community together 
