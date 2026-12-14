@@ -56,6 +56,11 @@ for guidance to update existing code.
   now errors if `start = NULL`
   ([\#336](https://github.com/palaeoverse/palaeoverse/issues/336)).
 
+- [`tax_certainty()`](https://palaeoverse.palaeoverse.org/dev/reference/tax_certainty.md)
+  now handles data frames with zero or one row correctly
+  ([@chenyangsu](https://github.com/chenyangsu),
+  [\#396](https://github.com/palaeoverse/palaeoverse/issues/396)).
+
 ## palaeoverse 1.5.0
 
 CRAN release: 2026-06-11
