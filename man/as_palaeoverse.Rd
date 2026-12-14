@@ -2,20 +2,25 @@
 % Please edit documentation in R/as_palaeoverse.R
 \name{as_palaeoverse}
 \alias{as_palaeoverse}
-\title{Create a \code{palaeoverse_data} object to store information on your data}
+\title{Create a \code{palaeoverse_data} object to store store default argument values}
 \usage{
-as_palaeoverse(data, lat, lon)
+as_palaeoverse(data, lat, lng)
 }
 \arguments{
-\item{data}{Dataframe}
+\item{data}{\code{dataframe}. The occurrence dataframe that will be passed as input
+to other \code{palaeoverse} functions.}
 
-\item{lat}{Name of the column that contains the latitude.}
+\item{lat}{\code{character}. The name of the column you wish to be treated
+as the input latitude (e.g. "lat" or "p_lat"). This column should contain
+numerical values.}
 
-\item{lon}{Name of the column that contains the longitude.}
+\item{lng}{\code{character}. The name of the column you wish to be treated
+as the input longitude (e.g. "lng" or "p_lng"). This column should contain
+numerical values.}
 }
 \description{
-This function allows you to define information on your data only once so that
-it is automatically used in subsequent \code{palaeoverse} functions.
+This function allows you to define default argument values so that they are
+automatically used in subsequent \code{palaeoverse} functions.
 }
 \details{
 \code{as_palaeoverse()} stores information in the data attributes, available via \code{attributes()}.
@@ -43,12 +48,12 @@ code but you should ensure that they match your data.
 
 \strong{Paleobiology Database (PBDB)}
 
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{as_palaeoverse(data, lat = "lat", lon = "lng")
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{as_palaeoverse(data, lat = "lat", lng = "lng")
 }\if{html}{\out{</div>}}
 
 \strong{Darwin Core (e.g. GBIF)}
 
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{as_palaeoverse(data, lat = "decimalLatitude", lon = "decimalLongitude")
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{as_palaeoverse(data, lat = "decimalLatitude", lng = "decimalLongitude")
 }\if{html}{\out{</div>}}
 }
 
@@ -58,7 +63,7 @@ dat <- tetrapods[1:5, ]
 names(dat)[names(dat) == "lat"] <- "my_lat"
 
 # We can store this information in as_palaeoverse()
-dat <- as_palaeoverse(dat, lat = "my_lat", lon = "lng")
+dat <- as_palaeoverse(dat, lat = "my_lat", lng = "lng")
 
 # Other palaeoverse functions that have a "lat" argument will automatically use
 # this information (unless another value is explicitly passed in the call)

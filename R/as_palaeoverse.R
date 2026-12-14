@@ -1,12 +1,19 @@
-#' Create a `palaeoverse_data` object to store information on your data
+#' Create a `palaeoverse_data` object to store store default argument values
+
 #'
 #' @description
-#' This function allows you to define information on your data only once so that
-#' it is automatically used in subsequent `palaeoverse` functions.
+#' This function allows you to define default argument values so that they are
+#' automatically used in subsequent `palaeoverse` functions.
+
 #'
-#' @param data Dataframe
-#' @param lat Name of the column that contains the latitude.
-#' @param lon Name of the column that contains the longitude.
+#' @param data `dataframe`. The occurrence dataframe that will be passed as input
+#' to other `palaeoverse` functions.
+#' @param lat `character`. The name of the column you wish to be treated
+#' as the input latitude (e.g. "lat" or "p_lat"). This column should contain
+#' numerical values.
+#' @param lng `character`. The name of the column you wish to be treated
+#' as the input longitude (e.g. "lng" or "p_lng"). This column should contain
+#' numerical values.
 #'
 #' @details
 #' `as_palaeoverse()` stores information in the data attributes, available via `attributes()`.
@@ -33,13 +40,13 @@
 #' **Paleobiology Database (PBDB)**
 #'
 #' ```r
-#' as_palaeoverse(data, lat = "lat", lon = "lng")
+#' as_palaeoverse(data, lat = "lat", lng = "lng")
 #' ```
 #'
 #' **Darwin Core (e.g. GBIF)**
 #'
 #' ```r
-#' as_palaeoverse(data, lat = "decimalLatitude", lon = "decimalLongitude")
+#' as_palaeoverse(data, lat = "decimalLatitude", lng = "decimalLongitude")
 #' ```
 #'
 #' @export
@@ -50,13 +57,13 @@
 #' names(dat)[names(dat) == "lat"] <- "my_lat"
 #'
 #' # We can store this information in as_palaeoverse()
-#' dat <- as_palaeoverse(dat, lat = "my_lat", lon = "lng")
+#' dat <- as_palaeoverse(dat, lat = "my_lat", lng = "lng")
 #'
 #' # Other palaeoverse functions that have a "lat" argument will automatically use
 #' # this information (unless another value is explicitly passed in the call)
 #' bins <- lat_bins_degrees(size = 10)
 #' bin_lat(data = dat, bins = bins)
-as_palaeoverse <- function(data, lat, lon) {
+as_palaeoverse <- function(data, lat, lng) {
   ensure_args_are_named(exceptions = "data")
 
   # All arguments must be provided
@@ -78,10 +85,10 @@ as_palaeoverse <- function(data, lat, lon) {
   }
 
   check_data_frame(data)
-  check_column_presence(data, lon)
+  check_column_presence(data, lng)
   check_column_presence(data, lat)
 
-  attr(data, "palaeoverse_lon") <- lon
+  attr(data, "palaeoverse_lng") <- lng
   attr(data, "palaeoverse_lat") <- lat
 
   # We don't accumulate "palaeoverse_data" classes.

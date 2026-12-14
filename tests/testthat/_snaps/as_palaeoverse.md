@@ -5,7 +5,7 @@
     Condition
       Error in `as_palaeoverse()`:
       ! All arguments must be provided.
-      x Missing arguments: `lat`, `lon`.
+      x Missing arguments: `lat`, `lng`.
       i You can find pre-filled templates at `?as_palaeoverse()`.
 
 ---
@@ -15,13 +15,13 @@
     Condition
       Error in `as_palaeoverse()`:
       ! All arguments must be provided.
-      x Missing argument: `lon`.
+      x Missing argument: `lng`.
       i You can find pre-filled templates at `?as_palaeoverse()`.
 
 ---
 
     Code
-      as_palaeoverse(lat = "lat", lon = "long")
+      as_palaeoverse(lat = "lat", lng = "long")
     Condition
       Error in `as_palaeoverse()`:
       ! All arguments must be provided.
@@ -31,7 +31,7 @@
 # as_palaeoverse() errors if provided values don't exist in the data
 
     Code
-      as_palaeoverse(dat, lat = "foo", lon = "long")
+      as_palaeoverse(dat, lat = "foo", lng = "long")
     Condition
       Error in `as_palaeoverse()`:
       ! Column "foo" not found in `data`.
@@ -39,7 +39,7 @@
 ---
 
     Code
-      as_palaeoverse(dat, lat = "lat", lon = "foo")
+      as_palaeoverse(dat, lat = "lat", lng = "foo")
     Condition
       Error in `as_palaeoverse()`:
       ! Column "foo" not found in `data`.
@@ -55,7 +55,7 @@
     Message
       A dataframe with 1 row and 2 columns.
       i Attributes:
-        * lon: "long"
+        * lng: "long"
         * lat: "lat"
 
 ---
@@ -63,13 +63,13 @@
     Code
       dat2
     Output
-        lat lon
+        lat lng
       1   1   2
       
     Message
       A dataframe with 1 row and 2 columns.
       i Attributes:
-        * lon: "lon"
+        * lng: "lng"
         * lat: "lat"
 
 ---
@@ -78,14 +78,14 @@
       dat2
     Output
       # A tibble: 1 x 2
-          lat   lon
+          lat   lng
         <dbl> <dbl>
       1     1     2
       
     Message
       A dataframe with 1 row and 2 columns.
       i Attributes:
-        * lon: "lon"
+        * lng: "lng"
         * lat: "lat"
 
 # args must be named
