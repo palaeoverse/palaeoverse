@@ -55,7 +55,7 @@
 #' # Other palaeoverse functions that have a "lat" argument will automatically use
 #' # this information (unless another value is explicitly passed in the call)
 #' bins <- lat_bins_degrees(size = 10)
-#' bin_lat(occdf = dat, bins = bins)
+#' bin_lat(data = dat, bins = bins)
 as_palaeoverse <- function(data, lat, lon) {
   ensure_args_are_named(exceptions = "data")
 
