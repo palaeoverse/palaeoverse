@@ -73,30 +73,15 @@
 as_palaeoverse <- function(data, lat, lng) {
   ensure_args_are_named(exceptions = "data")
 
-  # All arguments must be provided
-  missing_args <- setdiff(names(formals()), names(match.call())[-1])
-  if (length(missing_args) > 0) {
-    n_more <- length(missing_args) - 5
-    more <- if (n_more > 0) paste0(" (and ", n_more, " more)") else ""
-    to_report <- cli::cli_vec(
-      head(missing_args, n = 5),
-      list(`vec-last` = ", ", `vec-sep2` = ", ")
-    )
-    cli::cli_abort(
-      c(
-        "All arguments must be provided.",
-        "x" = "{cli::qty(to_report)}Missing argument{?s}: {.arg {to_report}}{more}.",
-        "i" = "You can find pre-filled templates at {.help as_palaeoverse}."
-      )
-    )
-  }
-
   check_data_frame(data)
-  check_column_presence(data, lng)
-  check_column_presence(data, lat)
-
-  attr(data, "palaeoverse_lng") <- lng
-  attr(data, "palaeoverse_lat") <- lat
+  if (!missing(lng)) {
+    check_column_presence(data, lng)
+    attr(data, "palaeoverse_lng") <- lng
+  }
+  if (!missing(lat)) {
+    check_column_presence(data, lat)
+    attr(data, "palaeoverse_lat") <- lat
+  }
 
   # We don't accumulate "palaeoverse_data" classes.
   if (!inherits(data, "palaeoverse_data")) {

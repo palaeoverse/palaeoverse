@@ -1,33 +1,3 @@
-# as_palaeoverse() errors if some arguments are not provided
-
-    Code
-      as_palaeoverse(dat)
-    Condition
-      Error in `as_palaeoverse()`:
-      ! All arguments must be provided.
-      x Missing arguments: `lat`, `lng`.
-      i You can find pre-filled templates at `?as_palaeoverse()`.
-
----
-
-    Code
-      as_palaeoverse(dat, lat = "lat")
-    Condition
-      Error in `as_palaeoverse()`:
-      ! All arguments must be provided.
-      x Missing argument: `lng`.
-      i You can find pre-filled templates at `?as_palaeoverse()`.
-
----
-
-    Code
-      as_palaeoverse(lat = "lat", lng = "long")
-    Condition
-      Error in `as_palaeoverse()`:
-      ! All arguments must be provided.
-      x Missing argument: `data`.
-      i You can find pre-filled templates at `?as_palaeoverse()`.
-
 # as_palaeoverse() errors if provided values don't exist in the data
 
     Code

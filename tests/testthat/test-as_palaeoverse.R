@@ -1,8 +1,15 @@
-test_that("as_palaeoverse() errors if some arguments are not provided", {
+test_that("as_palaeoverse() works if some arguments are not provided", {
   dat <- data.frame(lat = 1, long = 2)
-  expect_snapshot(as_palaeoverse(dat), error = TRUE)
-  expect_snapshot(as_palaeoverse(dat, lat = "lat"), error = TRUE)
-  expect_snapshot(as_palaeoverse(lat = "lat", lng = "long"), error = TRUE)
+
+  out <- as_palaeoverse(dat)
+  expect_equal(out, dat, ignore_attr = TRUE)
+  expect_s3_class(out, "palaeoverse_data")
+
+  out <- as_palaeoverse(dat, lat = "lat")
+  expect_equal(out, dat, ignore_attr = TRUE)
+  expect_s3_class(out, "palaeoverse_data")
+  expect_equal(attr(out, "palaeoverse_lat"), "lat")
+  expect_null(attr(out, "palaeoverse_lng"))
 })
 
 test_that("as_palaeoverse() uses provided values", {
