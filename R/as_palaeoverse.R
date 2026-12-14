@@ -63,7 +63,7 @@
 #' dat <- tetrapods[1:5, ]
 #' names(dat)[names(dat) == "lat"] <- "my_lat"
 #'
-#' # We can store this information in as_palaeoverse()
+#' # We can store this information as an attribute with as_palaeoverse()
 #' dat <- as_palaeoverse(dat, lat = "my_lat", lng = "lng")
 #'
 #' # Other palaeoverse functions that have a "lat" argument will automatically use

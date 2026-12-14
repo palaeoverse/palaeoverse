@@ -87,7 +87,7 @@ test_that("bin_lat() uses info set in as_palaeoverse()", {
 
   # after as_palaeoverse(), bin_lat() knows that it needs to check whether
   # the data has an attribute for latitude
-  dat <- as_palaeoverse(dat, lat = "my_lat", lon = "lng")
+  dat <- as_palaeoverse(dat, lat = "my_lat", lng = "lng")
   expect_warning(
     expect_no_error(bin_lat(data = dat, bins = bins)),
     "Occurrences assigned to upper bin"
