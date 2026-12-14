@@ -72,13 +72,14 @@ as_palaeoverse <- function(data, lat, lng) {
   ensure_args_are_named(exceptions = "data")
 
   check_data_frame(data)
-  if (!missing(lng)) {
-    check_column_presence(data, lng)
-    attr(data, "palaeoverse_lng") <- lng
-  }
-  if (!missing(lat)) {
-    check_column_presence(data, lat)
-    attr(data, "palaeoverse_lat") <- lat
+
+  # Automatically loop through all arguments except for "data".
+  args_attributes <- names(match.call())
+  args_attributes <- args_attributes[!args_attributes %in% c("", "data")]
+  for (arg in args_attributes) {
+    value <- get(arg)
+    check_column_presence(data, value, arg = arg)
+    attr(data, paste0("palaeoverse_", arg)) <- value
   }
 
   # We don't accumulate "palaeoverse_data" classes.

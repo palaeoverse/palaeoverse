@@ -25,8 +25,8 @@
     Message
       A dataframe with 1 row and 2 columns.
       i Attributes:
-        * lng: "long"
         * lat: "lat"
+        * lng: "long"
 
 ---
 
@@ -39,8 +39,8 @@
     Message
       A dataframe with 1 row and 2 columns.
       i Attributes:
-        * lng: "lng"
         * lat: "lat"
+        * lng: "lng"
 
 ---
 
@@ -55,8 +55,8 @@
     Message
       A dataframe with 1 row and 2 columns.
       i Attributes:
-        * lng: "lng"
         * lat: "lat"
+        * lng: "lng"
 
 # args must be named
 
