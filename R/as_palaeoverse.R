@@ -4,7 +4,6 @@
 #' @description
 #' This function allows you to define default argument values so that they are
 #' automatically used in subsequent `palaeoverse` functions.
-
 #'
 #' @param data `dataframe`. The occurrence dataframe that will be passed as input
 #' to other `palaeoverse` functions.
@@ -16,7 +15,9 @@
 #' numerical values.
 #'
 #' @details
-#' `as_palaeoverse()` stores information in the data attributes, available via `attributes()`.
+#' `as_palaeoverse()` records column names to use in other `palaeoverse` functions
+#' so that users don't need to pass these names every time.
+#'
 #' All arguments must be explicitly passed. You can find pre-filled templates for common
 #' data sources in the "Templates" section below.
 #'
@@ -32,6 +33,12 @@
 #'      a. if this attribute is found, it is used;
 #'
 #'      b. otherwise, the default argument value is used.
+#'
+#'
+#' These column names are stored in the data attributes, available via `attributes()`.
+#' Note that some functions (e.g. `merge()` or `dplyr::summarise()`) remove the attributes
+#' of their input, so it is best to process the data before calling `as_palaeoverse()` and
+#' the other `palaeoverse` functions.
 #'
 #' @section Templates:
 #' We provide pre-filled templates for common data sources. You can use these templates in your

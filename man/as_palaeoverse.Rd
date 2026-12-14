@@ -23,7 +23,9 @@ This function allows you to define default argument values so that they are
 automatically used in subsequent \code{palaeoverse} functions.
 }
 \details{
-\code{as_palaeoverse()} stores information in the data attributes, available via \code{attributes()}.
+\code{as_palaeoverse()} records column names to use in other \code{palaeoverse} functions
+so that users don't need to pass these names every time.
+
 All arguments must be explicitly passed. You can find pre-filled templates for common
 data sources in the "Templates" section below.
 
@@ -40,6 +42,11 @@ a. if this attribute is found, it is used;
 
 b. otherwise, the default argument value is used.
 }
+
+These column names are stored in the data attributes, available via \code{attributes()}.
+Note that some functions (e.g. \code{merge()} or \code{dplyr::summarise()}) remove the attributes
+of their input, so it is best to process the data before calling \code{as_palaeoverse()} and
+the other \code{palaeoverse} functions.
 }
 \section{Templates}{
 
