@@ -115,7 +115,7 @@ print.palaeoverse_data <- function(x, ...) {
   att_list <- vapply(att, function(nm) attr(x, nm), FUN.VALUE = character(1))
   att <- gsub("^palaeoverse\\_", "", att)
   cli::cli_inform(
-    "A dataframe with {nrow(x)} row{?s} and {ncol(x)} column{?s}."
+    "A {.cls data.frame} with {nrow(x)} row{?s} and {ncol(x)} column{?s}."
   )
   if (length(att) > 0) {
     cli::cli_inform(c("i" = "Attributes:"))

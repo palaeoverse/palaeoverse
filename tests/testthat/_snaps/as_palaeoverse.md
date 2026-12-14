@@ -23,7 +23,7 @@
       1   1    2
       
     Message
-      A dataframe with 1 row and 2 columns.
+      A <data.frame> with 1 row and 2 columns.
       i Attributes:
         * lat: "lat"
         * lng: "long"
@@ -37,7 +37,7 @@
       1   1   2
       
     Message
-      A dataframe with 1 row and 2 columns.
+      A <data.frame> with 1 row and 2 columns.
       i Attributes:
         * lat: "lat"
         * lng: "lng"
@@ -53,7 +53,7 @@
       1     1     2
       
     Message
-      A dataframe with 1 row and 2 columns.
+      A <data.frame> with 1 row and 2 columns.
       i Attributes:
         * lat: "lat"
         * lng: "lng"
