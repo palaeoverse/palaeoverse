@@ -16,13 +16,10 @@
 #'
 #' @details
 #' `as_palaeoverse()` records column names to use in other `palaeoverse` functions
-#' so that users don't need to pass these names every time.
+#' so that you don't need to pass these names every time. You can find pre-filled
+#' templates for common data sources in the "Templates" section below.
 #'
-#' All arguments must be explicitly passed. You can find pre-filled templates for common
-#' data sources in the "Templates" section below.
-#'
-#' This information is used in other `palaeoverse` functions so that users don't need to
-#' pass it every time. All `palaeoverse` functions use this preference order:
+#' All `palaeoverse` functions use this preference order:
 #'
 #' 1. if a value is explicitly passed in a call, e.g. `bin_lat(lat = "lat", ...)`, then it
 #'    is used;
@@ -33,7 +30,6 @@
 #'      a. if this attribute is found, it is used;
 #'
 #'      b. otherwise, the default argument value is used.
-#'
 #'
 #' These column names are stored in the data attributes, available via `attributes()`.
 #' Note that some functions (e.g. `merge()` or `dplyr::summarise()`) remove the attributes

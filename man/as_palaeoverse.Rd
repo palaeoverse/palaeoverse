@@ -24,13 +24,10 @@ automatically used in subsequent \code{palaeoverse} functions.
 }
 \details{
 \code{as_palaeoverse()} records column names to use in other \code{palaeoverse} functions
-so that users don't need to pass these names every time.
+so that you don't need to pass these names every time. You can find pre-filled
+templates for common data sources in the "Templates" section below.
 
-All arguments must be explicitly passed. You can find pre-filled templates for common
-data sources in the "Templates" section below.
-
-This information is used in other \code{palaeoverse} functions so that users don't need to
-pass it every time. All \code{palaeoverse} functions use this preference order:
+All \code{palaeoverse} functions use this preference order:
 \enumerate{
 \item if a value is explicitly passed in a call, e.g. \code{bin_lat(lat = "lat", ...)}, then it
 is used;
