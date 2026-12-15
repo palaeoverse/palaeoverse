@@ -64,8 +64,11 @@ code but you should ensure that they match your data. Feel free to open an issue
 
 \examples{
 # We have a dataframe where the latitude values are stored in "my_lat" column
-dat <- tetrapods[1:5, ]
-names(dat)[names(dat) == "lat"] <- "my_lat"
+dat <- data.frame(
+  id = 1:5,
+  my_lat = c(36.304443, -32.366669, -32.10611, 33.611668, 33.809723),
+  lng = c(-106.347778, 22, 26.509722, -98.933609, -99.199997)
+)
 
 # We can store this information as an attribute with as_palaeoverse()
 dat <- as_palaeoverse(dat, lat = "my_lat", lng = "lng")
