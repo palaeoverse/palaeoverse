@@ -128,10 +128,42 @@ print.palaeoverse_data <- function(x, ...) {
   }
 }
 
-#' Preference order:
+#' Determine which value we should use for an argument.
+#'
+#' In several functions of `palaeoverse`, the value of an argument can come from
+#' three different places:
+#'
+#' - it is explicitly passed to the call, e.g. `bin_lat(..., lat = "my_lat")`
+#' - it is not passed to the call but it was set in `as_palaeoverse()`
+#' - it is not passed to the call and it was not set in `as_palaeoverse()`
+#'
+#' `resolve_info()` takes the data and the argument in question, and it returns the
+#' appropriate value, following this preference order:
 #' 1. `arg` explicitly passed by user
 #' 2. value stored in the data attribute
 #' 3. `arg` default value in the function definition
+#'
+#' In the following example, `bin_lat()` would use `lat = "my_lat"` because it is
+#' explicitly passed:
+#'
+#' ```
+#' dat <- as_palaeoverse(dat, dat = "some_lat")
+#' bin_lat(dat, ..., lat = "my_lat")
+#' ```
+#'
+#' In the following example, `bin_lat()` would use `lat = "some_lat"`:
+#'
+#' ```
+#' dat <- as_palaeoverse(dat, dat = "some_lat")
+#' bin_lat(dat, ...)
+#' ```
+#'
+#' In the following example, `bin_lat()` would use `lat = "lat"` (the default
+#' value of this argument):
+#'
+#' ```
+#' bin_lat(dat, ...)
+#' ```
 #'
 #' @noRd
 resolve_info <- function(data, arg) {
