@@ -94,7 +94,9 @@ tax_check <- function(
   rlang::check_number_whole(start, min = 0)
 
   # check for non-letter characters
-  nm <- unique(grep("[^[:alpha:] ]", data[, name, drop = TRUE], value = TRUE))
+  nm <- sort(unique(
+    grep("[^[:alpha:] ]", data[, name, drop = TRUE], value = TRUE)
+  ))
 
   # FORMAT INPUT DATA ------------------------------------------------------- #
 
@@ -176,7 +178,7 @@ tax_check <- function(
       count_greater = fq1,
       count_lesser = fq2
     )
-    out <- out[order(out[, "greater"], method = "radix"), ]
+    out <- out[order(out$greater, out$lesser, method = "radix"), ]
     row.names(out) <- NULL
   }
 

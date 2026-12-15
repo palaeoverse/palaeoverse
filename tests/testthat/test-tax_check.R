@@ -33,6 +33,28 @@ test_that("basic behaviour works", {
   expect_equal(nrow(tax_check(data.frame(genus = c(NA, "")))), 0)
 })
 
+test_that("output is sorted alphabetically", {
+  dat <- data.frame(
+    genus = c(
+      "Facsimilus",
+      "Facsimilus",
+      "Facsimiluz",
+      "Facsimilua",
+      "Zz2",
+      "Aa1"
+    )
+  )
+  expect_warning(x <- tax_check(dat, dis = 0.1), "non-letter")
+  expect_equal(
+    x[, c("greater", "lesser")],
+    data.frame(
+      greater = c("Facsimilus", "Facsimilus", "Facsimiluz"),
+      lesser = c("Facsimilua", "Facsimiluz", "Facsimilua")
+    )
+  )
+  expect_equal(attr(x, "non_letter_name"), c("Aa1", "Zz2"))
+})
+
 test_that("piping and not piping the first argument give the same result", {
   dat <- data.frame(genus = c("Automaton", "Joebloggsia"))
 
