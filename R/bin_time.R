@@ -184,11 +184,11 @@ bin_time_mid <- function(data, min_ma = "min_ma", max_ma = "max_ma", bins) {
     bins$mid_ma <- (bins[[max_ma]] + bins[[min_ma]]) / 2
   }
 
-  if (any(data$mid_ma %in% c(bins[[min_ma]], bins[[max_ma]]))) {
+  if (any(data[["mid_ma"]] %in% c(bins[[min_ma]], bins[[max_ma]]))) {
     cli::cli_warn(c(
       "!" = "One or more occurrences have a midpoint age equivalent to a bin boundary.",
       "x" = "Binning is skipped for these occurrences.",
-      "i" = "Hint: {.code which(is.na(data$bin_assignment))}."
+      "i" = "Hint: {.code which(is.na(data[['bin_assignment']]))}."
     ))
   }
 
@@ -200,11 +200,11 @@ bin_time_mid <- function(data, min_ma = "min_ma", max_ma = "max_ma", bins) {
 
   for (i in seq_len(nrow(bins))) {
     v <- which(
-      data$mid_ma > bins[i, min_ma, drop = TRUE] &
-        data$mid_ma < bins[i, max_ma, drop = TRUE]
+      data[["mid_ma"]] > bins[i, min_ma, drop = TRUE] &
+        data[["mid_ma"]] < bins[i, max_ma, drop = TRUE]
     )
-    data$bin_assignment[v] <- bins$bin[i]
-    data$bin_midpoint[v] <- bins$mid_ma[i]
+    data$bin_assignment[v] <- bins[["bin"]][i]
+    data$bin_midpoint[v] <- bins[["mid_ma"]][i]
   }
 
   if (rmcol) {
@@ -259,8 +259,8 @@ bin_time_majority <- function(
     }
 
     # Assign bins, bin midpoints and overlap percentage
-    data[i, "bin_assignment"] <- tmpbin$bin[which.max(percentage)]
-    data[i, "bin_midpoint"] <- tmpbin$mid_ma[which.max(percentage)]
+    data[i, "bin_assignment"] <- tmpbin[["bin"]][which.max(percentage)]
+    data[i, "bin_midpoint"] <- tmpbin[["mid_ma"]][which.max(percentage)]
     data[i, "overlap_percentage"] <- percentage[which.max(percentage)]
   }
   data
@@ -283,17 +283,17 @@ bin_time_all <- function(data, min_ma = "min_ma", max_ma = "max_ma", bins) {
   data$bin_midpoint <- NA
 
   # Duplicate rows by number of bins.
-  data <- data[rep(seq_len(dim(data)[1]), data$n_bins), ]
+  data <- data[rep(seq_len(dim(data)[1]), data[["n_bins"]]), ]
 
   # Use id to track unique rows and update bin numbers.
   for (i in seq_along(overlaps)) {
-    id_vec <- which(data$id == i)
+    id_vec <- which(data[["id"]] == i)
     data$bin_assignment[id_vec] <- overlaps[[i]]
   }
   # Add bin midpoints to dataframe
   for (i in seq_len(nrow(bins))) {
-    vec <- which(data$bin_assignment == bins$bin[i])
-    data$bin_midpoint[vec] <- bins$mid_ma[i]
+    vec <- which(data[["bin_assignment"]] == bins[["bin"]][i])
+    data$bin_midpoint[vec] <- bins[["mid_ma"]][i]
   }
 
   if (!inherits(data, "tbl")) {
@@ -334,7 +334,7 @@ bin_time_random <- function(
   # add to the bin column for the occurrence.
   for (i in seq_along(overlaps)) {
     # Dataframe of bins occurrence known to occur in
-    tmpbin <- bins[bins$bin %in% overlaps[[i]], ]
+    tmpbin <- bins[bins[["bin"]] %in% overlaps[[i]], ]
 
     # If occurrence only appears in one bin, assign bin
     if (length(overlaps[[i]]) == 1) {
@@ -342,18 +342,18 @@ bin_time_random <- function(
       next
     } else {
       # Randomly sample from possible bins
-      occ_list[[i]] <- sample(x = tmpbin$bin, size = reps, replace = TRUE)
+      occ_list[[i]] <- sample(x = tmpbin[["bin"]], size = reps, replace = TRUE)
     }
   }
 
   #add point estimates to each dataframe
   for (i in 1:reps) {
     data$bin_assignment <- do.call(rbind, occ_list)[, i]
-    data$bin_midpoint <- bins$mid_ma[
+    data$bin_midpoint <- bins[["mid_ma"]][
       sapply(
-        data$bin_assignment,
+        data[["bin_assignment"]],
         function(x) {
-          which(bins$bin == x)
+          which(bins[["bin"]] == x)
         },
         simplify = TRUE
       )
@@ -445,10 +445,10 @@ bin_time_point <- function(
     data$point_estimates <- do.call(rbind, occ_list)[, i]
     for (j in seq_len(nrow(bins))) {
       vec <- which(
-        data$point_estimates <= bins[j, max_ma, drop = TRUE] &
-          data$point_estimates >= bins[j, min_ma, drop = TRUE]
+        data[["point_estimates"]] <= bins[j, max_ma, drop = TRUE] &
+          data[["point_estimates"]] >= bins[j, min_ma, drop = TRUE]
       )
-      data$bin_assignment[vec] <- bins$bin[j]
+      data$bin_assignment[vec] <- bins[["bin"]][j]
     }
     data_list[[i]] <- data
   }
@@ -512,7 +512,7 @@ compute_overlaps <- function(data, bins, min_ma, max_ma) {
   bins_max_ma <- bins[[max_ma]]
   bins_min_ma <- bins[[min_ma]]
   lapply(seq_len(nrow(data)), function(i) {
-    bins$bin[
+    bins[["bin"]][
       data_max_ma[i] > bins_min_ma & data_min_ma[i] < bins_max_ma
     ]
   })
