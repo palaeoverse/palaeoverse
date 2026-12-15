@@ -1,16 +1,16 @@
-#' Assign fossil occurrences to time bins
+#' Assign observations to time bins
 #'
 #' @description
-#' These functions assign fossil occurrences to specified time bins based on
+#' These functions assign observations to specified time bins based on
 #' different approaches commonly applied in palaeobiology (see Details).
 #'
 #' `r lifecycle::badge("deprecated")` `bin_time()` is deprecated, use one of
 #' the other `bin_time_*()` functions instead.
 #'
-#' @param data \code{dataframe}. A dataframe of the fossil occurrences you
+#' @param data \code{data.frame}. A dataframe of the observations you
 #'   wish to bin. This dataframe should contain at least two columns with
-#'   `numeric` values: maximum age of occurrence and minimum age of
-#'   occurrence (see `max_ma`, `min_ma`). If required, `numeric` ages can be
+#'   `numeric` values: maximum age of observation and minimum age of
+#'   observation (see `max_ma`, `min_ma`). If required, `numeric` ages can be
 #'   generated from interval names via the
 #'   \code{\link[palaeoverse:look_up]{look_up()}} function.
 #' @param min_ma \code{character}. The name of the column you wish to be
@@ -19,15 +19,15 @@
 #' @param max_ma \code{character}. The name of the column you wish to be
 #'   treated as the maximum age for `data` and `bins`, e.g. "max_ma"
 #'   (default).
-#' @param bins \code{dataframe}. A dataframe of the bins that you wish to
-#'   allocate fossil occurrences to such as that returned by
+#' @param bins \code{data.frame}. A dataframe of the bins that you wish to
+#'   allocate observations to such as that returned by
 #'   \code{\link[palaeoverse:time_bins]{time_bins()}}. This dataframe must
 #'   contain at least the following named columns: "bin" and those specified
 #'   to `max_ma` (default: "max_ma") and `min_ma` (default: "min_ma").
 #'   Columns `max_ma` and `min_ma` must be `numeric` values.
-#' @param method \code{character}. The method desired for binning fossil
-#'   occurrences: "mid", "majority", "all", "random", or "point". This
-#'   calls the corresponding `bin_time_*()` function.
+#' @param method \code{character}. The method desired for binning observations:
+#'   "mid", "majority", "all", "random", or "point". This calls the corresponding
+#'   `bin_time_*()` function.
 #' @param reps \code{numeric}. A positive whole number specifying the number
 #'   of replications for sampling. Defaults to 100.
 #' @param fun \code{function}. A probability density function from the
@@ -35,7 +35,7 @@
 #' @param ... Additional arguments passed to `fun`. These arguments may be
 #'   required for function arguments without default values, or if you wish
 #'   to overwrite the default argument value (see examples). `x` input values
-#'   are generated internally based on the age range of the fossil occurrence
+#'   are generated internally based on the age range of the observation
 #'   and should not be manually provided. Note that `x` input values range
 #'   between 0 and 1, and function arguments should therefore be scaled to be
 #'   within these bounds.
@@ -43,7 +43,7 @@
 #' @return
 #' For `bin_time_mid()`, `bin_time_majority()` and `bin_time_all()`, a \code{dataframe}
 #' of the original input `data` with the following appended columns is returned:
-#' occurrence id (`id`), number of bins that the occurrence age range covers (`n_bins`),
+#' observation id (`id`), number of bins that the observation age range covers (`n_bins`),
 #' bin assignment (`bin_assignment`), and bin midpoint (`bin_midpoint`).
 #'
 #' For `bin_time_majority()`, an additional column of the majority percentage overlap
@@ -57,34 +57,34 @@
 #' (`bin_midpoint`) and the point method appends the point age estimates
 #' (`point_estimates`).
 #'
-#' @details Five approaches (methods) exist for assigning occurrences to time
+#' @details Five approaches (methods) exist for assigning observations to time
 #'   bins:
 #' - Midpoint: `bin_time_mid()` is the simplest approach and uses the midpoint
-#'   of the fossil occurrence age range to bin the occurrence.
-#' - Majority: `bin_time_majority()` bins an occurrence into the bin which it
+#'   of the observation's age range to bin it.
+#' - Majority: `bin_time_majority()` bins an observation into the bin which it
 #'   most overlaps with. As part of this implementation, the majority
-#'   percentage overlap of the occurrence is also calculated and returned as
+#'   percentage overlap of the observation is also calculated and returned as
 #'   an additional column in `data`. If desired, these percentages can be
-#'   used to further filter an occurrence dataset.
-#' - All: `bin_time_all()` bins an occurrence into every bin its age range
-#'   covers. For occurrences with age ranges of more than one bin, the
-#'   occurrence row is duplicated. Each occurrence is assigned an ID in the
+#'   used to further filter the dataset.
+#' - All: `bin_time_all()` bins an observation into every bin its age range
+#'   covers. For observations with age ranges of more than one bin, the
+#'   observation is duplicated. Each observation is assigned an ID in the
 #'   column `data$id` so that duplicates can be tracked. Additionally,
-#'   `data$n_bins` records the number of bins each occurrence appears within.
+#'   `data$n_bins` records the number of bins each observation appears within.
 #' - Random: `bin_time_random()` randomly samples X amount of bins (with
-#'   replacement) from the bins that the fossil occurrence age range covers
+#'   replacement) from the bins that the observation's age range covers
 #'   with equal probability regardless of bin length. Its `reps` argument
 #'   determines the number of times the sample process is repeated. All
 #'   replications are stacked in the returned dataframe and identified by the
 #'   `rep` column. If desired, users can split it into a list of dataframes
 #'   using \code{split(x, x$rep)}.
 #' - Point: `bin_time_point()` randomly samples X (`reps`) amount of point age
-#'   estimates from the age range of the fossil occurrence. Sampling follows a
+#'   estimates from the age range of the observation. Sampling follows a
 #'   user-input probability density function such
 #'   as \link[stats]{dnorm} (see example 5). Users should also provide any
 #'   additional arguments for the probability density function (see `...`).
 #'   However, `x` (vector of quantiles) values should not be provided as these
-#'   values are input from the age range of each occurrence. These values
+#'   values are input from the age range of each observation. These values
 #'   range between 0 and 1, and therefore function arguments should be scaled
 #'   to be within these bounds. Its `reps` argument determines the
 #'   number of times the sample process is repeated. All replications are
@@ -196,11 +196,11 @@ bin_time_mid <- function(data, min_ma = "min_ma", max_ma = "max_ma", bins) {
     bins$mid_ma <- (bins[[max_ma]] + bins[[min_ma]]) / 2
   }
 
-  if (any(data$mid_ma %in% c(bins[[min_ma]], bins[[max_ma]]))) {
+  if (any(data[["mid_ma"]] %in% c(bins[[min_ma]], bins[[max_ma]]))) {
     cli::cli_warn(c(
       "!" = "One or more occurrences have a midpoint age equivalent to a bin boundary.",
       "x" = "Binning is skipped for these occurrences.",
-      "i" = "Hint: {.code which(is.na(data$bin_assignment))}."
+      "i" = "Hint: {.code which(is.na(data[['bin_assignment']]))}."
     ))
   }
 
@@ -212,11 +212,11 @@ bin_time_mid <- function(data, min_ma = "min_ma", max_ma = "max_ma", bins) {
 
   for (i in seq_len(nrow(bins))) {
     v <- which(
-      data$mid_ma > bins[i, min_ma, drop = TRUE] &
-        data$mid_ma < bins[i, max_ma, drop = TRUE]
+      data[["mid_ma"]] > bins[i, min_ma, drop = TRUE] &
+        data[["mid_ma"]] < bins[i, max_ma, drop = TRUE]
     )
-    data$bin_assignment[v] <- bins$bin[i]
-    data$bin_midpoint[v] <- bins$mid_ma[i]
+    data$bin_assignment[v] <- bins[["bin"]][i]
+    data$bin_midpoint[v] <- bins[["mid_ma"]][i]
   }
 
   if (rmcol) {
@@ -271,8 +271,8 @@ bin_time_majority <- function(
     }
 
     # Assign bins, bin midpoints and overlap percentage
-    data[i, "bin_assignment"] <- tmpbin$bin[which.max(percentage)]
-    data[i, "bin_midpoint"] <- tmpbin$mid_ma[which.max(percentage)]
+    data[i, "bin_assignment"] <- tmpbin[["bin"]][which.max(percentage)]
+    data[i, "bin_midpoint"] <- tmpbin[["mid_ma"]][which.max(percentage)]
     data[i, "overlap_percentage"] <- percentage[which.max(percentage)]
   }
   data
@@ -295,17 +295,17 @@ bin_time_all <- function(data, min_ma = "min_ma", max_ma = "max_ma", bins) {
   data$bin_midpoint <- NA
 
   # Duplicate rows by number of bins.
-  data <- data[rep(seq_len(dim(data)[1]), data$n_bins), ]
+  data <- data[rep(seq_len(dim(data)[1]), data[["n_bins"]]), ]
 
   # Use id to track unique rows and update bin numbers.
   for (i in seq_along(overlaps)) {
-    id_vec <- which(data$id == i)
+    id_vec <- which(data[["id"]] == i)
     data$bin_assignment[id_vec] <- overlaps[[i]]
   }
   # Add bin midpoints to dataframe
   for (i in seq_len(nrow(bins))) {
-    vec <- which(data$bin_assignment == bins$bin[i])
-    data$bin_midpoint[vec] <- bins$mid_ma[i]
+    vec <- which(data[["bin_assignment"]] == bins[["bin"]][i])
+    data$bin_midpoint[vec] <- bins[["mid_ma"]][i]
   }
 
   if (!inherits(data, "tbl")) {
@@ -339,14 +339,21 @@ bin_time_random <- function(
   # Randomly sample from the list of bins that occurrence appears in.
   occ_list <- lapply(overlaps, function(x) {
     # `sample()` would sample from 1:x if x is a single number.
-    if (length(x) == 1) rep(x, times = reps) else sample(x, reps, replace = TRUE)
+    if (length(x) == 1) {
+      rep(x, times = reps)
+    } else {
+      sample(x, reps, replace = TRUE)
+    }
   })
 
   data <- stack_reps(data, reps)
   # Column-major order matches the row order of `data`: all occurrences of rep
   # 1, then of rep 2, etc.
   data$bin_assignment <- as.vector(do.call(rbind, occ_list))
-  data$bin_midpoint <- bins$mid_ma[match(data$bin_assignment, bins$bin)]
+  data$bin_midpoint <- bins[["mid_ma"]][match(
+    data[["bin_assignment"]],
+    bins[["bin"]]
+  )]
   data
 }
 
@@ -427,10 +434,10 @@ bin_time_point <- function(
   data$point_estimates <- as.vector(do.call(rbind, occ_list))
   for (j in seq_len(nrow(bins))) {
     vec <- which(
-      data$point_estimates <= bins[j, max_ma, drop = TRUE] &
-        data$point_estimates >= bins[j, min_ma, drop = TRUE]
+      data[["point_estimates"]] <= bins[j, max_ma, drop = TRUE] &
+        data[["point_estimates"]] >= bins[j, min_ma, drop = TRUE]
     )
-    data$bin_assignment[vec] <- bins$bin[j]
+    data$bin_assignment[vec] <- bins[["bin"]][j]
   }
 
   data
@@ -503,7 +510,7 @@ compute_overlaps <- function(data, bins, min_ma, max_ma) {
   bins_max_ma <- bins[[max_ma]]
   bins_min_ma <- bins[[min_ma]]
   lapply(seq_len(nrow(data)), function(i) {
-    bins$bin[
+    bins[["bin"]][
       data_max_ma[i] > bins_min_ma & data_min_ma[i] < bins_max_ma
     ]
   })
