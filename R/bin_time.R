@@ -142,7 +142,7 @@ bin_time <- function(
 
   check_bin_time_args(data, min_ma, max_ma, bins)
 
-  out <- switch(
+  switch(
     method,
     mid = bin_time_mid(data, min_ma = min_ma, max_ma = max_ma, bins = bins),
     majority = bin_time_majority(
@@ -169,16 +169,6 @@ bin_time <- function(
       ...
     )
   )
-
-  # Keep the former output of these methods: one dataframe per replication.
-  if (method %in% c("random", "point")) {
-    out <- unname(lapply(split(out, out$rep), function(x) {
-      x$rep <- NULL
-      attr(x, "row.names") <- attr(data, "row.names")
-      x
-    }))
-  }
-  out
 }
 
 #' @rdname bin_time
