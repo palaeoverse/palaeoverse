@@ -308,7 +308,7 @@ test_that("tax_expand_lat() works the same with tibbles", {
   expect_equal(
     tax_expand_lat(
       data = tibble::as_tibble(data),
-      bins = tibble::as_tibble(as.data.frame(bins))
+      bins = tibble::as_tibble(bins)
     ),
     restore_tibble_class(
       tax_expand_lat(data = data, bins = bins),

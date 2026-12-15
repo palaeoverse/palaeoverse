@@ -80,7 +80,7 @@ test_that("bin_lat() works the same with tibbles", {
   expect_equal(
     bin_lat(
       data = tibble::as_tibble(data),
-      bins = tibble::as_tibble(as.data.frame(bins))
+      bins = tibble::as_tibble(bins)
     ),
     restore_tibble_class(bin_lat(data = data, bins = bins), was_tibble = TRUE)
   )

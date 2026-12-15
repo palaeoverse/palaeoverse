@@ -585,7 +585,7 @@ test_that("bin_time() works the same with tibbles", {
   data <- tetrapods[1:100, ]
   bins <- time_bins()
   data_tbl <- tibble::as_tibble(data)
-  bins_tbl <- tibble::as_tibble(as.data.frame(bins))
+  bins_tbl <- tibble::as_tibble(bins)
   for (method in c("mid", "majority", "all", "random", "point")) {
     set.seed(1)
     df_out <- suppressWarnings(
