@@ -25,7 +25,7 @@ test_that("basic behaviour works", {
     out,
     c(
       "name", "max_ma", "min_ma", "ext", "orig", "bin", "interval_name", "rank",
-      "max_ma", "mid_ma", "min_ma", "duration_myr", "abbr", "colour", "font"
+      "max_ma.1", "mid_ma", "min_ma.1", "duration_myr", "abbr", "colour", "font"
     )
   )
 
@@ -109,18 +109,13 @@ test_that("arg 'bins' works", {
     min_ma = c(110, 0)
   )
 
-  # TODO: this behavior should be fixed
-  # https://github.com/palaeoverse/palaeoverse/issues/245
-
   # "A" spans 110-150 Ma, so it falls in bins 1 (120-160) and 2 (80-120);
   # "B" spans 20-60 Ma, so it falls in bins 3 (40-80) and 4 (0-40);
   # "C" spans 0-30 Ma, so it falls in bin 4 (0-40) only.
   # `ext` flags the bin in which a taxon goes extinct (its LAD), and `orig`
-  # the bin in which it originates (its FAD). Note that `bins` also carries
-  # "max_ma"/"min_ma" columns, which are appended after those of `data`.
+  # the bin in which it originates (its FAD).
   expect_equal(
     tax_expand_time(data, bins = bins),
-    # jarl-ignore duplicated_arguments: this will be fixed later
     data.frame(
       name = c("A", "A", "B"),
       max_ma = c(150, 150, 30),
@@ -128,8 +123,8 @@ test_that("arg 'bins' works", {
       ext = c(FALSE, TRUE, FALSE),
       orig = c(TRUE, FALSE, TRUE),
       bin = c(1L, 2L, 4L),
-      max_ma = c(160, 120, 40),
-      min_ma = c(120, 80, 0),
+      max_ma.1 = c(160, 120, 40),
+      min_ma.1 = c(120, 80, 0),
       check.names = FALSE
     )
   )
@@ -244,7 +239,7 @@ test_that("arg 'scale' works", {
     out,
     c(
       "name", "max_ma", "min_ma", "ext", "orig", "bin", "interval_name", "rank",
-      "max_ma", "mid_ma", "min_ma", "duration_myr", "abbr", "colour", "font"
+      "max_ma.1", "mid_ma", "min_ma.1", "duration_myr", "abbr", "colour", "font"
     )
   )
 
@@ -282,7 +277,7 @@ test_that("arg 'rank' works", {
     epoch,
     c(
       "name", "max_ma", "min_ma", "ext", "orig", "bin", "interval_name", "rank",
-      "max_ma", "mid_ma", "min_ma", "duration_myr", "abbr", "colour", "font"
+      "max_ma.1", "mid_ma", "min_ma.1", "duration_myr", "abbr", "colour", "font"
     )
   )
 
@@ -302,7 +297,7 @@ test_that("arg 'rank' works", {
     period,
     c(
       "name", "max_ma", "min_ma", "ext", "orig", "bin", "interval_name", "rank",
-      "max_ma", "mid_ma", "min_ma", "duration_myr", "abbr", "colour", "font"
+      "max_ma.1", "mid_ma", "min_ma.1", "duration_myr", "abbr", "colour", "font"
     )
   )
 
@@ -321,7 +316,7 @@ test_that("arg 'rank' works", {
     era,
     c(
       "name", "max_ma", "min_ma", "ext", "orig", "bin", "interval_name", "rank",
-      "max_ma", "mid_ma", "min_ma", "duration_myr", "abbr", "colour", "font"
+      "max_ma.1", "mid_ma", "min_ma.1", "duration_myr", "abbr", "colour", "font"
     )
   )
 
@@ -336,7 +331,7 @@ test_that("arg 'rank' works", {
     eon,
     c(
       "name", "max_ma", "min_ma", "ext", "orig", "bin", "interval_name", "rank",
-      "max_ma", "mid_ma", "min_ma", "duration_myr", "abbr", "colour", "font"
+      "max_ma.1", "mid_ma", "min_ma.1", "duration_myr", "abbr", "colour", "font"
     )
   )
 
@@ -379,7 +374,7 @@ test_that("arg 'ext_orig' works", {
     out,
     c(
       "name", "max_ma", "min_ma", "bin", "interval_name", "rank",
-      "max_ma", "mid_ma", "min_ma", "duration_myr", "abbr", "colour", "font"
+      "max_ma.1", "mid_ma", "min_ma.1", "duration_myr", "abbr", "colour", "font"
     )
   )
 

@@ -115,7 +115,9 @@ tax_expand_time <- function(
     if (nrow(int_tax) == 0) {
       return(NULL)
     }
-    suppressWarnings(cbind(int_tax, bins[i, ]))
+    res <- suppressWarnings(cbind(int_tax, bins[i, ]))
+    names(res) <- make.names(names(res), unique = TRUE)
+    res
   })
   dat <- do.call(rbind, dat_list)
   rownames(dat) <- NULL
