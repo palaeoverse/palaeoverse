@@ -49,9 +49,13 @@
 #' For `bin_time_majority()`, an additional column of the majority percentage overlap
 #' (`overlap_percentage`) is also appended.
 #'
-#' For `bin_time_random()` and `bin_time_point()`, a list of length \code{reps}
-#' is returned with each element a copy of the `data` and appended columns (random method:
-#' `bin_assignment` and `bin_midpoint`; point method: `bin_assignment` and `point_estimates`).
+#' For `bin_time_random()` and `bin_time_point()`, a \code{dataframe} made of
+#' \code{reps} stacked copies of `data` is returned, with the following appended
+#' columns: occurrence id (`id`), number of bins that the occurrence age range
+#' covers (`n_bins`), replication number (`rep`), and bin assignment
+#' (`bin_assignment`). The random method also appends the bin midpoint
+#' (`bin_midpoint`) and the point method appends the point age estimates
+#' (`point_estimates`).
 #'
 #' @details Five approaches (methods) exist for assigning occurrences to time
 #'   bins:
@@ -71,10 +75,9 @@
 #'   replacement) from the bins that the fossil occurrence age range covers
 #'   with equal probability regardless of bin length. Its `reps` argument
 #'   determines the number of times the sample process is repeated. All
-#'   replications are stored as individual elements within the returned list
-#'   with an appended `bin_assignment` and `bin_midpoint` column to the
-#'   original input `data`. If desired, users can easily bind this list using
-#'   \code{do.call(rbind, x)}.
+#'   replications are stacked in the returned dataframe and identified by the
+#'   `rep` column. If desired, users can split it into a list of dataframes
+#'   using \code{split(x, x$rep)}.
 #' - Point: `bin_time_point()` randomly samples X (`reps`) amount of point age
 #'   estimates from the age range of the fossil occurrence. Sampling follows a
 #'   user-input probability density function such
@@ -85,10 +88,9 @@
 #'   range between 0 and 1, and therefore function arguments should be scaled
 #'   to be within these bounds. Its `reps` argument determines the
 #'   number of times the sample process is repeated. All replications are
-#'   stored as individual elements within the returned list with an appended
-#'   `bin_assignment` and `point_estimates` column to the original input
-#'   `data`. If desired, users can easily bind this list using
-#'   \code{do.call(rbind, x)}.
+#'   stacked in the returned dataframe and identified by the `rep` column. If
+#'   desired, users can split it into a list of dataframes using
+#'   \code{split(x, x$rep)}.
 #'
 #' @section Developer(s): Christopher D. Dean & Lewis A. Jones
 #' @section Reviewer(s): William Gearty
@@ -140,7 +142,7 @@ bin_time <- function(
 
   check_bin_time_args(data, min_ma, max_ma, bins)
 
-  switch(
+  out <- switch(
     method,
     mid = bin_time_mid(data, min_ma = min_ma, max_ma = max_ma, bins = bins),
     majority = bin_time_majority(
@@ -167,6 +169,16 @@ bin_time <- function(
       ...
     )
   )
+
+  # Keep the former output of these methods: one dataframe per replication.
+  if (method %in% c("random", "point")) {
+    out <- unname(lapply(split(out, out$rep), function(x) {
+      x$rep <- NULL
+      attr(x, "row.names") <- attr(data, "row.names")
+      x
+    }))
+  }
+  out
 }
 
 #' @rdname bin_time
@@ -323,44 +335,19 @@ bin_time_random <- function(
 
   data$id <- seq_len(nrow(data))
   data$n_bins <- lengths(overlaps)
-  data$bin_assignment <- NA
-  data$bin_midpoint <- NA
 
-  # Generate empty lists for populating
-  occ_list <- vector("list", length = nrow(data))
-  data_list <- vector("list", length = reps)
+  # Randomly sample from the list of bins that occurrence appears in.
+  occ_list <- lapply(overlaps, function(x) {
+    # `sample()` would sample from 1:x if x is a single number.
+    if (length(x) == 1) rep(x, times = reps) else sample(x, reps, replace = TRUE)
+  })
 
-  # Randomly sample from the list of bins that occurrence appears in, and
-  # add to the bin column for the occurrence.
-  for (i in seq_along(overlaps)) {
-    # Dataframe of bins occurrence known to occur in
-    tmpbin <- bins[bins$bin %in% overlaps[[i]], ]
-
-    # If occurrence only appears in one bin, assign bin
-    if (length(overlaps[[i]]) == 1) {
-      occ_list[[i]] <- rep(x = overlaps[[i]], times = reps)
-      next
-    } else {
-      # Randomly sample from possible bins
-      occ_list[[i]] <- sample(x = tmpbin$bin, size = reps, replace = TRUE)
-    }
-  }
-
-  #add point estimates to each dataframe
-  for (i in 1:reps) {
-    data$bin_assignment <- do.call(rbind, occ_list)[, i]
-    data$bin_midpoint <- bins$mid_ma[
-      sapply(
-        data$bin_assignment,
-        function(x) {
-          which(bins$bin == x)
-        },
-        simplify = TRUE
-      )
-    ]
-    data_list[[i]] <- data
-  }
-  data_list
+  data <- stack_reps(data, reps)
+  # Column-major order matches the row order of `data`: all occurrences of rep
+  # 1, then of rep 2, etc.
+  data$bin_assignment <- as.vector(do.call(rbind, occ_list))
+  data$bin_midpoint <- bins$mid_ma[match(data$bin_assignment, bins$bin)]
+  data
 }
 
 #' @rdname bin_time
@@ -403,7 +390,6 @@ bin_time_point <- function(
 
   data$id <- seq_len(nrow(data))
   data$n_bins <- lengths(compute_overlaps(data, bins, min_ma, max_ma))
-  data$bin_assignment <- NA
 
   # make occurrence list for filling with reps
   occ_list <- vector("list", length = nrow(data))
@@ -436,24 +422,29 @@ bin_time_point <- function(
     }
   }
 
-  data$point_estimates <- NA
-
-  data_list <- vector("list", length = reps)
-
-  # Add point estimates to each dataframe
-  for (i in seq_len(reps)) {
-    data$point_estimates <- do.call(rbind, occ_list)[, i]
-    for (j in seq_len(nrow(bins))) {
-      vec <- which(
-        data$point_estimates <= bins[j, max_ma, drop = TRUE] &
-          data$point_estimates >= bins[j, min_ma, drop = TRUE]
-      )
-      data$bin_assignment[vec] <- bins$bin[j]
-    }
-    data_list[[i]] <- data
+  data <- stack_reps(data, reps)
+  data$bin_assignment <- NA
+  data$point_estimates <- as.vector(do.call(rbind, occ_list))
+  for (j in seq_len(nrow(bins))) {
+    vec <- which(
+      data$point_estimates <= bins[j, max_ma, drop = TRUE] &
+        data$point_estimates >= bins[j, min_ma, drop = TRUE]
+    )
+    data$bin_assignment[vec] <- bins$bin[j]
   }
 
-  data_list
+  data
+}
+
+# Stack `reps` copies of `data` and record the replication in a `rep` column.
+stack_reps <- function(data, reps) {
+  n <- nrow(data)
+  data <- data[rep(seq_len(n), times = reps), , drop = FALSE]
+  data$rep <- rep(seq_len(reps), each = n)
+  if (!inherits(data, "tbl")) {
+    rownames(data) <- NULL
+  }
+  data
 }
 
 # Input checks shared by all "bin_time" methods.
