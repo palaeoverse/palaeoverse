@@ -55,6 +55,10 @@ tax_expand_lat <- function(
   check_data_frame(data)
   check_data_frame(bins)
 
+  was_tibble <- inherits(data, "tbl_df")
+  data <- remove_tibble_class(data)
+  bins <- remove_tibble_class(bins)
+
   check_column_presence(bins, "bin")
   check_column_presence(bins, "max")
   check_column_presence(bins, "min")
@@ -104,5 +108,5 @@ tax_expand_lat <- function(
   })
   dat <- do.call(rbind, dat_list)
   rownames(dat) <- NULL
-  dat
+  restore_tibble_class(dat, was_tibble)
 }

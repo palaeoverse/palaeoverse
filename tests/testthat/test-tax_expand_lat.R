@@ -296,3 +296,23 @@ test_that("args 'min_lat' and 'max_lat' work", {
     error = TRUE
   )
 })
+
+test_that("tax_expand_lat() works the same with tibbles", {
+  skip_if_not_installed("tibble")
+  data <- data.frame(
+    name = c("A", "B", "C"),
+    max_lat = c(60, 20, -10),
+    min_lat = c(20, -40, -60)
+  )
+  bins <- lat_bins_degrees()
+  expect_equal(
+    tax_expand_lat(
+      data = tibble::as_tibble(data),
+      bins = tibble::as_tibble(as.data.frame(bins))
+    ),
+    restore_tibble_class(
+      tax_expand_lat(data = data, bins = bins),
+      was_tibble = TRUE
+    )
+  )
+})

@@ -490,3 +490,33 @@ test_that("'early_interval' and 'late_interval' can point to the same column", {
     )
   )
 })
+
+test_that("look_up() works the same with tibbles", {
+  skip_if_not_installed("tibble")
+  expect_equal(
+    look_up(
+      data = tibble::as_tibble(reefs),
+      early_interval = "interval",
+      late_interval = "interval",
+      int_key = tibble::as_tibble(interval_key)
+    ),
+    restore_tibble_class(
+      look_up(
+        data = reefs,
+        early_interval = "interval",
+        late_interval = "interval",
+        int_key = interval_key
+      ),
+      was_tibble = TRUE
+    )
+  )
+  expect_equal(
+    suppressWarnings(
+      look_up(data = tibble::as_tibble(tetrapods), return_unassigned = TRUE)
+    ),
+    restore_tibble_class(
+      suppressWarnings(look_up(data = tetrapods, return_unassigned = TRUE)),
+      was_tibble = TRUE
+    )
+  )
+})

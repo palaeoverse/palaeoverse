@@ -104,6 +104,10 @@ tax_certainty <- function(
 ) {
   ensure_args_are_named(exceptions = "data")
   check_data_frame(data)
+
+  was_tibble <- inherits(data, "tbl_df")
+  data <- remove_tibble_class(data)
+
   check_column_presence(data, name)
   check_class(data, name, "character")
 
@@ -170,5 +174,5 @@ tax_certainty <- function(
   if (!append) {
     data <- data[, c(name, "certainty")]
   }
-  return(data)
+  return(restore_tibble_class(data, was_tibble))
 }

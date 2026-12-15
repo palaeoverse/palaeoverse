@@ -139,6 +139,9 @@ bin_space <- function(
 
   check_data_frame(data)
 
+  was_tibble <- inherits(data, "tbl_df")
+  data <- remove_tibble_class(data)
+
   if (!inherits(bins, "palaeoverse_space_bins")) {
     cli::cli_abort(
       c(
@@ -209,7 +212,7 @@ bin_space <- function(
     plot(data)
   }
 
-  data
+  restore_tibble_class(data, was_tibble)
 }
 
 #' @param x `data.frame`. An object of class `"palaeoverse_bin_space"` created by `bin_space()`.

@@ -126,6 +126,9 @@ tax_range_space <- function(
 
   check_data_frame(data)
 
+  was_tibble <- inherits(data, "tbl_df")
+  data <- remove_tibble_class(data)
+
   check_column_presence(data, name)
   check_column_presence(data, lng)
   check_column_presence(data, lat)
@@ -183,7 +186,7 @@ tax_range_space <- function(
       spat_df <- unique(spat_df)
     }
 
-    return(spat_df)
+    return(restore_tibble_class(spat_df, was_tibble))
   }
 
   #=== Latitudinal range ===
@@ -213,7 +216,7 @@ tax_range_space <- function(
     )
 
     # Return dataframe
-    return(lat_df)
+    return(restore_tibble_class(lat_df, was_tibble))
   }
 
   #=== Great Circle Distance  ===
@@ -262,7 +265,7 @@ tax_range_space <- function(
     }
 
     # Return dataframe
-    return(gcd_df)
+    return(restore_tibble_class(gcd_df, was_tibble))
   }
   #=== Occupied grid cells  ===
   if (method == "occ") {
@@ -303,6 +306,6 @@ tax_range_space <- function(
       digits = 3
     )
     # Return data
-    return(oc_df)
+    return(restore_tibble_class(oc_df, was_tibble))
   }
 }

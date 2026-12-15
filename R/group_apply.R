@@ -89,6 +89,9 @@ group_apply <- function(data, group, fun, ...) {
 
   check_data_frame(data)
 
+  was_tibble <- inherits(data, "tbl_df")
+  data <- remove_tibble_class(data)
+
   check_character(group)
   if (length(group) == 0) {
     cli::cli_abort("{.arg group} must specify at least one column.")
@@ -171,5 +174,5 @@ group_apply <- function(data, group, fun, ...) {
   }
 
   # Return output
-  return(output_df)
+  return(restore_tibble_class(output_df, was_tibble))
 }

@@ -390,3 +390,23 @@ test_that("arg 'ext_orig' works", {
   expect_snapshot(tax_expand_time(data, ext_orig = 1), error = TRUE)
   expect_snapshot(tax_expand_time(data, ext_orig = NA), error = TRUE)
 })
+
+test_that("tax_expand_time() works the same with tibbles", {
+  skip_if_not_installed("tibble")
+  data <- data.frame(
+    name = c("A", "B", "C"),
+    max_ma = c(150, 60, 30),
+    min_ma = c(110, 20, 0)
+  )
+  bins <- time_bins(scale = "GTS2012", rank = "stage")
+  expect_equal(
+    tax_expand_time(
+      data = tibble::as_tibble(data),
+      bins = tibble::as_tibble(as.data.frame(bins))
+    ),
+    restore_tibble_class(
+      tax_expand_time(data = data, bins = bins),
+      was_tibble = TRUE
+    )
+  )
+})

@@ -95,6 +95,10 @@ tax_check <- function(
   # ARGUMENT CHECKS --------------------------------------------------------- #
 
   check_data_frame(data)
+
+  was_tibble <- inherits(data, "tbl_df")
+  data <- remove_tibble_class(data)
+
   check_column_presence(data, name)
 
   # Replace missing values with NA
@@ -249,8 +253,11 @@ tax_check <- function(
 
   # return
   if (verbose) {
-    return(list(synonyms = err, non_letter_name = nm, non_letter_group = gp))
+    return(restore_tibble_class(
+      list(synonyms = err, non_letter_name = nm, non_letter_group = gp),
+      was_tibble
+    ))
   } else {
-    return(err)
+    return(restore_tibble_class(err, was_tibble))
   }
 }

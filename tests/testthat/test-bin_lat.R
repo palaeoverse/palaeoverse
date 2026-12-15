@@ -72,3 +72,16 @@ test_that("bin_lat error handling", {
     error = TRUE
   )
 })
+
+test_that("bin_lat() works the same with tibbles", {
+  skip_if_not_installed("tibble")
+  data <- tetrapods[1:100, ]
+  bins <- lat_bins_degrees()
+  expect_equal(
+    bin_lat(
+      data = tibble::as_tibble(data),
+      bins = tibble::as_tibble(as.data.frame(bins))
+    ),
+    restore_tibble_class(bin_lat(data = data, bins = bins), was_tibble = TRUE)
+  )
+})

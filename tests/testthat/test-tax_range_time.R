@@ -518,3 +518,19 @@ test_that("plot argument 'axis' works", {
     error = TRUE
   )
 })
+
+test_that("tax_range_time() works the same with tibbles", {
+  skip_if_not_installed("tibble")
+  data <- subset(tetrapods, !is.na(order) & order != "NO_ORDER_SPECIFIED")
+  expect_equal(
+    tax_range_time(
+      data = tibble::as_tibble(data),
+      name = "order",
+      group = "class"
+    ),
+    restore_tibble_class(
+      tax_range_time(data = data, name = "order", group = "class"),
+      was_tibble = TRUE
+    )
+  )
+})

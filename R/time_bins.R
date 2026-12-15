@@ -171,6 +171,10 @@ time_bins <- function(
       )
     }
   }
+
+  was_tibble <- inherits(scale, "tbl_df")
+  scale <- remove_tibble_class(scale)
+
   if (is.data.frame(scale)) {
     check_column_presence(scale, "interval_name")
     check_column_presence(scale, "max_ma")
@@ -521,7 +525,7 @@ time_bins <- function(
       }
       assign <- list(df, assign)
       names(assign) <- c("Bins", "Assignation")
-      return(assign)
+      return(restore_tibble_class(assign, was_tibble))
     }
   }
   # Clean up --------------------------------------------------------------
@@ -529,7 +533,7 @@ time_bins <- function(
   df <- df[order(df$mid_ma, decreasing = TRUE), ]
   df$bin <- seq_len(nrow(df))
   row.names(df) <- NULL
-  return(df)
+  return(restore_tibble_class(df, was_tibble))
 }
 
 #' @param x `data.frame`. An object of class `"palaeoverse_time_bins"` created by `time_bins()`.

@@ -186,6 +186,9 @@ palaeorotate <- function(
 
   check_data_frame(data)
 
+  was_tibble <- inherits(data, "tbl_df")
+  data <- remove_tibble_class(data)
+
   check_column_presence(data, lng)
   check_column_presence(data, lat)
   check_column_presence(data, age)
@@ -570,5 +573,5 @@ palaeorotate <- function(
     )
   }
   # Return data
-  return(data)
+  return(restore_tibble_class(data, was_tibble))
 }

@@ -429,3 +429,24 @@ test_that("good error message if GPlates or Zenodo are not available", {
     error = TRUE
   )
 })
+
+test_that("palaeorotate() works the same with tibbles", {
+  skip_if_offline(host = "gws.gplates.org")
+  skip_if_not_installed("vcr")
+  skip_if_not_installed("tibble")
+
+  data <- data.frame(
+    lng = c(2, -103, -66),
+    lat = c(46, 35, -7),
+    age = c(88, 125, 300)
+  )
+
+  vcr::use_cassette("palaeorotate-paleomap", {
+    df_out <- palaeorotate(data, model = "PALEOMAP")
+  })
+  vcr::use_cassette("palaeorotate-paleomap", {
+    tbl_out <- palaeorotate(tibble::as_tibble(data), model = "PALEOMAP")
+  })
+
+  expect_equal(tbl_out, restore_tibble_class(df_out, was_tibble = TRUE))
+})

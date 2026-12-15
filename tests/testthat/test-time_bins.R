@@ -570,3 +570,12 @@ test_that("good error message if Macrostrat is down", {
     error = TRUE
   )
 })
+
+test_that("time_bins() works the same with tibbles", {
+  skip_if_not_installed("tibble")
+  scale <- GTS2020[GTS2020$rank == "stage", ]
+  expect_equal(
+    time_bins(scale = tibble::as_tibble(scale)),
+    restore_tibble_class(time_bins(scale = scale), was_tibble = TRUE)
+  )
+})

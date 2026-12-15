@@ -248,3 +248,40 @@ test_that("error handling for argument 'fun'", {
     error = TRUE
   )
 })
+
+test_that("group_apply() works the same with tibbles", {
+  skip_if_not_installed("tibble")
+  data <- subset(tetrapods[1:100, ], !is.na(genus))
+  expect_equal(
+    group_apply(data = tibble::as_tibble(data), group = "cc", fun = nrow),
+    restore_tibble_class(
+      group_apply(data = data, group = "cc", fun = nrow),
+      was_tibble = TRUE
+    )
+  )
+  expect_equal(
+    group_apply(
+      data = tibble::as_tibble(data),
+      group = "collection_no",
+      fun = tax_unique,
+      genus = "genus",
+      family = "family",
+      order = "order",
+      class = "class",
+      resolution = "genus"
+    ),
+    restore_tibble_class(
+      group_apply(
+        data = data,
+        group = "collection_no",
+        fun = tax_unique,
+        genus = "genus",
+        family = "family",
+        order = "order",
+        class = "class",
+        resolution = "genus"
+      ),
+      was_tibble = TRUE
+    )
+  )
+})

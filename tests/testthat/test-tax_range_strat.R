@@ -404,3 +404,23 @@ test_that("arguments 'plot_args', 'x_args' and 'y_args' are hard deprecated", {
     error = TRUE
   )
 })
+
+test_that("tax_range_strat() works the same with tibbles", {
+  skip_if_not_installed("tibble")
+  data <- data.frame(
+    taxon = tetrapods$accepted_name[1:50],
+    bed = rep(1:10, 5),
+    certainty = rep(0:1, 25)
+  )
+  expect_equal(
+    tax_range_strat(
+      data = tibble::as_tibble(data),
+      name = "taxon",
+      certainty = "certainty"
+    ),
+    restore_tibble_class(
+      tax_range_strat(data = data, name = "taxon", certainty = "certainty"),
+      was_tibble = TRUE
+    )
+  )
+})

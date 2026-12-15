@@ -252,3 +252,29 @@ test_that("arg 'verbose' works", {
   expect_snapshot(tax_check(dat, verbose = "a"), error = TRUE)
   expect_snapshot(tax_check(dat, verbose = NULL), error = TRUE)
 })
+
+test_that("tax_check() works the same with tibbles", {
+  skip_if_not_installed("tibble")
+  data <- tetrapods[1:500, ]
+  for (verbose in c(TRUE, FALSE)) {
+    expect_equal(
+      suppressWarnings(tax_check(
+        data = tibble::as_tibble(data),
+        name = "genus",
+        group = "family",
+        dis = 0.1,
+        verbose = verbose
+      )),
+      restore_tibble_class(
+        suppressWarnings(tax_check(
+          data = data,
+          name = "genus",
+          group = "family",
+          dis = 0.1,
+          verbose = verbose
+        )),
+        was_tibble = TRUE
+      )
+    )
+  }
+})

@@ -66,6 +66,9 @@ tax_expand_time <- function(
   ensure_args_are_named(exceptions = "data")
   check_data_frame(data)
 
+  was_tibble <- inherits(data, "tbl_df")
+  data <- remove_tibble_class(data)
+
   check_column_presence(data, max_ma)
   check_column_presence(data, min_ma)
 
@@ -86,6 +89,9 @@ tax_expand_time <- function(
     bins <- time_bins(rank = rank, scale = scale)
   } else {
     check_data_frame(bins)
+
+    bins <- remove_tibble_class(bins)
+
     check_column_presence(bins, "bin")
     check_column_presence(bins, "max_ma")
     check_column_presence(bins, "min_ma")
@@ -122,5 +128,5 @@ tax_expand_time <- function(
   dat <- dat[order(dat$this_is_a_unique_index_column_name), ]
   # remove the index column
   dat$this_is_a_unique_index_column_name <- NULL
-  dat
+  restore_tibble_class(dat, was_tibble)
 }

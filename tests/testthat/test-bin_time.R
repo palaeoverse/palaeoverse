@@ -579,3 +579,22 @@ test_that("bin_time errors with unnamed args", {
     error = TRUE
   )
 })
+
+test_that("bin_time() works the same with tibbles", {
+  skip_if_not_installed("tibble")
+  data <- tetrapods[1:100, ]
+  bins <- time_bins()
+  data_tbl <- tibble::as_tibble(data)
+  bins_tbl <- tibble::as_tibble(as.data.frame(bins))
+  for (method in c("mid", "majority", "all", "random", "point")) {
+    set.seed(1)
+    df_out <- suppressWarnings(
+      bin_time(data = data, bins = bins, method = method, reps = 2)
+    )
+    set.seed(1)
+    tbl_out <- suppressWarnings(
+      bin_time(data = data_tbl, bins = bins_tbl, method = method, reps = 2)
+    )
+    expect_equal(tbl_out, restore_tibble_class(df_out, was_tibble = TRUE))
+  }
+})

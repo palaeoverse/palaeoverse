@@ -131,6 +131,10 @@ look_up <- function(
 
   check_data_frame(data)
 
+  was_tibble <- inherits(data, "tbl_df")
+  data <- remove_tibble_class(data)
+  int_key <- remove_tibble_class(int_key)
+
   check_column_presence(data, early_interval)
   check_column_presence(data, late_interval)
 
@@ -485,5 +489,5 @@ look_up <- function(
     }
   }
 
-  if (!return_unassigned) data
+  if (!return_unassigned) restore_tibble_class(data, was_tibble)
 }

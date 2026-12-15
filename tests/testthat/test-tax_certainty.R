@@ -172,3 +172,21 @@ test_that("arg 'append' works", {
     error = TRUE
   )
 })
+
+test_that("tax_certainty() works the same with tibbles", {
+  skip_if_not_installed("tibble")
+  data <- tetrapods[1:100, ]
+  for (append in c(TRUE, FALSE)) {
+    expect_equal(
+      tax_certainty(
+        data = tibble::as_tibble(data),
+        name = "identified_name",
+        append = append
+      ),
+      restore_tibble_class(
+        tax_certainty(data = data, name = "identified_name", append = append),
+        was_tibble = TRUE
+      )
+    )
+  }
+})
