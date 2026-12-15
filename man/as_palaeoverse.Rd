@@ -51,6 +51,8 @@ We provide pre-filled templates for common data sources. You can use these templ
 code but you should ensure that they match your data. Feel free to open an issue at
 \url{https://github.com/palaeoverse/palaeoverse/issues} to suggest additional templates.
 
+Note that these templates might change in the future as data providers update them.
+
 \strong{Paleobiology Database (PBDB)}
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{as_palaeoverse(data, lat = "lat", lng = "lng")

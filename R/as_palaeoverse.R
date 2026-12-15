@@ -41,6 +41,8 @@
 #' code but you should ensure that they match your data. Feel free to open an issue at
 #' <https://github.com/palaeoverse/palaeoverse/issues> to suggest additional templates.
 #'
+#' Note that these templates might change in the future as data providers update them.
+#'
 #' **Paleobiology Database (PBDB)**
 #'
 #' ```r
@@ -52,7 +54,6 @@
 #' ```r
 #' as_palaeoverse(data, lat = "decimalLatitude", lng = "decimalLongitude")
 #' ```
-#'
 #'
 #' @export
 #'
