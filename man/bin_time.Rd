@@ -39,7 +39,7 @@ bin_time_point(
 )
 }
 \arguments{
-\item{data}{\code{dataframe}. A dataframe of the observations you
+\item{data}{\code{data.frame}. A dataframe of the observations you
 wish to bin. This dataframe should contain at least two columns with
 \code{numeric} values: maximum age of observation and minimum age of
 observation (see \code{max_ma}, \code{min_ma}). If required, \code{numeric} ages can be
@@ -54,7 +54,7 @@ treated as the minimum age for \code{data} and \code{bins}, e.g. "min_ma"
 treated as the maximum age for \code{data} and \code{bins}, e.g. "max_ma"
 (default).}
 
-\item{bins}{\code{dataframe}. A dataframe of the bins that you wish to
+\item{bins}{\code{data.frame}. A dataframe of the bins that you wish to
 allocate observations to such as that returned by
 \code{\link[palaeoverse:time_bins]{time_bins()}}. This dataframe must
 contain at least the following named columns: "bin" and those specified

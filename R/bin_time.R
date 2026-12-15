@@ -7,7 +7,7 @@
 #' `r lifecycle::badge("deprecated")` `bin_time()` is deprecated, use one of
 #' the other `bin_time_*()` functions instead.
 #'
-#' @param data \code{dataframe}. A dataframe of the observations you
+#' @param data \code{data.frame}. A dataframe of the observations you
 #'   wish to bin. This dataframe should contain at least two columns with
 #'   `numeric` values: maximum age of observation and minimum age of
 #'   observation (see `max_ma`, `min_ma`). If required, `numeric` ages can be
@@ -19,7 +19,7 @@
 #' @param max_ma \code{character}. The name of the column you wish to be
 #'   treated as the maximum age for `data` and `bins`, e.g. "max_ma"
 #'   (default).
-#' @param bins \code{dataframe}. A dataframe of the bins that you wish to
+#' @param bins \code{data.frame}. A dataframe of the bins that you wish to
 #'   allocate observations to such as that returned by
 #'   \code{\link[palaeoverse:time_bins]{time_bins()}}. This dataframe must
 #'   contain at least the following named columns: "bin" and those specified
