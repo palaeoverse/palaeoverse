@@ -67,6 +67,7 @@ reference:
   - tax_unique
   - palaeorotate
   - look_up
+  - map_interval_to_age
   - tax_expand_lat
   - tax_expand_time
   - tax_certainty
