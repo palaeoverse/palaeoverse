@@ -1,7 +1,7 @@
 #' Map numeric ages to interval names
 #'
-#' This function assigns the intervals of a geological timescale to
-#' occurrences based on their maximum and minimum ages.
+#' This function assigns observations to intervals of a geological timescale
+#' based on their maximum and minimum ages.
 #'
 #' @param data `data.frame`. A dataframe with `numeric` columns specifying
 #' the maximum and minimum age of each observation.

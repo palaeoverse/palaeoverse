@@ -32,8 +32,8 @@ Maastrichtian. Ages that fall outside of \code{scale} (or in a gap between
 its intervals) get \code{NA} and a warning is raised.
 }
 \description{
-This function assigns the intervals of a geological timescale to
-occurrences based on their maximum and minimum ages.
+This function assigns observations to intervals of a geological timescale
+based on their maximum and minimum ages.
 }
 \examples{
 data <- data.frame(
