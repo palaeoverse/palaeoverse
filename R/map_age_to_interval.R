@@ -14,15 +14,20 @@
 #' following named columns: `"interval_name"`, `"max_ma"` and `"min_ma"`
 #' (these columns must be `numeric`). Intervals must not overlap.
 #'
+#' @details
+#' Ages that fall outside of `scale` (or in a gap between its intervals) get
+#' `NA` and a warning is raised.
+#'
+#' An age falling on the boundary between two intervals is assigned depending
+#' on whether it is a minimum age or a maximum age. A maximum age on a boundary
+#' belongs to the younger interval, and a minimum age on a boundary belongs to
+#' the older interval.
+#'
 #' @return The input `data` with two appended columns: `early_interval_mapped`
 #' (interval of `scale` containing the maximum age) and
 #' `late_interval_mapped` (interval of `scale` containing the minimum age).
-#' An age falling on the boundary between two intervals is assigned to the
-#' interval that lies within the age range of the occurrence, e.g. a maximum
-#' age of 66 Ma is assigned to the Danian and a minimum age of 66 Ma to the
-#' Maastrichtian. Ages that fall outside of `scale` (or in a gap between
-#' its intervals) get `NA` and a warning is raised.
 #'
+#' @export
 #' @examples
 #' data <- data.frame(
 #'   name = c("A", "B", "C"),
@@ -31,8 +36,6 @@
 #' )
 #' map_age_to_interval(data, scale = time_bins(rank = "stage"))
 #' map_age_to_interval(data, scale = time_bins(rank = "period"))
-#'
-#' @export
 map_age_to_interval <- function(
   data,
   max_ma = "max_ma",

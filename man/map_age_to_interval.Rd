@@ -25,15 +25,19 @@ following named columns: \code{"interval_name"}, \code{"max_ma"} and \code{"min_
 The input \code{data} with two appended columns: \code{early_interval_mapped}
 (interval of \code{scale} containing the maximum age) and
 \code{late_interval_mapped} (interval of \code{scale} containing the minimum age).
-An age falling on the boundary between two intervals is assigned to the
-interval that lies within the age range of the occurrence, e.g. a maximum
-age of 66 Ma is assigned to the Danian and a minimum age of 66 Ma to the
-Maastrichtian. Ages that fall outside of \code{scale} (or in a gap between
-its intervals) get \code{NA} and a warning is raised.
 }
 \description{
 This function assigns observations to intervals of a geological timescale
 based on their maximum and minimum ages.
+}
+\details{
+Ages that fall outside of \code{scale} (or in a gap between its intervals) get
+\code{NA} and a warning is raised.
+
+An age falling on the boundary between two intervals is assigned depending
+on whether it is a minimum age or a maximum age. A maximum age on a boundary
+belongs to the younger interval, and a minimum age on a boundary belongs to
+the older interval.
 }
 \examples{
 data <- data.frame(
@@ -43,5 +47,4 @@ data <- data.frame(
 )
 map_age_to_interval(data, scale = time_bins(rank = "stage"))
 map_age_to_interval(data, scale = time_bins(rank = "period"))
-
 }
