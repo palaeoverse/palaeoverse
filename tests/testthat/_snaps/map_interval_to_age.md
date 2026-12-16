@@ -6,6 +6,14 @@
       Warning:
       2 intervals of `data` could not be found in `scale`: "foo" and "bar".
 
+---
+
+    Code
+      out <- map_interval_to_age(data, scale = GTS2020)
+    Condition
+      Warning:
+      4 intervals of `data` could not be found in `scale` (first 3): "a", "b", and "c".
+
 # negative ages are forbidden in scale
 
     Code
@@ -111,4 +119,14 @@
       Error in `map_interval_to_age()`:
       ! Each interval name in `scale` must have a single set of boundaries.
       i Interval with several boundaries: "Danian".
+
+---
+
+    Code
+      map_interval_to_age(data, scale = data.frame(interval_name = rep(c("a", "b",
+        "c", "d"), each = 2), max_ma = rep(c(2, 3), 4), min_ma = 1))
+    Condition
+      Error in `map_interval_to_age()`:
+      ! Each interval name in `scale` must have a single set of boundaries.
+      i Intervals with several boundaries (first 3): "a", "b", and "c".
 

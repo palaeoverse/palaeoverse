@@ -109,6 +109,13 @@ test_that("intervals not in scale give NA and a warning", {
       interval_min_ma = c(61.6, NA)
     )
   )
+
+  # Only the first 3 unknown intervals are reported.
+  data <- data.frame(
+    early_interval = c("a", "b", "c", "d"),
+    late_interval = c("a", "b", "c", "d")
+  )
+  expect_snapshot(out <- map_interval_to_age(data, scale = GTS2020))
 })
 
 test_that("negative ages are forbidden in scale", {
@@ -168,6 +175,18 @@ test_that("errors on wrong inputs", {
         interval_name = c("Danian", "Danian"),
         max_ma = c(66, 67),
         min_ma = c(61.6, 61.6)
+      )
+    ),
+    error = TRUE
+  )
+  # Only the first 3 ambiguous intervals are reported.
+  expect_snapshot(
+    map_interval_to_age(
+      data,
+      scale = data.frame(
+        interval_name = rep(c("a", "b", "c", "d"), each = 2),
+        max_ma = rep(c(2, 3), 4),
+        min_ma = 1
       )
     ),
     error = TRUE
