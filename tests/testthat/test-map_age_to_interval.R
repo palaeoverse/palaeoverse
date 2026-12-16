@@ -54,6 +54,37 @@ test_that("ages outside of scale give NA and a warning", {
   )
 })
 
+test_that("missing ages give NA without warning", {
+  data <- data.frame(max_ma = c(NA, NA, 70), min_ma = c(NA, 68, NA))
+  expect_no_warning(
+    out <- map_age_to_interval(data, scale = time_bins(rank = "stage"))
+  )
+  expect_equal(out$early_interval_mapped, c(NA, NA, "Maastrichtian"))
+  expect_equal(out$late_interval_mapped, c(NA, "Maastrichtian", NA))
+})
+
+test_that("negative ages outside of scale give NA and a warning", {
+  data <- data.frame(max_ma = c(-1, 5), min_ma = c(-5, -1))
+  expect_warning(
+    out <- map_age_to_interval(data, scale = time_bins(rank = "stage")),
+    "2 rows of `data` have ages that could not be mapped"
+  )
+  expect_equal(out$early_interval_mapped, c(NA, "Zanclean"))
+  expect_equal(out$late_interval_mapped, c(NA_character_, NA_character_))
+})
+
+test_that("negative ages work with a scale that has negative values", {
+  data <- data.frame(max_ma = c(-2, 5, 0), min_ma = c(-8, -3, 0))
+  scale <- data.frame(
+    interval_name = c("A", "B"),
+    max_ma = c(0, 10),
+    min_ma = c(-10, 0)
+  )
+  out <- map_age_to_interval(data, scale = scale)
+  expect_equal(out$early_interval_mapped, c("A", "B", "A"))
+  expect_equal(out$late_interval_mapped, c("A", "A", "B"))
+})
+
 test_that("map_age_to_interval errors with unnamed args", {
   data <- data.frame(max_ma = 70, min_ma = 68)
   expect_snapshot(map_age_to_interval(data, stages), error = TRUE)
@@ -98,4 +129,18 @@ test_that("errors on wrong inputs", {
     error = TRUE
   )
   expect_snapshot(map_age_to_interval(data, scale = GTS2020), error = TRUE)
+  expect_snapshot(
+    map_age_to_interval(
+      data,
+      scale = data.frame(interval_name = "A", max_ma = NA_real_, min_ma = 0)
+    ),
+    error = TRUE
+  )
+  expect_snapshot(
+    map_age_to_interval(
+      data,
+      scale = data.frame(interval_name = "A", max_ma = 100, min_ma = NA_real_)
+    ),
+    error = TRUE
+  )
 })

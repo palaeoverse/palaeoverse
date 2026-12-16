@@ -88,3 +88,21 @@
         * "Upper/Late Holocene" and "Holocene"
         * "Holocene" and "Quaternary"
 
+---
+
+    Code
+      map_age_to_interval(data, scale = data.frame(interval_name = "A", max_ma = NA_real_,
+        min_ma = 0))
+    Condition
+      Error in `map_age_to_interval()`:
+      ! Column "max_ma" in `scale` must not have missing values.
+
+---
+
+    Code
+      map_age_to_interval(data, scale = data.frame(interval_name = "A", max_ma = 100,
+        min_ma = NA_real_))
+    Condition
+      Error in `map_age_to_interval()`:
+      ! Column "min_ma" in `scale` must not have missing values.
+
