@@ -74,8 +74,25 @@ map_age_to_interval <- function(
   #    5   6
   # => overlap because all(c(2, 4) <= c(1, 5)) is false
   scale <- scale[order(scale$min_ma), ]
-  if (any(head(scale$max_ma, -1) > scale$min_ma[-1])) {
-    cli::cli_abort(c("Intervals in {.arg scale} must not overlap."))
+  overlap <- which(head(scale$max_ma, -1) > scale$min_ma[-1])
+  if (length(overlap) > 0) {
+    truncated <- if (length(overlap) > 3) " (first 3)" else ""
+    overlap <- head(overlap, n = 3)
+    # cli has no indented bullet type, so add the bullet to indented lines.
+    pairs <- paste0(
+      "{cli::symbol$bullet} {.val ",
+      scale$interval_name[overlap],
+      "} and {.val ",
+      scale$interval_name[overlap + 1],
+      "}"
+    )
+    cli::cli_abort(
+      c(
+        "Intervals in {.arg scale} must not overlap.",
+        "i" = "Overlapping intervals{truncated}:",
+        rlang::set_names(pairs, " ")
+      )
+    )
   }
 
   max_vals <- data[[max_ma]]

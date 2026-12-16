@@ -83,4 +83,8 @@
     Condition
       Error in `map_age_to_interval()`:
       ! Intervals in `scale` must not overlap.
+      i Overlapping intervals (first 3):
+        * "Meghalayan" and "Upper/Late Holocene"
+        * "Upper/Late Holocene" and "Holocene"
+        * "Holocene" and "Quaternary"
 
