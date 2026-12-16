@@ -8,7 +8,8 @@ map_age_to_interval(data, max_ma = "max_ma", min_ma = "min_ma", scale)
 }
 \arguments{
 \item{data}{\code{data.frame}. A dataframe with \code{numeric} columns specifying
-the maximum and minimum age of each observation.}
+the maximum and minimum age of each observation. Ages can be missing but
+not negative.}
 
 \item{max_ma}{\code{character}. Name of the column in \code{data} that contains
 the maximum age of the occurrences. Defaults to \code{"max_ma"}.}
@@ -19,7 +20,8 @@ the minimum age of the occurrences. Defaults to \code{"min_ma"}.}
 \item{scale}{\code{data.frame}. The timescale whose intervals are assigned,
 such as the output of \code{\link[=time_bins]{time_bins()}}. It must contain at least the
 following named columns: \code{"interval_name"}, \code{"max_ma"} and \code{"min_ma"}
-(these columns must be \code{numeric}). Intervals must not overlap.}
+(these columns must be \code{numeric}). Intervals must not overlap and ages
+must not be negative.}
 }
 \value{
 The input \code{data} with two appended columns: \code{early_interval_mapped}

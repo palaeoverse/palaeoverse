@@ -1,3 +1,29 @@
+# negative ages are forbidden
+
+    Code
+      map_age_to_interval(data.frame(max_ma = c(-1, 5), min_ma = c(-5, 1)), scale = stages)
+    Condition
+      Error in `map_age_to_interval()`:
+      ! Column "max_ma" in `data` must not contain negative values.
+
+---
+
+    Code
+      map_age_to_interval(data.frame(a = c(NA, 5), b = c(-1, 1)), max_ma = "a",
+      min_ma = "b", scale = stages)
+    Condition
+      Error in `map_age_to_interval()`:
+      ! Column "b" in `data` must not contain negative values.
+
+---
+
+    Code
+      map_age_to_interval(data.frame(max_ma = 5, min_ma = 1), scale = data.frame(
+        interval_name = c("A", "B"), max_ma = c(0, 10), min_ma = c(-10, 0)))
+    Condition
+      Error in `map_age_to_interval()`:
+      ! Column "min_ma" in `scale` must not contain negative values.
+
 # map_age_to_interval errors with unnamed args
 
     Code

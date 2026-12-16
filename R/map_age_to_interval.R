@@ -4,7 +4,8 @@
 #' based on their maximum and minimum ages.
 #'
 #' @param data `data.frame`. A dataframe with `numeric` columns specifying
-#' the maximum and minimum age of each observation.
+#' the maximum and minimum age of each observation. Ages can be missing but
+#' not negative.
 #' @param max_ma `character`. Name of the column in `data` that contains
 #' the maximum age of the occurrences. Defaults to `"max_ma"`.
 #' @param min_ma `character`. Name of the column in `data` that contains
@@ -12,7 +13,8 @@
 #' @param scale `data.frame`. The timescale whose intervals are assigned,
 #' such as the output of [time_bins()]. It must contain at least the
 #' following named columns: `"interval_name"`, `"max_ma"` and `"min_ma"`
-#' (these columns must be `numeric`). Intervals must not overlap.
+#' (these columns must be `numeric`). Intervals must not overlap and ages
+#' must not be negative.
 #'
 #' @details
 #' Ages that fall outside of `scale` (or in a gap between its intervals) get
@@ -50,6 +52,14 @@ map_age_to_interval <- function(
   check_class(data, max_ma, "numeric")
   check_class(data, min_ma, "numeric")
   check_min_lower_than_max(data, min_column = min_ma, max_column = max_ma)
+  # Not check_range(): missing ages are allowed here.
+  for (col in c(max_ma, min_ma)) {
+    if (any(data[[col]] < 0, na.rm = TRUE)) {
+      cli::cli_abort(
+        "Column {.val {col}} in {.arg data} must not contain negative values."
+      )
+    }
+  }
 
   check_data_frame(scale)
   check_column_presence(scale, "interval_name")
@@ -60,6 +70,12 @@ map_age_to_interval <- function(
   check_na(scale, "max_ma")
   check_na(scale, "min_ma")
   check_min_lower_than_max(scale, min_column = "min_ma", max_column = "max_ma")
+  # `max_ma` can't be negative either since it is larger than `min_ma`.
+  if (any(scale$min_ma < 0)) {
+    cli::cli_abort(
+      "Column {.val min_ma} in {.arg scale} must not contain negative values."
+    )
+  }
 
   # Check whether the intervals overlap: sort by the lower bound and check whether the upper
   # bound in row i is larger than the lower bound in row i+1.
