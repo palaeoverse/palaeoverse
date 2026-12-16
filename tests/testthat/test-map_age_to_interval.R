@@ -19,10 +19,14 @@ test_that("ages on boundaries stay within the age range of the occurrence", {
     "1 row of `data` has ages that could not be mapped"
   )
   expect_equal(
-    out$early_interval_mapped,
-    c("Danian", "Meghalayan", "Fortunian")
+    out,
+    data.frame(
+      max_ma = c(66, 0, 541),
+      min_ma = c(66, 0, 541),
+      early_interval_mapped = c("Danian", "Meghalayan", "Fortunian"),
+      late_interval_mapped = c("Maastrichtian", "Meghalayan", NA)
+    )
   )
-  expect_equal(out$late_interval_mapped, c("Maastrichtian", "Meghalayan", NA))
 })
 
 test_that("works with custom column names and custom scales", {
@@ -32,9 +36,15 @@ test_that("works with custom column names and custom scales", {
     max_ma = c(10, 30, 20),
     min_ma = c(0, 20, 10)
   )
-  out <- map_age_to_interval(data, max_ma = "a", min_ma = "b", scale = scale)
-  expect_equal(out$early_interval_mapped, c("A", "B"))
-  expect_equal(out$late_interval_mapped, c("A", "C"))
+  expect_equal(
+    map_age_to_interval(data, max_ma = "a", min_ma = "b", scale = scale),
+    data.frame(
+      a = c(5, 25),
+      b = c(1, 15),
+      early_interval_mapped = c("A", "B"),
+      late_interval_mapped = c("A", "C")
+    )
+  )
 })
 
 test_that("ages outside of scale give NA and a warning", {
@@ -59,8 +69,15 @@ test_that("missing ages give NA without warning", {
   expect_no_warning(
     out <- map_age_to_interval(data, scale = time_bins(rank = "stage"))
   )
-  expect_equal(out$early_interval_mapped, c(NA, NA, "Maastrichtian"))
-  expect_equal(out$late_interval_mapped, c(NA, "Maastrichtian", NA))
+  expect_equal(
+    out,
+    data.frame(
+      max_ma = c(NA, NA, 70),
+      min_ma = c(NA, 68, NA),
+      early_interval_mapped = c(NA, NA, "Maastrichtian"),
+      late_interval_mapped = c(NA, "Maastrichtian", NA)
+    )
+  )
 })
 
 test_that("negative ages outside of scale give NA and a warning", {
@@ -69,8 +86,15 @@ test_that("negative ages outside of scale give NA and a warning", {
     out <- map_age_to_interval(data, scale = time_bins(rank = "stage")),
     "2 rows of `data` have ages that could not be mapped"
   )
-  expect_equal(out$early_interval_mapped, c(NA, "Zanclean"))
-  expect_equal(out$late_interval_mapped, c(NA_character_, NA_character_))
+  expect_equal(
+    out,
+    data.frame(
+      max_ma = c(-1, 5),
+      min_ma = c(-5, -1),
+      early_interval_mapped = c(NA, "Zanclean"),
+      late_interval_mapped = c(NA_character_, NA_character_)
+    )
+  )
 })
 
 test_that("negative ages work with a scale that has negative values", {
@@ -80,9 +104,15 @@ test_that("negative ages work with a scale that has negative values", {
     max_ma = c(0, 10),
     min_ma = c(-10, 0)
   )
-  out <- map_age_to_interval(data, scale = scale)
-  expect_equal(out$early_interval_mapped, c("A", "B", "A"))
-  expect_equal(out$late_interval_mapped, c("A", "A", "B"))
+  expect_equal(
+    map_age_to_interval(data, scale = scale),
+    data.frame(
+      max_ma = c(-2, 5, 0),
+      min_ma = c(-8, -3, 0),
+      early_interval_mapped = c("A", "B", "A"),
+      late_interval_mapped = c("A", "A", "B")
+    )
+  )
 })
 
 test_that("map_age_to_interval errors with unnamed args", {
