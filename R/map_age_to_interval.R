@@ -69,13 +69,13 @@ map_age_to_interval <- function(
   #    1   2
   #    3   4
   #    5   6
-  # => no overlap because all(c(2, 4) <= c(3, 5)) is true
+  # -> no overlap because all(c(2, 4) <= c(3, 5)) is true
   #
   #    L   U
   #    1   2
   #    1   4
   #    5   6
-  # => overlap because all(c(2, 4) <= c(1, 5)) is false
+  # -> overlap because all(c(2, 4) <= c(1, 5)) is false
   scale <- scale[order(scale$min_ma), ]
   overlap <- which(head(scale$max_ma, -1) > scale$min_ma[-1])
   if (length(overlap) > 0) {
