@@ -12,7 +12,7 @@
 #' @param scale `data.frame`. The timescale whose intervals are assigned,
 #' such as the output of [time_bins()]. It must contain at least the
 #' following named columns: `"interval_name"`, `"max_ma"` and `"min_ma"`
-#' (`numeric`). Intervals must not overlap.
+#' (these columns must be `numeric`). Intervals must not overlap.
 #'
 #' @return The input `data` with two appended columns: `early_interval_mapped`
 #' (interval of `scale` containing the maximum age) and
