@@ -27,8 +27,7 @@ contains the latest interval of the occurrences. Defaults to
 used, such as \link{GTS2020} or the output of \code{\link[=time_bins]{time_bins()}}. It must contain at
 least the following named columns: \code{"interval_name"}, \code{"max_ma"} and
 \code{"min_ma"} (the last two must be \code{numeric}). Ages must not be negative.
-Unlike in \code{\link[=map_age_to_interval]{map_age_to_interval()}}, intervals can overlap, so \code{scale} can
-contain several ranks.}
+Intervals can overlap.}
 }
 \value{
 The input \code{data} with three appended columns: \code{interval_max_ma}
@@ -43,10 +42,9 @@ of a geological timescale.
 }
 \details{
 A missing or empty latest interval is filled with the earliest interval,
-following the convention of the
-\href{https://paleobiodb.org}{Paleobiology Database} where the latest interval
-is only given if it differs from the earliest one. A missing earliest
-interval gives \code{NA} ages.
+following the convention of the \href{https://paleobiodb.org}{Paleobiology Database}
+where the latest interval is only given if it differs from the earliest one.
+A missing earliest interval gives \code{NA} ages.
 
 Interval names that are not found in \code{scale} get \code{NA} ages and a warning
 is raised.
