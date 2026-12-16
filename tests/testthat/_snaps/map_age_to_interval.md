@@ -1,0 +1,86 @@
+# map_age_to_interval errors with unnamed args
+
+    Code
+      map_age_to_interval(data, stages)
+    Condition
+      Error in `map_age_to_interval()`:
+      ! All arguments must be named (except for `data`).
+      i Currently, there is 1 argument that should be named.
+
+---
+
+    Code
+      map_age_to_interval(data = data, stages)
+    Condition
+      Error in `map_age_to_interval()`:
+      ! All arguments must be named (except for `data`).
+      i Currently, there is 1 argument that should be named.
+
+---
+
+    Code
+      map_age_to_interval(data, stages, "foo")
+    Condition
+      Error in `map_age_to_interval()`:
+      ! All arguments must be named (except for `data`).
+      i Currently, there are 2 arguments that should be named.
+
+# errors on wrong inputs
+
+    Code
+      map_age_to_interval(data)
+    Condition
+      Error in `map_age_to_interval()`:
+      ! `scale` must be of class <data.frame>, not absent.
+
+---
+
+    Code
+      map_age_to_interval(1, scale = time_bins(rank = "stage"))
+    Condition
+      Error in `map_age_to_interval()`:
+      ! `data` must be of class <data.frame>, not the number 1.
+
+---
+
+    Code
+      map_age_to_interval(data, max_age = "foo", scale = time_bins(rank = "stage"))
+    Condition
+      Error in `map_age_to_interval()`:
+      ! Column "foo" not found in `data`.
+
+---
+
+    Code
+      map_age_to_interval(data.frame(max_ma = "a", min_ma = 1), scale = time_bins(
+        rank = "stage"))
+    Condition
+      Error in `map_age_to_interval()`:
+      ! Column "max_ma" in `data` must be of class <numeric>, not <character>.
+
+---
+
+    Code
+      map_age_to_interval(data.frame(max_ma = 1, min_ma = "a"), scale = time_bins(
+        rank = "stage"))
+    Condition
+      Error in `map_age_to_interval()`:
+      ! Column "min_ma" in `data` must be of class <numeric>, not <character>.
+
+---
+
+    Code
+      map_age_to_interval(data.frame(max_ma = 1, min_ma = 2), scale = time_bins(rank = "stage"))
+    Condition
+      Error in `map_age_to_interval()`:
+      ! Maximum age must be larger than or equal to minimum age.
+      i Row(s) of `data` where "max_ma" is smaller than "min_ma": 1.
+
+---
+
+    Code
+      map_age_to_interval(data, scale = GTS2020)
+    Condition
+      Error in `map_age_to_interval()`:
+      ! Intervals in `scale` must not overlap.
+
