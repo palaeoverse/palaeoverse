@@ -4,16 +4,16 @@
 \alias{map_age_to_interval}
 \title{Map numeric ages to interval names}
 \usage{
-map_age_to_interval(data, max_age = "max_ma", min_age = "min_ma", scale)
+map_age_to_interval(data, max_ma = "max_ma", min_ma = "min_ma", scale)
 }
 \arguments{
 \item{data}{\code{data.frame}. A dataframe with \code{numeric} columns specifying
 the maximum and minimum age of each observation.}
 
-\item{max_age}{\code{character}. Name of the column in \code{data} that contains
+\item{max_ma}{\code{character}. Name of the column in \code{data} that contains
 the maximum age of the occurrences. Defaults to \code{"max_ma"}.}
 
-\item{min_age}{\code{character}. Name of the column in \code{data} that contains
+\item{min_ma}{\code{character}. Name of the column in \code{data} that contains
 the minimum age of the occurrences. Defaults to \code{"min_ma"}.}
 
 \item{scale}{\code{data.frame}. The timescale whose intervals are assigned,

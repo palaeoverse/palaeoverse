@@ -32,7 +32,7 @@ test_that("works with custom column names and custom scales", {
     max_ma = c(10, 30, 20),
     min_ma = c(0, 20, 10)
   )
-  out <- map_age_to_interval(data, max_age = "a", min_age = "b", scale = scale)
+  out <- map_age_to_interval(data, max_ma = "a", min_ma = "b", scale = scale)
   expect_equal(out$early_interval_mapped, c("A", "B"))
   expect_equal(out$late_interval_mapped, c("A", "C"))
 })
@@ -71,7 +71,7 @@ test_that("errors on wrong inputs", {
   expect_snapshot(
     map_age_to_interval(
       data,
-      max_age = "foo",
+      max_ma = "foo",
       scale = time_bins(rank = "stage")
     ),
     error = TRUE

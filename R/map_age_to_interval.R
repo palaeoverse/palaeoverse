@@ -5,9 +5,9 @@
 #'
 #' @param data `data.frame`. A dataframe with `numeric` columns specifying
 #' the maximum and minimum age of each observation.
-#' @param max_age `character`. Name of the column in `data` that contains
+#' @param max_ma `character`. Name of the column in `data` that contains
 #' the maximum age of the occurrences. Defaults to `"max_ma"`.
-#' @param min_age `character`. Name of the column in `data` that contains
+#' @param min_ma `character`. Name of the column in `data` that contains
 #' the minimum age of the occurrences. Defaults to `"min_ma"`.
 #' @param scale `data.frame`. The timescale whose intervals are assigned,
 #' such as the output of [time_bins()]. It must contain at least the
@@ -35,18 +35,18 @@
 #' @export
 map_age_to_interval <- function(
   data,
-  max_age = "max_ma",
-  min_age = "min_ma",
+  max_ma = "max_ma",
+  min_ma = "min_ma",
   scale
 ) {
   ensure_args_are_named(exceptions = "data")
 
   check_data_frame(data)
-  check_column_presence(data, max_age)
-  check_column_presence(data, min_age)
-  check_class(data, max_age, "numeric")
-  check_class(data, min_age, "numeric")
-  check_min_lower_than_max(data, min_column = min_age, max_column = max_age)
+  check_column_presence(data, max_ma)
+  check_column_presence(data, min_ma)
+  check_class(data, max_ma, "numeric")
+  check_class(data, min_ma, "numeric")
+  check_min_lower_than_max(data, min_column = min_ma, max_column = max_ma)
 
   check_data_frame(scale)
   check_column_presence(scale, "interval_name")
@@ -78,8 +78,8 @@ map_age_to_interval <- function(
     cli::cli_abort(c("Intervals in {.arg scale} must not overlap."))
   }
 
-  max_vals <- data[[max_age]]
-  min_vals <- data[[min_age]]
+  max_vals <- data[[max_ma]]
+  min_vals <- data[[min_ma]]
 
   # How to find which interval an age falls into?
   #

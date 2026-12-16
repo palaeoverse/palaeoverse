@@ -44,7 +44,7 @@
 ---
 
     Code
-      map_age_to_interval(data, max_age = "foo", scale = time_bins(rank = "stage"))
+      map_age_to_interval(data, max_ma = "foo", scale = time_bins(rank = "stage"))
     Condition
       Error in `map_age_to_interval()`:
       ! Column "foo" not found in `data`.
