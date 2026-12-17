@@ -62,6 +62,7 @@ toBibtex(citation("palaeoverse"))
 
 
 
+
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
 <!-- prettier-ignore-start -->
 <!-- markdownlint-disable -->
@@ -140,6 +141,12 @@ All contributions to this project are gratefully acknowledged using the [`allcon
 
 <tr>
 <td align="center">
+<a href="https://github.com/chenyangsu">
+<img src="https://avatars.githubusercontent.com/u/38952877?v=4" width="100px;" alt=""/>
+</a><br>
+<a href="https://github.com/palaeoverse/palaeoverse/commits?author=chenyangsu">chenyangsu</a>
+</td>
+<td align="center">
 <a href="https://github.com/jf15558">
 <img src="https://avatars.githubusercontent.com/u/50243608?v=4" width="100px;" alt=""/>
 </a><br>
@@ -163,16 +170,16 @@ All contributions to this project are gratefully acknowledged using the [`allcon
 </a><br>
 <a href="https://github.com/palaeoverse/palaeoverse/commits?author=emejia57">emejia57</a>
 </td>
+</tr>
+
+
+<tr>
 <td align="center">
 <a href="https://github.com/emmadunne">
 <img src="https://avatars.githubusercontent.com/u/39518460?u=b60502ce9024c636176df58bdfc0724ddfe239d4&v=4" width="100px;" alt=""/>
 </a><br>
 <a href="https://github.com/palaeoverse/palaeoverse/commits?author=emmadunne">emmadunne</a>
 </td>
-</tr>
-
-
-<tr>
 <td align="center">
 <a href="https://github.com/AlfioAlessandroChiarenza">
 <img src="https://avatars.githubusercontent.com/u/26324745?u=9134936e40f06e66e14e78ab3be556e22456966e&v=4" width="100px;" alt=""/>
@@ -197,16 +204,16 @@ All contributions to this project are gratefully acknowledged using the [`allcon
 </a><br>
 <a href="https://github.com/palaeoverse/palaeoverse/commits?author=mcnikolic">mcnikolic</a>
 </td>
+</tr>
+
+
+<tr>
 <td align="center">
 <a href="https://github.com/obrl-soil">
 <img src="https://avatars.githubusercontent.com/u/17308388?u=90c895e739a5666dfb77c009600a17d3f715920b&v=4" width="100px;" alt=""/>
 </a><br>
 <a href="https://github.com/palaeoverse/palaeoverse/commits?author=obrl-soil">obrl-soil</a>
 </td>
-</tr>
-
-
-<tr>
 <td align="center">
 <a href="https://github.com/michaelchin">
 <img src="https://avatars.githubusercontent.com/u/2688316?u=d1a43ac8b8b7288570ad68a59c875440106b9b73&v=4" width="100px;" alt=""/>
@@ -231,6 +238,10 @@ All contributions to this project are gratefully acknowledged using the [`allcon
 </a><br>
 <a href="https://github.com/palaeoverse/palaeoverse/commits?author=erinmdillon">erinmdillon</a>
 </td>
+</tr>
+
+
+<tr>
 <td align="center">
 <a href="https://github.com/Taha-Waqar">
 <img src="https://avatars.githubusercontent.com/u/111909164?v=4" width="100px;" alt=""/>
@@ -244,6 +255,7 @@ All contributions to this project are gratefully acknowledged using the [`allcon
 <!-- markdownlint-enable -->
 <!-- prettier-ignore-end -->
 <!-- ALL-CONTRIBUTORS-LIST:END -->
+
 
 
 
