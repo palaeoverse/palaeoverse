@@ -7,7 +7,7 @@
 as_palaeoverse(data, lat, lng)
 }
 \arguments{
-\item{data}{\code{dataframe}. The occurrence dataframe that will be passed as input
+\item{data}{\code{data.frame}. The occurrence dataframe that will be passed as input
 to other \code{palaeoverse} functions.}
 
 \item{lat}{\code{character}. The name of the column you wish to be treated
@@ -27,6 +27,11 @@ automatically used in subsequent \code{palaeoverse} functions.
 so that you don't need to pass these names every time. You can find pre-filled
 templates for common data sources in the "Templates" section below.
 
+These column names are stored in the data attributes, available via \code{attributes()}.
+Note that some functions (e.g. \code{merge()} or \code{dplyr::summarise()}) remove the attributes
+of their input, so it is best to process the data before calling \code{as_palaeoverse()} and
+the other \code{palaeoverse} functions.
+
 All \code{palaeoverse} functions use this preference order:
 \enumerate{
 \item if a value is explicitly passed in a call, e.g. \code{bin_lat(lat = "lat", ...)}, then it
@@ -39,17 +44,13 @@ a. if this attribute is found, it is used;
 
 b. otherwise, the default argument value is used.
 }
-
-These column names are stored in the data attributes, available via \code{attributes()}.
-Note that some functions (e.g. \code{merge()} or \code{dplyr::summarise()}) remove the attributes
-of their input, so it is best to process the data before calling \code{as_palaeoverse()} and
-the other \code{palaeoverse} functions.
 }
 \section{Templates}{
 
-We provide pre-filled templates for common data sources. You can use these templates in your
-code but you should ensure that they match your data. Feel free to open an issue at
-\url{https://github.com/palaeoverse/palaeoverse/issues} to suggest additional templates.
+We provide pre-filled templates for common data providers. You can use these templates in your
+code but you should ensure that they match your data. Feel free to
+\href{https://github.com/palaeoverse/palaeoverse/issues}{open an issue} to suggest additional
+templates, or if you think an existing one needs updating.
 
 Note that these templates might change in the future as data providers update them.
 
@@ -67,13 +68,13 @@ Note that these templates might change in the future as data providers update th
 \examples{
 # We have a dataframe where the latitude values are stored in "my_lat" column
 dat <- data.frame(
-  id = 1:5,
-  my_lat = c(36.304443, -32.366669, -32.10611, 33.611668, 33.809723),
-  lng = c(-106.347778, 22, 26.509722, -98.933609, -99.199997)
+  genus = c("Procolophon", "Araeoscelis", "Broiliellus"),
+  latitude = c(-32.10, 33.61, 33.80),
+  longitude = c(26.50, -98.93, -99.20)
 )
 
 # We can store this information as an attribute with as_palaeoverse()
-dat <- as_palaeoverse(dat, lat = "my_lat", lng = "lng")
+dat <- as_palaeoverse(dat, lat = "latitude", lng = "longitude")
 
 # Other palaeoverse functions that have a "lat" argument will now automatically use
 # this information (unless another value is explicitly passed in the call)

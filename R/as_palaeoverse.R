@@ -4,7 +4,7 @@
 #' This function allows you to define default argument values so that they are
 #' automatically used in subsequent `palaeoverse` functions.
 #'
-#' @param data `dataframe`. The occurrence dataframe that will be passed as input
+#' @param data `data.frame`. The occurrence dataframe that will be passed as input
 #' to other `palaeoverse` functions.
 #' @param lat `character`. The name of the column you wish to be treated
 #' as the input latitude (e.g. "lat" or "p_lat"). This column should contain
@@ -18,6 +18,11 @@
 #' so that you don't need to pass these names every time. You can find pre-filled
 #' templates for common data sources in the "Templates" section below.
 #'
+#' These column names are stored in the data attributes, available via `attributes()`.
+#' Note that some functions (e.g. `merge()` or `dplyr::summarise()`) remove the attributes
+#' of their input, so it is best to process the data before calling `as_palaeoverse()` and
+#' the other `palaeoverse` functions.
+#'
 #' All `palaeoverse` functions use this preference order:
 #'
 #' 1. if a value is explicitly passed in a call, e.g. `bin_lat(lat = "lat", ...)`, then it
@@ -30,15 +35,11 @@
 #'
 #'      b. otherwise, the default argument value is used.
 #'
-#' These column names are stored in the data attributes, available via `attributes()`.
-#' Note that some functions (e.g. `merge()` or `dplyr::summarise()`) remove the attributes
-#' of their input, so it is best to process the data before calling `as_palaeoverse()` and
-#' the other `palaeoverse` functions.
-#'
 #' @section Templates:
-#' We provide pre-filled templates for common data sources. You can use these templates in your
-#' code but you should ensure that they match your data. Feel free to open an issue at
-#' <https://github.com/palaeoverse/palaeoverse/issues> to suggest additional templates.
+#' We provide pre-filled templates for common data providers. You can use these templates in your
+#' code but you should ensure that they match your data. Feel free to
+#' [open an issue](https://github.com/palaeoverse/palaeoverse/issues) to suggest additional
+#' templates, or if you think an existing one needs updating.
 #'
 #' Note that these templates might change in the future as data providers update them.
 #'
@@ -59,13 +60,13 @@
 #' @examples
 #' # We have a dataframe where the latitude values are stored in "my_lat" column
 #' dat <- data.frame(
-#'   id = 1:5,
-#'   my_lat = c(36.304443, -32.366669, -32.10611, 33.611668, 33.809723),
-#'   lng = c(-106.347778, 22, 26.509722, -98.933609, -99.199997)
+#'   genus = c("Procolophon", "Araeoscelis", "Broiliellus"),
+#'   latitude = c(-32.10, 33.61, 33.80),
+#'   longitude = c(26.50, -98.93, -99.20)
 #' )
 #'
 #' # We can store this information as an attribute with as_palaeoverse()
-#' dat <- as_palaeoverse(dat, lat = "my_lat", lng = "lng")
+#' dat <- as_palaeoverse(dat, lat = "latitude", lng = "longitude")
 #'
 #' # Other palaeoverse functions that have a "lat" argument will now automatically use
 #' # this information (unless another value is explicitly passed in the call)
