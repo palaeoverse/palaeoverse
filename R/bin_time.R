@@ -49,13 +49,10 @@
 #' For `bin_time_majority()`, an additional column of the majority percentage overlap
 #' (`overlap_percentage`) is also appended.
 #'
-#' For `bin_time_random()` and `bin_time_point()`, a \code{dataframe} made of
-#' \code{reps} stacked copies of `data` is returned, with the following appended
-#' columns: occurrence id (`id`), number of bins that the occurrence age range
-#' covers (`n_bins`), replication number (`rep`), and bin assignment
-#' (`bin_assignment`). The random method also appends the bin midpoint
-#' (`bin_midpoint`) and the point method appends the point age estimates
-#' (`point_estimates`).
+#' For `bin_time_random()` and `bin_time_point()`, a `dataframe` made of `reps` stacked
+#' copies of `data` is returned, with an extra column for the replication number (`rep`).
+#' The random method also appends the bin midpoint (`bin_midpoint`), and the point method
+#' appends the point age estimates (`point_estimates`).
 #'
 #' @details Five approaches (methods) exist for assigning observations to time
 #'   bins:
@@ -77,7 +74,7 @@
 #'   determines the number of times the sample process is repeated. All
 #'   replications are stacked in the returned dataframe and identified by the
 #'   `rep` column. If desired, users can split it into a list of dataframes
-#'   using \code{split(x, x$rep)}.
+#'   using `split(x, x$rep)`.
 #' - Point: `bin_time_point()` randomly samples X (`reps`) amount of point age
 #'   estimates from the age range of the observation. Sampling follows a
 #'   user-input probability density function such
@@ -90,7 +87,7 @@
 #'   number of times the sample process is repeated. All replications are
 #'   stacked in the returned dataframe and identified by the `rep` column. If
 #'   desired, users can split it into a list of dataframes using
-#'   \code{split(x, x$rep)}.
+#'   `split(x, x$rep)`.
 #'
 #' @section Developer(s): Christopher D. Dean & Lewis A. Jones
 #' @section Reviewer(s): William Gearty

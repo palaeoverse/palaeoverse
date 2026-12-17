@@ -88,13 +88,10 @@ bin assignment (\code{bin_assignment}), and bin midpoint (\code{bin_midpoint}).
 For \code{bin_time_majority()}, an additional column of the majority percentage overlap
 (\code{overlap_percentage}) is also appended.
 
-For \code{bin_time_random()} and \code{bin_time_point()}, a \code{dataframe} made of
-\code{reps} stacked copies of \code{data} is returned, with the following appended
-columns: occurrence id (\code{id}), number of bins that the occurrence age range
-covers (\code{n_bins}), replication number (\code{rep}), and bin assignment
-(\code{bin_assignment}). The random method also appends the bin midpoint
-(\code{bin_midpoint}) and the point method appends the point age estimates
-(\code{point_estimates}).
+For \code{bin_time_random()} and \code{bin_time_point()}, a \code{dataframe} made of \code{reps} stacked
+copies of \code{data} is returned, with an extra column for the replication number (\code{rep}).
+The random method also appends the bin midpoint (\code{bin_midpoint}), and the point method
+appends the point age estimates (\code{point_estimates}).
 }
 \description{
 These functions assign observations to specified time bins based on
