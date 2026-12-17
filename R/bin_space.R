@@ -71,8 +71,8 @@
 #'
 #' # Bin data using a hexagonal equal-area grid and sub-grid
 #' ex2 <- data |>
-#'   bin_space(bins = space_bins(spacing = 1000)) |>
-#'   bin_space(bins = space_bins(spacing = 250))
+#'   bin_space(bins = space_bins(spacing = 3000)) |>
+#'   bin_space(bins = space_bins(spacing = 1000))
 #'
 #' plot(ex2, main = "Reefs", subtitles = c("Africa", "Pacific", "Americas"))
 #'
