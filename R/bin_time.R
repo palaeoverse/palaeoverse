@@ -334,8 +334,6 @@ bin_time_random <- function(
   })
 
   data <- stack_reps(data, reps)
-  # Column-major order matches the row order of `data`: all occurrences of rep
-  # 1, then of rep 2, etc.
   data$bin_assignment <- as.vector(do.call(rbind, occ_list))
   data$bin_midpoint <- bins[["mid_ma"]][match(
     data[["bin_assignment"]],
