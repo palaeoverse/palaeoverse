@@ -133,7 +133,7 @@ Bethany Allen & Kilian Eichenseer
 data("reefs")
 
 # Reduce data for plotting
-data <- reefs[1:250, ]
+data <- reefs[1:50, ]
 
 # Bin data using a hexagonal equal-area grid
 ex1 <- bin_space(data = data, bins = space_bins(spacing = 500))
@@ -151,7 +151,7 @@ plot(ex2, main = "Reefs", subtitles = c("Africa", "Pacific", "Americas"))
 
 # EXAMPLE: rarefy
 # Load data
-data <- tetrapods[1:250, ]
+data <- tetrapods[1:50, ]
 
 # Assign to spatial bins and sub-bins
 data <- data |>
