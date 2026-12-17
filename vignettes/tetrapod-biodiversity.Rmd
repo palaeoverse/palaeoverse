@@ -292,7 +292,7 @@ unique_genera <- unique(coll_genera[, c("unique_name", "collection_no")])
 coll_taxa <- group_apply(unique_genera, group = "collection_no", fun = nrow)
 
 # Rename column names:
-colnames(coll_taxa) <- c("n_taxa", "collection_no")
+colnames(coll_taxa) <- c("collection_no", "n_taxa")
 
 # Take a quick look at the new dataframe
 head(coll_taxa)
