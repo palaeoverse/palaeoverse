@@ -96,6 +96,10 @@ tax_range_strat <- function(
   ensure_args_are_named(exceptions = "data")
 
   check_data_frame(data)
+
+  was_tibble <- inherits(data, "tbl_df")
+  data <- remove_tibble_class(data)
+
   check_column_presence(data, name)
   check_column_presence(data, level)
 
@@ -223,7 +227,7 @@ tax_range_strat <- function(
     c("ID", level, certainty)
   ]
 
-  return(ranges)
+  return(restore_tibble_class(ranges, was_tibble))
 }
 
 
@@ -410,7 +414,7 @@ plot.palaeoverse_tax_range_strat <- function(
   # Groups provided?
   if (!is.null(group)) {
     # Calculate plotting values for groups
-    s <- split(x = ranges, f = ranges[, group])
+    s <- split(x = ranges, f = ranges[[group]])
     vals_rect <- lapply(s, function(x) cbind(min(x$ID), max(x$ID)))
     # Define colours
     cols_rect <- if (is.null(col.group)) {

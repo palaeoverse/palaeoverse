@@ -96,6 +96,9 @@ tax_range_time <- function(
 
   check_data_frame(data)
 
+  was_tibble <- inherits(data, "tbl_df")
+  data <- remove_tibble_class(data)
+
   check_column_presence(data, name)
   check_column_presence(data, min_ma)
   check_column_presence(data, max_ma)
@@ -235,7 +238,7 @@ tax_range_time <- function(
     }
   }
 
-  return(temp_df)
+  return(restore_tibble_class(temp_df, was_tibble))
 }
 
 
@@ -371,7 +374,7 @@ plot.palaeoverse_tax_range_time <- function(
   # Groups provided?
   if (!is.null(group)) {
     # Calculate plotting values for groups
-    s <- split(x = x, f = x[, group])
+    s <- split(x = x, f = x[[group]])
     vals_rect <- lapply(s, function(x) {
       cbind(min(x$taxon_id), max(x$taxon_id))
     })

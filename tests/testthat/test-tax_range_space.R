@@ -301,3 +301,23 @@ test_that("argument 'coords' works", {
     error = TRUE
   )
 })
+
+test_that("tax_range_space() works the same with tibbles", {
+  skip_if_not_installed("tibble")
+  data <- subset(tetrapods[1:100, ], !is.na(genus))
+  for (method in c("con", "lat", "gcd", "occ")) {
+    expect_equal(
+      suppressMessages(tax_range_space(
+        data = tibble::as_tibble(data),
+        name = "genus",
+        method = method
+      )),
+      restore_tibble_class(
+        suppressMessages(
+          tax_range_space(data = data, name = "genus", method = method)
+        ),
+        was_tibble = TRUE
+      )
+    )
+  }
+})

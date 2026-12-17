@@ -464,3 +464,13 @@ test_that("spacing, sub_grid, and return give good error messages", {
     error = TRUE
   )
 })
+
+test_that("bin_space() works the same with tibbles", {
+  skip_if_not_installed("tibble")
+  data <- tetrapods[1:100, ]
+  bins <- suppressMessages(space_bins(spacing = 500))
+  expect_equal(
+    bin_space(data = tibble::as_tibble(data), bins = bins),
+    restore_tibble_class(bin_space(data = data, bins = bins), was_tibble = TRUE)
+  )
+})

@@ -128,6 +128,10 @@ bin_time <- function(
   check_data_frame(data)
   check_data_frame(bins)
 
+  was_tibble <- inherits(data, "tbl_df")
+  data <- remove_tibble_class(data)
+  bins <- remove_tibble_class(bins)
+
   check_column_presence(data, min_ma)
   check_column_presence(data, max_ma)
   check_column_presence(bins, min_ma)
@@ -248,7 +252,7 @@ bin_time <- function(
     }
 
     # Return the dataframe and end the function.
-    return(data)
+    return(restore_tibble_class(data, was_tibble))
   }
 
   #--- Method 2: Point estimates ---
@@ -324,7 +328,7 @@ bin_time <- function(
     }
 
     #return list of data
-    return(occ_df_list)
+    return(restore_tibble_class(occ_df_list, was_tibble))
   }
 
   #--- Method 3: All ---
@@ -348,7 +352,7 @@ bin_time <- function(
     }
 
     # Return the dataframe and end the function.
-    return(data)
+    return(restore_tibble_class(data, was_tibble))
   }
 
   #--- Method 4: Majority ---
@@ -384,7 +388,7 @@ bin_time <- function(
       data[i, "bin_midpoint"] <- tmpbin$mid_ma[which.max(percentage)]
       data[i, "overlap_percentage"] <- percentage[which.max(percentage)]
     }
-    return(data)
+    return(restore_tibble_class(data, was_tibble))
   }
 
   #--- Method 5: Random ---
@@ -423,6 +427,6 @@ bin_time <- function(
       ]
       occ_df_list[[i]] <- data
     }
-    return(occ_df_list)
+    return(restore_tibble_class(occ_df_list, was_tibble))
   }
 }

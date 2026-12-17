@@ -144,6 +144,10 @@ tax_unique <- function(
   ensure_args_are_named(exceptions = "data")
 
   check_data_frame(data)
+
+  was_tibble <- inherits(data, "tbl_df")
+  data <- remove_tibble_class(data)
+
   rlang::check_bool(append)
   rlang::check_string(resolution)
   resolution <- rlang::arg_match(resolution, values = c("species", "genus"))
@@ -423,9 +427,9 @@ tax_unique <- function(
     for (i in seq_len(nrow(to_retain))) {
       data$unique_name[to_retain$rows[[i]]] <- to_retain$unique_name[i]
     }
-    return(data)
+    return(restore_tibble_class(data, was_tibble))
   } else {
     row.names(to_retain) <- NULL
-    return(to_retain)
+    return(restore_tibble_class(to_retain, was_tibble))
   }
 }

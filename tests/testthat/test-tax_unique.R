@@ -507,3 +507,33 @@ test_that("taxonomic columns must not contain punctuation", {
     error = TRUE
   )
 })
+
+test_that("tax_unique() works the same with tibbles", {
+  skip_if_not_installed("tibble")
+  data <- tetrapods[1:100, ]
+  for (append in c(TRUE, FALSE)) {
+    expect_equal(
+      tax_unique(
+        data = tibble::as_tibble(data),
+        genus = "genus",
+        family = "family",
+        order = "order",
+        class = "class",
+        resolution = "genus",
+        append = append
+      ),
+      restore_tibble_class(
+        tax_unique(
+          data = data,
+          genus = "genus",
+          family = "family",
+          order = "order",
+          class = "class",
+          resolution = "genus",
+          append = append
+        ),
+        was_tibble = TRUE
+      )
+    )
+  }
+})

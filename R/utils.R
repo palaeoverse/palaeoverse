@@ -64,3 +64,45 @@ ensure_args_are_named <- function(exceptions = NULL) {
     )
   }
 }
+
+#' Convert tibbles to plain data frames
+#'
+#' Subsetting columns of a tibble with `[` always returns a tibble, unlike
+#' data frames. Converting inputs early ensures the same behaviour for both.
+#'
+#' @param data Any object.
+#'
+#' @noRd
+remove_tibble_class <- function(data) {
+  if (inherits(data, "tbl_df")) {
+    data <- as.data.frame(data)
+  }
+  data
+}
+
+#' Restore the tibble class on an output
+#'
+#' Data frames (or lists of them) are converted. A palaeoverse class is kept
+#' first so that its methods take precedence over tibble ones.
+#'
+#' @param x Output of a function.
+#' @param was_tibble Whether the input of the function was a tibble.
+#'
+#' @noRd
+restore_tibble_class <- function(x, was_tibble) {
+  if (!was_tibble) {
+    return(x)
+  }
+  if (is.data.frame(x)) {
+    rownames(x) <- NULL
+    class(x) <- c(
+      setdiff(class(x), "data.frame"),
+      "tbl_df",
+      "tbl",
+      "data.frame"
+    )
+  } else if (is.list(x)) {
+    x[] <- lapply(x, restore_tibble_class, was_tibble = was_tibble)
+  }
+  x
+}
