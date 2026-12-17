@@ -94,7 +94,7 @@ https://goatcounter.com/help/domains
     
 <p><strong>Authors:</strong> <a href="https://palaeoverse.org/about/about-us" class="external-link">The Palaeoverse
 Development Team</a></p>
-<p><strong>Last updated:</strong> 2026-12-14</p>
+<p><strong>Last updated:</strong> 2026-12-17</p>
 <div style="text-align: justify">
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
@@ -517,12 +517,12 @@ collection (=locality) with <code>group_apply</code>:</p>
 <span><span class="co"># See structure of the new dataframe:</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">coll_genera</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## 'data.frame':    2853 obs. of  6 variables:</span></span>
+<span><span class="co">##  $ collection_no: chr  "11149" "11152" "11165" "11165" ...</span></span>
 <span><span class="co">##  $ class        : chr  "Osteichthyes" "Osteichthyes" "Osteichthyes" "Reptilia" ...</span></span>
 <span><span class="co">##  $ order        : chr  NA "Temnospondyli" "Cotylosauria" NA ...</span></span>
 <span><span class="co">##  $ family       : chr  NA "Dissorophidae" NA "Bolosauridae" ...</span></span>
 <span><span class="co">##  $ genus        : chr  NA "Parioxys" "Archeria" "Bolosaurus" ...</span></span>
-<span><span class="co">##  $ unique_name  : chr  "Osteichthyes indet." "Parioxys sp." "Archeria sp." "Bolosaurus sp." ...</span></span>
-<span><span class="co">##  $ collection_no: chr  "11149" "11152" "11165" "11165" ...</span></span></code></pre>
+<span><span class="co">##  $ unique_name  : chr  "Osteichthyes indet." "Parioxys sp." "Archeria sp." "Bolosaurus sp." ...</span></span></code></pre>
 <p>Next, let’s count the number of unique genera per collection:</p>
 <div class="sourceCode" id="cb46"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Get the names of unique genera per collection</span></span>
@@ -532,17 +532,17 @@ collection (=locality) with <code>group_apply</code>:</p>
 <span><span class="va">coll_taxa</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/group_apply.html">group_apply</a></span><span class="op">(</span><span class="va">unique_genera</span>, group <span class="op">=</span> <span class="st">"collection_no"</span>, fun <span class="op">=</span> <span class="va">nrow</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Rename column names:</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">coll_taxa</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"n_taxa"</span>, <span class="st">"collection_no"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">coll_taxa</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"collection_no"</span>, <span class="st">"n_taxa"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Take a quick look at the new dataframe</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">coll_taxa</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##   n_taxa collection_no</span></span>
-<span><span class="co">## 1      1        104796</span></span>
-<span><span class="co">## 2      1        106270</span></span>
-<span><span class="co">## 3      3        106558</span></span>
-<span><span class="co">## 4      8        108766</span></span>
-<span><span class="co">## 5      3        109702</span></span>
-<span><span class="co">## 6      1         11149</span></span></code></pre>
+<pre><code><span><span class="co">##   collection_no n_taxa</span></span>
+<span><span class="co">## 1        104796      1</span></span>
+<span><span class="co">## 2        106270      1</span></span>
+<span><span class="co">## 3        106558      3</span></span>
+<span><span class="co">## 4        108766      8</span></span>
+<span><span class="co">## 5        109702      3</span></span>
+<span><span class="co">## 6         11149      1</span></span></code></pre>
 <p>To plot an alpha diversity (local richness) plot, we will need to add
 interval age data to these collections:</p>
 <div class="sourceCode" id="cb48"><pre class="downlit sourceCode r">
@@ -627,13 +627,13 @@ calculate the average for each time interval for our dataset:</p>
 <span></span>
 <span><span class="co"># Have a look at the dataset</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">space_tetrapods</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##              taxon taxon_id      area bin_midpoint</span></span>
-<span><span class="co">## 1        Abdalodon        1      0.00       257.05</span></span>
-<span><span class="co">## 2        Acrodenta        2      0.00       257.05</span></span>
-<span><span class="co">## 3      Adelosaurus        3      0.00       257.05</span></span>
-<span><span class="co">## 4    Aelurognathus        4 292392.77       257.05</span></span>
-<span><span class="co">## 5     Aelurosaurus        5  14698.41       257.05</span></span>
-<span><span class="co">## 6 Aenigmastropheus        6      0.00       257.05</span></span></code></pre>
+<pre><code><span><span class="co">##   bin_midpoint            taxon taxon_id      area</span></span>
+<span><span class="co">## 1       257.05        Abdalodon        1      0.00</span></span>
+<span><span class="co">## 2       257.05        Acrodenta        2      0.00</span></span>
+<span><span class="co">## 3       257.05      Adelosaurus        3      0.00</span></span>
+<span><span class="co">## 4       257.05    Aelurognathus        4 292392.77</span></span>
+<span><span class="co">## 5       257.05     Aelurosaurus        5  14698.41</span></span>
+<span><span class="co">## 6       257.05 Aenigmastropheus        6      0.00</span></span></code></pre>
 <p>As you can see, the combination of <code>group_apply</code> and
 <code>tax_range_space</code> produces a dataset with the area of
 geographic range for each taxon in kilometers squared for each time
@@ -644,7 +644,7 @@ Carboniferous and Permian:</p>
 <div class="sourceCode" id="cb54"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Find the average geographic range size for each time interval</span></span>
 <span><span class="va">space_tetrapods_mean</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/group_apply.html">group_apply</a></span><span class="op">(</span><span class="va">space_tetrapods</span>, group <span class="op">=</span> <span class="st">"bin_midpoint"</span>, fun <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">df</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">area</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">space_tetrapods_mean</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mean_area"</span>, <span class="st">"bin_midpoint"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">space_tetrapods_mean</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"bin_midpoint"</span>, <span class="st">"mean_area"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Create a plot of average range size through time</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">space_tetrapods_mean</span><span class="op">$</span><span class="va">bin_midpoint</span>, <span class="va">space_tetrapods_mean</span><span class="op">$</span><span class="va">mean_area</span>, <span class="co"># add the points</span></span>

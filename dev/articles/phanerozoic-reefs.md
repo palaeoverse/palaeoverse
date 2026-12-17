@@ -3,7 +3,7 @@
 **Authors:** [The Palaeoverse Development
 Team](https://palaeoverse.org/#about-us)
 
-**Last updated:** 2026-12-14
+**Last updated:** 2026-12-17
 
 ## Introduction
 
@@ -138,13 +138,13 @@ reef_counts <- group_apply(data = reefs, group = "interval", fun = nrow)
 head(reef_counts)
 ```
 
-    ##   nrow                interval
-    ## 1    2       (early?) Toarcian
-    ## 2    1       Aalenian-Bajocian
-    ## 3    4       Aalenian/Bajocian
-    ## 4    1 Aalenian/lower Bajocian
-    ## 5    1               Abadehian
-    ## 6    6                Aeronian
+    ##                  interval nrow
+    ## 1       (early?) Toarcian    2
+    ## 2       Aalenian-Bajocian    1
+    ## 3       Aalenian/Bajocian    4
+    ## 4 Aalenian/lower Bajocian    1
+    ## 5               Abadehian    1
+    ## 6                Aeronian    6
 
 Oh dear, we’ve just hit a common issue… our reef data does not conform
 to a common time scale! Some reefs are resolved to stage level, while
@@ -244,13 +244,13 @@ reefs_time <- group_apply(data = reefs, group = "interval_mid_ma", fun = nrow)
 head(reefs_time)
 ```
 
-    ##   nrow interval_mid_ma
-    ## 1    9         0.00585
-    ## 2   85         0.07035
-    ## 3   10         0.39285
-    ## 4   17          0.4515
-    ## 5   68         1.29585
-    ## 6    9          1.3545
+    ##   interval_mid_ma nrow
+    ## 1         0.00585    9
+    ## 2         0.07035   85
+    ## 3         0.39285   10
+    ## 4          0.4515   17
+    ## 5         1.29585   68
+    ## 6          1.3545    9
 
 That’s more like it! But, let’s not forget it’s always useful to
 visualise our data. Why don’t we plot the number of reefs through time?

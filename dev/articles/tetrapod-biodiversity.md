@@ -3,7 +3,7 @@
 **Authors:** [The Palaeoverse Development
 Team](https://palaeoverse.org/about/about-us)
 
-**Last updated:** 2026-12-14
+**Last updated:** 2026-12-17
 
 ## Introduction
 
@@ -523,12 +523,12 @@ str(coll_genera)
 ```
 
     ## 'data.frame':    2853 obs. of  6 variables:
+    ##  $ collection_no: chr  "11149" "11152" "11165" "11165" ...
     ##  $ class        : chr  "Osteichthyes" "Osteichthyes" "Osteichthyes" "Reptilia" ...
     ##  $ order        : chr  NA "Temnospondyli" "Cotylosauria" NA ...
     ##  $ family       : chr  NA "Dissorophidae" NA "Bolosauridae" ...
     ##  $ genus        : chr  NA "Parioxys" "Archeria" "Bolosaurus" ...
     ##  $ unique_name  : chr  "Osteichthyes indet." "Parioxys sp." "Archeria sp." "Bolosaurus sp." ...
-    ##  $ collection_no: chr  "11149" "11152" "11165" "11165" ...
 
 Next, let’s count the number of unique genera per collection:
 
@@ -541,19 +541,19 @@ unique_genera <- unique(coll_genera[, c("unique_name", "collection_no")])
 coll_taxa <- group_apply(unique_genera, group = "collection_no", fun = nrow)
 
 # Rename column names:
-colnames(coll_taxa) <- c("n_taxa", "collection_no")
+colnames(coll_taxa) <- c("collection_no", "n_taxa")
 
 # Take a quick look at the new dataframe
 head(coll_taxa)
 ```
 
-    ##   n_taxa collection_no
-    ## 1      1        104796
-    ## 2      1        106270
-    ## 3      3        106558
-    ## 4      8        108766
-    ## 5      3        109702
-    ## 6      1         11149
+    ##   collection_no n_taxa
+    ## 1        104796      1
+    ## 2        106270      1
+    ## 3        106558      3
+    ## 4        108766      8
+    ## 5        109702      3
+    ## 6         11149      1
 
 To plot an alpha diversity (local richness) plot, we will need to add
 interval age data to these collections:
@@ -659,13 +659,13 @@ space_tetrapods <- group_apply(data = space_tetrapods,
 head(space_tetrapods)
 ```
 
-    ##              taxon taxon_id      area bin_midpoint
-    ## 1        Abdalodon        1      0.00       257.05
-    ## 2        Acrodenta        2      0.00       257.05
-    ## 3      Adelosaurus        3      0.00       257.05
-    ## 4    Aelurognathus        4 292392.77       257.05
-    ## 5     Aelurosaurus        5  14698.41       257.05
-    ## 6 Aenigmastropheus        6      0.00       257.05
+    ##   bin_midpoint            taxon taxon_id      area
+    ## 1       257.05        Abdalodon        1      0.00
+    ## 2       257.05        Acrodenta        2      0.00
+    ## 3       257.05      Adelosaurus        3      0.00
+    ## 4       257.05    Aelurognathus        4 292392.77
+    ## 5       257.05     Aelurosaurus        5  14698.41
+    ## 6       257.05 Aenigmastropheus        6      0.00
 
 As you can see, the combination of `group_apply` and `tax_range_space`
 produces a dataset with the area of geographic range for each taxon in
@@ -678,7 +678,7 @@ tetrapods changed throughout the Carboniferous and Permian:
 
 # Find the average geographic range size for each time interval
 space_tetrapods_mean <- group_apply(space_tetrapods, group = "bin_midpoint", fun = function(df) mean(df$area))
-colnames(space_tetrapods_mean) <- c("mean_area", "bin_midpoint")
+colnames(space_tetrapods_mean) <- c("bin_midpoint", "mean_area")
 
 # Create a plot of average range size through time
 plot(space_tetrapods_mean$bin_midpoint, space_tetrapods_mean$mean_area, # add the points

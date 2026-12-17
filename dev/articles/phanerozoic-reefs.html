@@ -94,7 +94,7 @@ https://goatcounter.com/help/domains
     
 <p><strong>Authors:</strong> <a href="https://palaeoverse.org/#about-us" class="external-link">The Palaeoverse Development
 Team</a></p>
-<p><strong>Last updated:</strong> 2026-12-14</p>
+<p><strong>Last updated:</strong> 2026-12-17</p>
 <div style="text-align: justify">
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
@@ -203,13 +203,13 @@ subsets of data.</p>
 <span><span class="co"># Let's group by the interval column to test</span></span>
 <span><span class="va">reef_counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/group_apply.html">group_apply</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">reefs</span>, group <span class="op">=</span> <span class="st">"interval"</span>, fun <span class="op">=</span> <span class="va">nrow</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">reef_counts</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##   nrow                interval</span></span>
-<span><span class="co">## 1    2       (early?) Toarcian</span></span>
-<span><span class="co">## 2    1       Aalenian-Bajocian</span></span>
-<span><span class="co">## 3    4       Aalenian/Bajocian</span></span>
-<span><span class="co">## 4    1 Aalenian/lower Bajocian</span></span>
-<span><span class="co">## 5    1               Abadehian</span></span>
-<span><span class="co">## 6    6                Aeronian</span></span></code></pre>
+<pre><code><span><span class="co">##                  interval nrow</span></span>
+<span><span class="co">## 1       (early?) Toarcian    2</span></span>
+<span><span class="co">## 2       Aalenian-Bajocian    1</span></span>
+<span><span class="co">## 3       Aalenian/Bajocian    4</span></span>
+<span><span class="co">## 4 Aalenian/lower Bajocian    1</span></span>
+<span><span class="co">## 5               Abadehian    1</span></span>
+<span><span class="co">## 6                Aeronian    6</span></span></code></pre>
 <p>Oh dear, we’ve just hit a common issue… our reef data does not
 conform to a common time scale! Some reefs are resolved to stage level,
 while others are resolved to a coarser or finer temporal resolution. In
@@ -290,13 +290,13 @@ data:</p>
 <span><span class="va">reefs_time</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/group_apply.html">group_apply</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">reefs</span>, group <span class="op">=</span> <span class="st">"interval_mid_ma"</span>, fun <span class="op">=</span> <span class="va">nrow</span><span class="op">)</span></span>
 <span><span class="co"># Check output</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">reefs_time</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##   nrow interval_mid_ma</span></span>
-<span><span class="co">## 1    9         0.00585</span></span>
-<span><span class="co">## 2   85         0.07035</span></span>
-<span><span class="co">## 3   10         0.39285</span></span>
-<span><span class="co">## 4   17          0.4515</span></span>
-<span><span class="co">## 5   68         1.29585</span></span>
-<span><span class="co">## 6    9          1.3545</span></span></code></pre>
+<pre><code><span><span class="co">##   interval_mid_ma nrow</span></span>
+<span><span class="co">## 1         0.00585    9</span></span>
+<span><span class="co">## 2         0.07035   85</span></span>
+<span><span class="co">## 3         0.39285   10</span></span>
+<span><span class="co">## 4          0.4515   17</span></span>
+<span><span class="co">## 5         1.29585   68</span></span>
+<span><span class="co">## 6          1.3545    9</span></span></code></pre>
 <p>That’s more like it! But, let’s not forget it’s always useful to
 visualise our data. Why don’t we plot the number of reefs through time?
 We can even make use of the <code>axis_geo</code> function to add the
