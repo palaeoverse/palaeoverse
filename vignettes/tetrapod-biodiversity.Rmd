@@ -292,7 +292,7 @@ unique_genera <- unique(coll_genera[, c("unique_name", "collection_no")])
 coll_taxa <- group_apply(unique_genera, group = "collection_no", fun = nrow)
 
 # Rename column names:
-colnames(coll_taxa) <- c("n_taxa", "collection_no")
+colnames(coll_taxa) <- c("collection_no", "n_taxa")
 
 # Take a quick look at the new dataframe
 head(coll_taxa)
@@ -374,7 +374,7 @@ As you can see, the combination of `group_apply` and `tax_range_space` produces 
 ```{r alpha-div-plot-3}
 # Find the average geographic range size for each time interval
 space_tetrapods_mean <- group_apply(space_tetrapods, group = "bin_midpoint", fun = function(df) mean(df$area))
-colnames(space_tetrapods_mean) <- c("mean_area", "bin_midpoint")
+colnames(space_tetrapods_mean) <- c("bin_midpoint", "mean_area")
 
 # Create a plot of average range size through time
 plot(space_tetrapods_mean$bin_midpoint, space_tetrapods_mean$mean_area, # add the points
