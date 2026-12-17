@@ -1,5 +1,4 @@
-#' Create a `palaeoverse_data` object to store store default argument values
-
+#' Create a `palaeoverse_data` object to store default argument values
 #'
 #' @description
 #' This function allows you to define default argument values so that they are

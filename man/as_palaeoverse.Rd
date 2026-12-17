@@ -2,7 +2,7 @@
 % Please edit documentation in R/as_palaeoverse.R
 \name{as_palaeoverse}
 \alias{as_palaeoverse}
-\title{Create a \code{palaeoverse_data} object to store store default argument values}
+\title{Create a \code{palaeoverse_data} object to store default argument values}
 \usage{
 as_palaeoverse(data, lat, lng)
 }
