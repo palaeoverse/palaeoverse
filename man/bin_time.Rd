@@ -80,7 +80,7 @@ between 0 and 1, and function arguments should therefore be scaled to be
 within these bounds.}
 }
 \value{
-For \code{bin_time_mid()}, \code{bin_time_majority()} and \code{bin_time_all()}, a \code{dataframe}
+For \code{bin_time_mid()}, \code{bin_time_majority()} and \code{bin_time_all()}, a \code{data.frame}
 of the original input \code{data} with the following appended columns is returned:
 observation id (\code{id}), number of bins that the observation age range covers (\code{n_bins}),
 bin assignment (\code{bin_assignment}), and bin midpoint (\code{bin_midpoint}).
@@ -88,9 +88,10 @@ bin assignment (\code{bin_assignment}), and bin midpoint (\code{bin_midpoint}).
 For \code{bin_time_majority()}, an additional column of the majority percentage overlap
 (\code{overlap_percentage}) is also appended.
 
-For \code{bin_time_random()} and \code{bin_time_point()}, a list of length \code{reps}
-is returned with each element a copy of the \code{data} and appended columns (random method:
-\code{bin_assignment} and \code{bin_midpoint}; point method: \code{bin_assignment} and \code{point_estimates}).
+For \code{bin_time_random()} and \code{bin_time_point()}, a \code{data.frame} made of \code{reps} stacked
+copies of \code{data} is returned, with an extra column for the replication
+number (\code{rep}) and the bin midpoint (\code{bin_midpoint}). \code{bin_time_point()} also
+appends the point age estimates (\code{point_estimates}).
 }
 \description{
 These functions assign observations to specified time bins based on
@@ -119,10 +120,9 @@ column \code{data$id} so that duplicates can be tracked. Additionally,
 replacement) from the bins that the observation's age range covers
 with equal probability regardless of bin length. Its \code{reps} argument
 determines the number of times the sample process is repeated. All
-replications are stored as individual elements within the returned list
-with an appended \code{bin_assignment} and \code{bin_midpoint} column to the
-original input \code{data}. If desired, users can easily bind this list using
-\code{do.call(rbind, x)}.
+replications are stacked in the returned dataframe and identified by the
+\code{rep} column. If desired, users can split it into a list of dataframes
+using \code{split(x, x$rep)}.
 \item Point: \code{bin_time_point()} randomly samples X (\code{reps}) amount of point age
 estimates from the age range of the observation. Sampling follows a
 user-input probability density function such
@@ -133,10 +133,9 @@ values are input from the age range of each observation. These values
 range between 0 and 1, and therefore function arguments should be scaled
 to be within these bounds. Its \code{reps} argument determines the
 number of times the sample process is repeated. All replications are
-stored as individual elements within the returned list with an appended
-\code{bin_assignment} and \code{point_estimates} column to the original input
-\code{data}. If desired, users can easily bind this list using
-\code{do.call(rbind, x)}.
+stacked in the returned dataframe and identified by the \code{rep} column. If
+desired, users can split it into a list of dataframes using
+\code{split(x, x$rep)}.
 }
 }
 \section{Developer(s)}{
