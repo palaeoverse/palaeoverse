@@ -63,7 +63,7 @@
 #' data <- reefs[1:50, ]
 #'
 #' # Bin data using a hexagonal equal-area grid
-#' ex1 <- bin_space(data = data, bins = space_bins(spacing = 500))
+#' ex1 <- bin_space(data = data, bins = space_bins(spacing = 1000))
 #' plot(ex1)
 #'
 #' # Make filled hexagons slightly transparent
