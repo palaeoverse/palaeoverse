@@ -80,7 +80,7 @@ between 0 and 1, and function arguments should therefore be scaled to be
 within these bounds.}
 }
 \value{
-For \code{bin_time_mid()}, \code{bin_time_majority()} and \code{bin_time_all()}, a \code{dataframe}
+For \code{bin_time_mid()}, \code{bin_time_majority()} and \code{bin_time_all()}, a \code{data.frame}
 of the original input \code{data} with the following appended columns is returned:
 observation id (\code{id}), number of bins that the observation age range covers (\code{n_bins}),
 bin assignment (\code{bin_assignment}), and bin midpoint (\code{bin_midpoint}).
@@ -88,9 +88,9 @@ bin assignment (\code{bin_assignment}), and bin midpoint (\code{bin_midpoint}).
 For \code{bin_time_majority()}, an additional column of the majority percentage overlap
 (\code{overlap_percentage}) is also appended.
 
-For \code{bin_time_random()} and \code{bin_time_point()}, a \code{dataframe} made of \code{reps} stacked
+For \code{bin_time_random()} and \code{bin_time_point()}, a \code{data.frame} made of \code{reps} stacked
 copies of \code{data} is returned, with an extra column for the replication
-number (\code{rep}) and the bin midpoint (\code{bin_midpoint}). The point method also
+number (\code{rep}) and the bin midpoint (\code{bin_midpoint}). \code{bin_time_point()} also
 appends the point age estimates (\code{point_estimates}).
 }
 \description{

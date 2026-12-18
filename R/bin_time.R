@@ -41,7 +41,7 @@
 #'   within these bounds.
 #'
 #' @return
-#' For `bin_time_mid()`, `bin_time_majority()` and `bin_time_all()`, a \code{dataframe}
+#' For `bin_time_mid()`, `bin_time_majority()` and `bin_time_all()`, a `data.frame`
 #' of the original input `data` with the following appended columns is returned:
 #' observation id (`id`), number of bins that the observation age range covers (`n_bins`),
 #' bin assignment (`bin_assignment`), and bin midpoint (`bin_midpoint`).
@@ -49,9 +49,9 @@
 #' For `bin_time_majority()`, an additional column of the majority percentage overlap
 #' (`overlap_percentage`) is also appended.
 #'
-#' For `bin_time_random()` and `bin_time_point()`, a `dataframe` made of `reps` stacked
+#' For `bin_time_random()` and `bin_time_point()`, a `data.frame` made of `reps` stacked
 #' copies of `data` is returned, with an extra column for the replication
-#' number (`rep`) and the bin midpoint (`bin_midpoint`). The point method also
+#' number (`rep`) and the bin midpoint (`bin_midpoint`). `bin_time_point()` also
 #' appends the point age estimates (`point_estimates`).
 #'
 #' @details Five approaches (methods) exist for assigning observations to time
