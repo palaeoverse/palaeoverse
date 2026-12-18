@@ -16,13 +16,18 @@
 #'
 #' @param data dataframe to check
 #' @param column A single column name to check.
+#' @param arg The value of `column` to report in the error message if necessary.
 #'
 #' @noRd
-check_column_presence <- function(data, column) {
+check_column_presence <- function(
+  data,
+  column,
+  arg = rlang::caller_arg(column)
+) {
   rlang::check_string(
     column,
     call = rlang::caller_env(),
-    arg = rlang::caller_arg(column)
+    arg = arg
   )
   if (!column %in% names(data)) {
     cli::cli_abort(
