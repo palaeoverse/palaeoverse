@@ -295,10 +295,10 @@ bin_time_all <- function(data, min_ma = "min_ma", max_ma = "max_ma", bins) {
     data$bin_midpoint[vec] <- bins[["mid_ma"]][i]
   }
 
-  if (!inherits(data, "tbl")) {
-    rownames(data) <- seq_len(nrow(data))
-  }
-
+  # If rownames are indices, stacking dataframes will add suffixes,
+  # e.g. "1", "1.1", "1.2", etc.
+  # We reset rownames instead.
+  rownames(data) <- seq_len(nrow(data))
   data
 }
 
