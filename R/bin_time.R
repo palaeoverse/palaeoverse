@@ -50,7 +50,7 @@
 #' (`overlap_percentage`) is also appended.
 #'
 #' For `bin_time_random()` and `bin_time_point()`, a `dataframe` made of `reps` stacked
-#' copies of `data` is returned, with an extra column for the replication 
+#' copies of `data` is returned, with an extra column for the replication
 #' number (`rep`) and the bin midpoint (`bin_midpoint`). The point method also
 #' appends the point age estimates (`point_estimates`).
 #'
