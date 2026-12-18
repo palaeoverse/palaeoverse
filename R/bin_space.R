@@ -82,23 +82,23 @@
 #'
 #' # Assign to spatial bins and sub-bins
 #' data <- data |>
-#'   bin_space(bins = space_bins(spacing = 1000)) |>
-#'   bin_space(bins = space_bins(spacing = 250))
+#'   bin_space(bins = space_bins(spacing = 3000)) |>
+#'   bin_space(bins = space_bins(spacing = 1000))
 #'
 #' # Get unique bins
-#' bins <- unique(data$cell_ID_1)
+#' bins <- unique(data$cell_ID_0)
 #'
 #' # n reps
-#' n <- 10
+#' n <- 5
 #'
 #' # Rarefy data across sub-grid grid cells
 #' # Returns a list with each element a bin with respective mean genus richness
 #' df <- lapply(bins, function(x) {
 #'   # subset data for respective grid cell
-#'   tmp <- data[which(data$cell_ID_1 == x), ]
+#'   tmp <- data[which(data$cell_ID_0 == x), ]
 #'
 #'   # Which sub-grid cells are there within this bin?
-#'   sub_bin <- unique(tmp$cell_ID_2)
+#'   sub_bin <- unique(tmp$cell_ID_1)
 #'
 #'   # Sample 1 sub-grid cell n times
 #'   s <- sample(sub_bin, size = n, replace = TRUE)
@@ -106,7 +106,7 @@
 #'   # Count the number of unique genera within each sub_grid cell for each rep
 #'   counts <- sapply(s, function(i) {
 #'     # Number of unique genera within each sample
-#'     length(unique(tmp[which(tmp$cell_ID_2 == i), ]$genus))
+#'     length(unique(tmp[which(tmp$cell_ID_1 == i), ]$genus))
 #'   })
 #'
 #'   # Mean richness across subsamples
