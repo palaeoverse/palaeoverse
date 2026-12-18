@@ -4,8 +4,8 @@ test_that("group_apply() basic behavior", {
   expect_equal(
     group_apply(data = data, group = "cc", fun = nrow),
     data.frame(
-      nrow = c(1, 5, 6, 35, 3),
-      cc = c("CA", "RU", "UK", "US", "ZA")
+      cc = c("CA", "RU", "UK", "US", "ZA"),
+      nrow = c(1, 5, 6, 35, 3)
     ),
     # TODO: this is necessary because the first column is a named vector but
     # I guess this should be a simple vector instead.
@@ -17,12 +17,12 @@ test_that("group_apply() basic behavior", {
   expect_equal(
     group_apply(data = data, group = c("collection_no", "cc"), fun = nrow),
     data.frame(
-      nrow = c(1, 5, 4, 2, 1, 1, 1, 1, 1, 9, 6, 6, 3, 6, 1, 1, 1),
       collection_no = c(
         "13219", "22644", "22725", "22726", "12943", "13044", "13046", "13048", "13049",
         "13080", "13257", "13947", "22635", "22714", "13004", "13043", "13083"
       ),
-      cc = c("CA", "RU", "UK", "UK", rep("US", 10), "ZA", "ZA", "ZA")
+      cc = c("CA", "RU", "UK", "UK", rep("US", 10), "ZA", "ZA", "ZA"),
+      nrow = c(1, 5, 4, 2, 1, 1, 1, 1, 1, 9, 6, 6, 3, 6, 1, 1, 1)
     )
   )
 })
@@ -111,20 +111,20 @@ test_that("group_apply() accepts functions that return less or more rows than in
   )
 })
 
-test_that("group_apply() puts groups last", {
+test_that("group_apply() puts groups first", {
   data <- tetrapods[1:100, ]
   data <- subset(data, !is.na(genus))
 
   # Single group
   expect_named(
     group_apply(data = data, group = "cc", fun = nrow),
-    c("nrow", "cc")
+    c("cc", "nrow")
   )
 
   # Several groups
   expect_named(
     group_apply(data = data, group = c("cc", "formation"), fun = nrow),
-    c("nrow", "cc", "formation")
+    c("cc", "formation", "nrow")
   )
 
   # Hits the "list" branch in group_apply()
@@ -139,7 +139,7 @@ test_that("group_apply() puts groups last", {
       class = "class",
       resolution = "genus"
     ),
-    c("class", "order", "family", "genus", "unique_name", "collection_no")
+    c("collection_no", "class", "order", "family", "genus", "unique_name")
   )
   expect_named(
     group_apply(
@@ -148,14 +148,14 @@ test_that("group_apply() puts groups last", {
       fun = tax_range_time
     ),
     c(
+      "cc",
+      "formation",
       "taxon",
       "taxon_id",
       "max_ma",
       "min_ma",
       "range_myr",
-      "n_occ",
-      "cc",
-      "formation"
+      "n_occ"
     )
   )
 })
