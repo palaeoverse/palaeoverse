@@ -144,7 +144,7 @@ bin_time_point(data = reefs, bins = bins, reps = 10)
 reefs <- bin_time_all(data = reefs, bins = bins)
 ```
 
-Note that the number of rows of `reefs` have now increased. This is because `bin_time_all()` duplicates an occurrence for every bin the age range overlaps with.
+Note that the number of rows of `reefs` has now increased. This is because `bin_time_all()` duplicates an occurrence for every bin the age range overlaps with.
 
 Let's check those reef numbers through time again using our binned data:
 

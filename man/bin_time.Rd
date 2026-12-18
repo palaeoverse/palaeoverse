@@ -7,7 +7,7 @@
 \alias{bin_time_all}
 \alias{bin_time_random}
 \alias{bin_time_point}
-\title{Assign fossil occurrences to time bins}
+\title{Assign observations to time bins}
 \usage{
 bin_time(
   data,
@@ -39,10 +39,10 @@ bin_time_point(
 )
 }
 \arguments{
-\item{data}{\code{dataframe}. A dataframe of the fossil occurrences you
+\item{data}{\code{data.frame}. A dataframe of the observations you
 wish to bin. This dataframe should contain at least two columns with
-\code{numeric} values: maximum age of occurrence and minimum age of
-occurrence (see \code{max_ma}, \code{min_ma}). If required, \code{numeric} ages can be
+\code{numeric} values: maximum age of observation and minimum age of
+observation (see \code{max_ma}, \code{min_ma}). If required, \code{numeric} ages can be
 generated from interval names via the
 \code{\link[palaeoverse:look_up]{look_up()}} function.}
 
@@ -54,16 +54,16 @@ treated as the minimum age for \code{data} and \code{bins}, e.g. "min_ma"
 treated as the maximum age for \code{data} and \code{bins}, e.g. "max_ma"
 (default).}
 
-\item{bins}{\code{dataframe}. A dataframe of the bins that you wish to
-allocate fossil occurrences to such as that returned by
+\item{bins}{\code{data.frame}. A dataframe of the bins that you wish to
+allocate observations to such as that returned by
 \code{\link[palaeoverse:time_bins]{time_bins()}}. This dataframe must
 contain at least the following named columns: "bin" and those specified
 to \code{max_ma} (default: "max_ma") and \code{min_ma} (default: "min_ma").
 Columns \code{max_ma} and \code{min_ma} must be \code{numeric} values.}
 
-\item{method}{\code{character}. The method desired for binning fossil
-occurrences: "mid", "majority", "all", "random", or "point". This
-calls the corresponding \verb{bin_time_*()} function.}
+\item{method}{\code{character}. The method desired for binning observations:
+"mid", "majority", "all", "random", or "point". This calls the corresponding
+\verb{bin_time_*()} function.}
 
 \item{reps}{\code{numeric}. A positive whole number specifying the number
 of replications for sampling. Defaults to 100.}
@@ -74,7 +74,7 @@ stats package such as \link[stats]{dunif} or \link[stats]{dnorm}.}
 \item{...}{Additional arguments passed to \code{fun}. These arguments may be
 required for function arguments without default values, or if you wish
 to overwrite the default argument value (see examples). \code{x} input values
-are generated internally based on the age range of the fossil occurrence
+are generated internally based on the age range of the observation
 and should not be manually provided. Note that \code{x} input values range
 between 0 and 1, and function arguments should therefore be scaled to be
 within these bounds.}
@@ -82,7 +82,7 @@ within these bounds.}
 \value{
 For \code{bin_time_mid()}, \code{bin_time_majority()} and \code{bin_time_all()}, a \code{dataframe}
 of the original input \code{data} with the following appended columns is returned:
-occurrence id (\code{id}), number of bins that the occurrence age range covers (\code{n_bins}),
+observation id (\code{id}), number of bins that the observation age range covers (\code{n_bins}),
 bin assignment (\code{bin_assignment}), and bin midpoint (\code{bin_midpoint}).
 
 For \code{bin_time_majority()}, an additional column of the majority percentage overlap
@@ -93,30 +93,30 @@ is returned with each element a copy of the \code{data} and appended columns (ra
 \code{bin_assignment} and \code{bin_midpoint}; point method: \code{bin_assignment} and \code{point_estimates}).
 }
 \description{
-These functions assign fossil occurrences to specified time bins based on
+These functions assign observations to specified time bins based on
 different approaches commonly applied in palaeobiology (see Details).
 
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} \code{bin_time()} is deprecated, use one of
 the other \verb{bin_time_*()} functions instead.
 }
 \details{
-Five approaches (methods) exist for assigning occurrences to time
+Five approaches (methods) exist for assigning observations to time
 bins:
 \itemize{
 \item Midpoint: \code{bin_time_mid()} is the simplest approach and uses the midpoint
-of the fossil occurrence age range to bin the occurrence.
-\item Majority: \code{bin_time_majority()} bins an occurrence into the bin which it
+of the observation's age range to bin it.
+\item Majority: \code{bin_time_majority()} bins an observation into the bin which it
 most overlaps with. As part of this implementation, the majority
-percentage overlap of the occurrence is also calculated and returned as
+percentage overlap of the observation is also calculated and returned as
 an additional column in \code{data}. If desired, these percentages can be
-used to further filter an occurrence dataset.
-\item All: \code{bin_time_all()} bins an occurrence into every bin its age range
-covers. For occurrences with age ranges of more than one bin, the
-occurrence row is duplicated. Each occurrence is assigned an ID in the
+used to further filter the dataset.
+\item All: \code{bin_time_all()} bins an observation into every bin its age range
+covers. For observations with age ranges of more than one bin, the
+observation is duplicated. Each observation is assigned an ID in the
 column \code{data$id} so that duplicates can be tracked. Additionally,
-\code{data$n_bins} records the number of bins each occurrence appears within.
+\code{data$n_bins} records the number of bins each observation appears within.
 \item Random: \code{bin_time_random()} randomly samples X amount of bins (with
-replacement) from the bins that the fossil occurrence age range covers
+replacement) from the bins that the observation's age range covers
 with equal probability regardless of bin length. Its \code{reps} argument
 determines the number of times the sample process is repeated. All
 replications are stored as individual elements within the returned list
@@ -124,12 +124,12 @@ with an appended \code{bin_assignment} and \code{bin_midpoint} column to the
 original input \code{data}. If desired, users can easily bind this list using
 \code{do.call(rbind, x)}.
 \item Point: \code{bin_time_point()} randomly samples X (\code{reps}) amount of point age
-estimates from the age range of the fossil occurrence. Sampling follows a
+estimates from the age range of the observation. Sampling follows a
 user-input probability density function such
 as \link[stats]{dnorm} (see example 5). Users should also provide any
 additional arguments for the probability density function (see \code{...}).
 However, \code{x} (vector of quantiles) values should not be provided as these
-values are input from the age range of each occurrence. These values
+values are input from the age range of each observation. These values
 range between 0 and 1, and therefore function arguments should be scaled
 to be within these bounds. Its \code{reps} argument determines the
 number of times the sample process is repeated. All replications are
