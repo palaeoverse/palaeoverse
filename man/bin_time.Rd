@@ -89,8 +89,8 @@ For \code{bin_time_majority()}, an additional column of the majority percentage 
 (\code{overlap_percentage}) is also appended.
 
 For \code{bin_time_random()} and \code{bin_time_point()}, a \code{dataframe} made of \code{reps} stacked
-copies of \code{data} is returned, with an extra column for the replication number (\code{rep}).
-The random method also appends the bin midpoint (\code{bin_midpoint}), and the point method
+copies of \code{data} is returned, with an extra column for the replication
+number (\code{rep}) and the bin midpoint (\code{bin_midpoint}). The point method also
 appends the point age estimates (\code{point_estimates}).
 }
 \description{

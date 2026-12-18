@@ -12,11 +12,11 @@ test_that("basic behavior works", {
     tax_range_strat(data),
     data.frame(
       ID = 1:4,
+      tmp_group = "1",
       taxon = c("Anconastes", "Procolophon", "Araeoscelis", "Edaphosaurus"),
       group = NA,
       min_bin = c(1, 1, 2, 3),
-      max_bin = c(2, 4, 3, 3),
-      tmp_group = "1"
+      max_bin = c(2, 4, 3, 3)
     ),
     ignore_attr = TRUE
   )
@@ -71,11 +71,11 @@ test_that("argument 'name' works", {
     tax_range_strat(data, name = "species"),
     data.frame(
       ID = 1:4,
+      tmp_group = "1",
       taxon = c("Anconastes", "Procolophon", "Araeoscelis", "Edaphosaurus"),
       group = NA,
       min_bin = c(1, 1, 2, 3),
-      max_bin = c(2, 4, 3, 3),
-      tmp_group = "1"
+      max_bin = c(2, 4, 3, 3)
     ),
     ignore_attr = TRUE
   )
@@ -107,11 +107,11 @@ test_that("argument 'level' works", {
     tax_range_strat(data, level = "height"),
     data.frame(
       ID = 1:4,
+      tmp_group = "1",
       taxon = c("Anconastes", "Procolophon", "Araeoscelis", "Edaphosaurus"),
       group = NA,
       min_bin = c(1, 1, 2, 3),
-      max_bin = c(2, 4, 3, 3),
-      tmp_group = "1"
+      max_bin = c(2, 4, 3, 3)
     ),
     ignore_attr = TRUE
   )
@@ -146,13 +146,13 @@ test_that("argument 'group' works", {
     tax_range_strat(data, group = "class"),
     data.frame(
       ID = 1:6,
+      class = rep(c("Osteichthyes", "Reptilia", "Saurischia"), each = 2L),
       taxon = c(
         "Anconastes", "Edaphosaurus", "Procolophon", "Araeoscelis", "Procolophon",
         "Araeoscelis"
       ),
       min_bin = c(1, 3, 1, 2, 2, 3),
-      max_bin = c(2, 3, 4, 2, 2, 3),
-      class = rep(c("Osteichthyes", "Reptilia", "Saurischia"), each = 2L)
+      max_bin = c(2, 3, 4, 2, 2, 3)
     ),
     ignore_attr = TRUE
   )
@@ -184,13 +184,13 @@ test_that("argument 'certainty' works", {
     tax_range_strat(data, certainty = "certainty"),
     data.frame(
       ID = 1:4,
+      tmp_group = "1",
       taxon = c("Anconastes", "Procolophon", "Araeoscelis", "Edaphosaurus"),
       group = NA,
       min_bin = c(1, 1, 2, 3),
       max_bin = c(2, 4, 3, 3),
       min_bin_certain = rep(c(1, 3), each = 2L),
-      max_bin_certain = c(2, 4, 3, 3),
-      tmp_group = "1"
+      max_bin_certain = c(2, 4, 3, 3)
     ),
     ignore_attr = TRUE
   )

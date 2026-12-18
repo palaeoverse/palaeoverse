@@ -110,7 +110,7 @@ tetrapods[1:5, 35:37]
 
 As you can see we've got some new columns with updated interval ages. Handy!
 
-Now we're ready to bin the occurrences into these time bins using `bin_time_mid()`. For now, we'll go with the 'mid' method, but we'll talk about this more in a minute.
+Now we're ready to bin the occurrences into these time bins. For now, we'll use the `bin_time_mid()` function, but we'll talk about this more in a minute.
 
 ```{r, error = TRUE}
 # Rename columns so that new intervals are used for binning
@@ -122,7 +122,7 @@ tetrapods <- bin_time_mid(data = tetrapods,
                           bins = bins)
 ```
 
-Oh no! We've hit an error. This is because there's some occurrences that sit outside of the time intervals we're interested in. `bin_time_mid()` can't bin occurrences which sit outside of the time intervals you've chosen, so for it to work, we'll first have to remove these occurrences.
+Oh no! We've hit an error. This is because there's some occurrences that sit outside of the time intervals we're interested in. `bin_time_*()` functions can't bin occurrences which sit outside of the time intervals you've chosen, so for it to work, we'll first have to remove these occurrences.
 
 ```{r}
 # Remove occurrences that are younger than the time intervals we're interested in
@@ -289,7 +289,7 @@ unique_genera <- unique(coll_genera[, c("unique_name", "collection_no")])
 coll_taxa <- group_apply(unique_genera, group = "collection_no", fun = nrow)
 
 # Rename column names:
-colnames(coll_taxa) <- c("n_taxa", "collection_no")
+colnames(coll_taxa) <- c("collection_no", "n_taxa")
 
 # Take a quick look at the new dataframe
 head(coll_taxa)
@@ -371,7 +371,7 @@ As you can see, the combination of `group_apply` and `tax_range_space` produces 
 ```{r alpha-div-plot-3}
 # Find the average geographic range size for each time interval
 space_tetrapods_mean <- group_apply(space_tetrapods, group = "bin_midpoint", fun = function(df) mean(df$area))
-colnames(space_tetrapods_mean) <- c("mean_area", "bin_midpoint")
+colnames(space_tetrapods_mean) <- c("bin_midpoint", "mean_area")
 
 # Create a plot of average range size through time
 plot(space_tetrapods_mean$bin_midpoint, space_tetrapods_mean$mean_area, # add the points
