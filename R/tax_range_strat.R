@@ -100,10 +100,10 @@ tax_range_strat <- function(
   check_column_presence(data, level)
 
   check_class(data, level, "numeric")
+  check_na(data, level)
+
   check_na(data, name)
   check_empty_string(data, name)
-  check_na(data, level)
-  check_empty_string(data, level)
 
   if (!is.null(group)) {
     check_column_presence(data, group)

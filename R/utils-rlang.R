@@ -70,7 +70,8 @@ check_empty_string <- function(data, column) {
     return(invisible())
   }
   if (
-    any(values == "", na.rm = TRUE) || any(grepl("\\s+", values), na.rm = TRUE)
+    any(values == "", na.rm = TRUE) ||
+      any(grepl("^\\s+$", values), na.rm = TRUE)
   ) {
     cli::cli_abort(
       "Column {.val {column}} in {.arg {rlang::caller_arg(data)}} must not have empty strings.",
