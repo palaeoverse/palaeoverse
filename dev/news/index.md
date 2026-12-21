@@ -42,6 +42,14 @@ for guidance to update existing code.
   [`bin_space()`](https://palaeoverse.palaeoverse.org/dev/reference/bin_space.md)
   ([\#344](https://github.com/palaeoverse/palaeoverse/issues/344)).
 
+- New
+  [`as_palaeoverse()`](https://palaeoverse.palaeoverse.org/dev/reference/as_palaeoverse.md)
+  to define default values for arguments used in several `palaeoverse`
+  functions, so that it is no longer necessary to explicitly pass them.
+  For example, after `as_palaeoverse(my_data, lat = "latitude")`, it is
+  no longer necessary to specify `lat` in `bin_lat(my_data)`
+  ([\#295](https://github.com/palaeoverse/palaeoverse/issues/295)).
+
 ### Bug fixes
 
 - [`lat_bins_area()`](https://palaeoverse.palaeoverse.org/dev/reference/lat_bins_area.md)

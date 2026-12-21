@@ -66,7 +66,8 @@ https://goatcounter.com/help/domains
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
-<ul><li>New <code><a href="../reference/space_bins.html">space_bins()</a></code> to generate spatial bins. The output of this function can be passed to the <code>bins</code> argument of <code><a href="../reference/bin_space.html">bin_space()</a></code> (<a href="https://github.com/palaeoverse/palaeoverse/issues/344" class="external-link">#344</a>).</li>
+<ul><li><p>New <code><a href="../reference/space_bins.html">space_bins()</a></code> to generate spatial bins. The output of this function can be passed to the <code>bins</code> argument of <code><a href="../reference/bin_space.html">bin_space()</a></code> (<a href="https://github.com/palaeoverse/palaeoverse/issues/344" class="external-link">#344</a>).</p></li>
+<li><p>New <code><a href="../reference/as_palaeoverse.html">as_palaeoverse()</a></code> to define default values for arguments used in several <code>palaeoverse</code> functions, so that it is no longer necessary to explicitly pass them. For example, after <code>as_palaeoverse(my_data, lat = "latitude")</code>, it is no longer necessary to specify <code>lat</code> in <code>bin_lat(my_data)</code> (<a href="https://github.com/palaeoverse/palaeoverse/issues/295" class="external-link">#295</a>).</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>

@@ -90,20 +90,32 @@ specification. Contributions of any kind are welcome!
 Functions for cleaning and preparing occurrence or taxonomic data for
 downstream analyses.
 
+- [`as_palaeoverse()`](https://palaeoverse.palaeoverse.org/dev/reference/as_palaeoverse.md)
+  :
+
+  Create a `palaeoverse_data` object to store default argument values
+
 - [`tax_check()`](https://palaeoverse.palaeoverse.org/dev/reference/tax_check.md)
   : Taxonomic spell check
+
 - [`phylo_check()`](https://palaeoverse.palaeoverse.org/dev/reference/phylo_check.md)
   : Check phylogeny tip names
+
 - [`tax_unique()`](https://palaeoverse.palaeoverse.org/dev/reference/tax_unique.md)
   : Filter occurrences to unique taxa
+
 - [`palaeorotate()`](https://palaeoverse.palaeoverse.org/dev/reference/palaeorotate.md)
   : Palaeorotate fossil occurrences
+
 - [`look_up()`](https://palaeoverse.palaeoverse.org/dev/reference/look_up.md)
   : Look up geological intervals and assign geological stages
+
 - [`tax_expand_lat()`](https://palaeoverse.palaeoverse.org/dev/reference/tax_expand_lat.md)
   : Generate pseudo-occurrences from latitudinal range data
+
 - [`tax_expand_time()`](https://palaeoverse.palaeoverse.org/dev/reference/tax_expand_time.md)
   : Generate pseudo-occurrences from temporal range data
+
 - [`tax_certainty()`](https://palaeoverse.palaeoverse.org/dev/reference/tax_certainty.md)
   : Classify the certainty of taxonomic identifications
 
