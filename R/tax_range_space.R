@@ -304,7 +304,7 @@ tax_range_space_gcd <- function(
 
   # simplify output?
   if (!coords) {
-    gcd_df <- gcd_df[, -which(colnames(gcd_df) %in% c("lng", "lat"))]
+    gcd_df <- gcd_df[, -which(colnames(gcd_df) %in% c(lng, lat))]
     gcd_df <- unique(gcd_df)
   }
 

@@ -275,6 +275,22 @@ test_that("argument 'coords' works", {
   expect_snapshot(tax_range_space_gcd(data, coords = NA), error = TRUE)
 })
 
+test_that("coords = FALSE drops coords columns with custom names", {
+  data <- data.frame(
+    genus = c("A", "A", "A", "A", "B", "B", "C"),
+    my_lng = c(0, 10, 10, 0, 30, 40, 100),
+    my_lat = c(0, 0, 10, 10, 45, 50, -10)
+  )
+  expect_named(
+    tax_range_space_con(data, lng = "my_lng", lat = "my_lat"),
+    c("taxon", "taxon_id", "area")
+  )
+  expect_named(
+    tax_range_space_gcd(data, lng = "my_lng", lat = "my_lat"),
+    c("taxon", "taxon_id", "gcd")
+  )
+})
+
 test_that("tax_range_space() is deprecated but still works", {
   data <- data.frame(
     genus = c("A", "A", "A", "A", "B", "B", "C"),
