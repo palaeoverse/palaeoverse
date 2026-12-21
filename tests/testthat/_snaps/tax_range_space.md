@@ -65,6 +65,22 @@
       Error in `tax_range_space()`:
       ! Column "genus" in `data` must not have missing values.
 
+---
+
+    Code
+      tax_range_space(data = emptydf, name = "genus")
+    Condition
+      Error in `tax_range_space()`:
+      ! Column "genus" in `data` must not have empty strings.
+
+---
+
+    Code
+      tax_range_space(data = emptydf, name = "genus")
+    Condition
+      Error in `tax_range_space()`:
+      ! Column "genus" in `data` must not have empty strings.
+
 # argument 'lng' works
 
     Code

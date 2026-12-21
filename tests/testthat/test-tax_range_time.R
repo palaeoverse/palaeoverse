@@ -81,6 +81,13 @@ test_that("argument 'name' works", {
     tax_range_time(nadf, name = "species"),
     error = TRUE
   )
+  # the "name" column must not contain empty strings
+  emptydf <- data
+  emptydf$species[1] <- ""
+  expect_snapshot(
+    tax_range_time(emptydf, name = "species"),
+    error = TRUE
+  )
 
   # input checks
   expect_snapshot(

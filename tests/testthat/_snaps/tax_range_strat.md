@@ -106,6 +106,14 @@
       Error in `tax_range_strat()`:
       ! Column "genus" in `data` must not have missing values.
 
+---
+
+    Code
+      tax_range_strat(emptydf)
+    Condition
+      Error in `tax_range_strat()`:
+      ! Column "genus" in `data` must not have empty strings.
+
 # argument 'level' works
 
     Code

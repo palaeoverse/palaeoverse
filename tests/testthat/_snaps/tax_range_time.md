@@ -68,6 +68,14 @@
 ---
 
     Code
+      tax_range_time(emptydf, name = "species")
+    Condition
+      Error in `tax_range_time()`:
+      ! Column "species" in `data` must not have empty strings.
+
+---
+
+    Code
       tax_range_time(data, name = c("Species", "max_ma"))
     Condition
       Error in `tax_range_time()`:

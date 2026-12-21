@@ -101,7 +101,9 @@ tax_range_strat <- function(
 
   check_class(data, level, "numeric")
   check_na(data, name)
+  check_empty_string(data, name)
   check_na(data, level)
+  check_empty_string(data, level)
 
   if (!is.null(group)) {
     check_column_presence(data, group)
@@ -110,6 +112,7 @@ tax_range_strat <- function(
   if (!is.null(certainty)) {
     check_column_presence(data, certainty)
     check_na(data, certainty)
+    check_empty_string(data, certainty)
   }
 
   rlang::check_string(by)

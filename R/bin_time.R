@@ -480,7 +480,9 @@ check_bin_time_args <- function(
   data_min_ma_vals <- data[[min_ma]]
   data_max_ma_vals <- data[[max_ma]]
   check_na(data, min_ma)
+  check_empty_string(data, min_ma)
   check_na(data, max_ma)
+  check_empty_string(data, max_ma)
   check_class(data, min_ma, "numeric")
   check_class(data, max_ma, "numeric")
   check_min_lower_than_max(data, min_ma, max_ma)

@@ -50,6 +50,7 @@ bin_lat <- function(data, bins, lat = "lat", boundary = FALSE) {
 
   lat_vals <- data[[lat]]
   check_na(data, lat)
+  check_empty_string(data, lat)
   check_class(data, lat, "numeric")
   check_range(data, lat, -90, 90)
 

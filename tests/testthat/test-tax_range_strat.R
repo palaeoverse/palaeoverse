@@ -90,6 +90,9 @@ test_that("argument 'name' works", {
   nadf <- data
   nadf$genus[1] <- NA
   expect_snapshot(tax_range_strat(nadf), error = TRUE)
+  emptydf <- data
+  emptydf$genus[1] <- ""
+  expect_snapshot(tax_range_strat(emptydf), error = TRUE)
 })
 
 test_that("argument 'level' works", {
