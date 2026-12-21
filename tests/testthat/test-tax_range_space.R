@@ -282,30 +282,58 @@ test_that("tax_range_space() is deprecated but still works", {
     lat = c(0, 0, 10, 10, 45, 50, -10)
   )
 
-  lifecycle::expect_deprecated(old <- tax_range_space(data))
-  expect_equal(old, tax_range_space_lat(data))
+  for (method in c("con", "lat", "gcd", "occ")) {
+    fn <- get(paste0("tax_range_space_", method))
+    lifecycle::expect_deprecated(
+      old <- tax_range_space(data, method = method)
+    )
+    expect_equal(old, fn(data))
+  }
 
-  rlang::local_options(lifecycle_verbosity = "quiet")
+  # Method-specific arguments are passed through
   expect_equal(
-    tax_range_space(data, method = "con", coords = TRUE),
+    suppressWarnings(tax_range_space(data, method = "con", coords = TRUE)),
     tax_range_space_con(data, coords = TRUE)
   )
   expect_equal(
-    tax_range_space(data, method = "gcd", coords = TRUE),
+    suppressWarnings(tax_range_space(data, method = "gcd", coords = TRUE)),
     tax_range_space_gcd(data, coords = TRUE)
   )
   expect_equal(
-    tax_range_space(data, method = "occ", spacing = 500),
+    suppressWarnings(tax_range_space(data, method = "occ", spacing = 500)),
     tax_range_space_occ(data, spacing = 500)
+  )
+
+  # Default method is "lat"
+  expect_equal(
+    suppressWarnings(tax_range_space(data)),
+    tax_range_space_lat(data)
   )
 
   # input checks
   expect_snapshot(
-    tax_range_space(data, method = c("gcd", "occ")),
+    suppressWarnings(tax_range_space(data, method = c("gcd", "occ"))),
     error = TRUE
   )
-  expect_snapshot(tax_range_space(data, method = "test"), error = TRUE)
-  expect_snapshot(tax_range_space(data, method = character(0)), error = TRUE)
-  expect_snapshot(tax_range_space(data, method = NA), error = TRUE)
-  expect_snapshot(tax_range_space(data, method = 1), error = TRUE)
+  expect_snapshot(
+    suppressWarnings(tax_range_space(data, method = "test")),
+    error = TRUE
+  )
+  expect_snapshot(
+    suppressWarnings(tax_range_space(data, method = character(0))),
+    error = TRUE
+  )
+  expect_snapshot(
+    suppressWarnings(tax_range_space(data, method = NA)),
+    error = TRUE
+  )
+  expect_snapshot(
+    suppressWarnings(tax_range_space(data, method = 1)),
+    error = TRUE
+  )
+
+  # Input errors are reported from `tax_range_space()`, not the method it
+  # dispatches to
+  data$lat[1] <- 100
+  expect_snapshot(tax_range_space(data), error = TRUE)
 })

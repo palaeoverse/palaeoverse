@@ -172,7 +172,7 @@
 # tax_range_space() is deprecated but still works
 
     Code
-      tax_range_space(data, method = c("gcd", "occ"))
+      suppressWarnings(tax_range_space(data, method = c("gcd", "occ")))
     Condition
       Error in `tax_range_space()`:
       ! `method` must be a single string, not a character vector.
@@ -180,7 +180,7 @@
 ---
 
     Code
-      tax_range_space(data, method = "test")
+      suppressWarnings(tax_range_space(data, method = "test"))
     Condition
       Error in `tax_range_space()`:
       ! `method` must be one of "lat", "con", "gcd", or "occ", not "test".
@@ -188,7 +188,7 @@
 ---
 
     Code
-      tax_range_space(data, method = character(0))
+      suppressWarnings(tax_range_space(data, method = character(0)))
     Condition
       Error in `tax_range_space()`:
       ! `method` must be a single string, not an empty character vector.
@@ -196,7 +196,7 @@
 ---
 
     Code
-      tax_range_space(data, method = NA)
+      suppressWarnings(tax_range_space(data, method = NA))
     Condition
       Error in `tax_range_space()`:
       ! `method` must be a single string, not `NA`.
@@ -204,8 +204,20 @@
 ---
 
     Code
-      tax_range_space(data, method = 1)
+      suppressWarnings(tax_range_space(data, method = 1))
     Condition
       Error in `tax_range_space()`:
       ! `method` must be a single string, not the number 1.
+
+---
+
+    Code
+      tax_range_space(data)
+    Condition
+      Warning:
+      `tax_range_space()` was deprecated in palaeoverse 2.0.0.
+      i Use one of `tax_range_space_con()`, `tax_range_space_lat()`, `tax_range_space_gcd()`, or `tax_range_space_occ()` instead.
+      Error in `tax_range_space()`:
+      ! All values of column "lat" in `data` must be between -90 and 90.
+      i Value(s) outside the range: 100.
 

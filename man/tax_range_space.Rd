@@ -8,6 +8,16 @@
 \alias{tax_range_space_occ}
 \title{Calculate the geographic range of fossil taxa}
 \usage{
+tax_range_space(
+  data,
+  name = "genus",
+  lng = "lng",
+  lat = "lat",
+  method = "lat",
+  spacing = 100,
+  coords = FALSE
+)
+
 tax_range_space_con(
   data,
   name = "genus",
@@ -33,16 +43,6 @@ tax_range_space_occ(
   lat = "lat",
   spacing = 100
 )
-
-tax_range_space(
-  data,
-  name = "genus",
-  lng = "lng",
-  lat = "lat",
-  method = "lat",
-  spacing = 100,
-  coords = FALSE
-)
 }
 \arguments{
 \item{data}{\code{dataframe}. A dataframe of fossil occurrences. This
@@ -61,14 +61,14 @@ prior to function call.}
 as the input latitude (e.g. "lat" or "p_lat"). NA data should be removed
 prior to function call.}
 
-\item{coords}{\code{logical}. Should the output coordinates be returned?}
+\item{method}{\code{character}. How should geographic range be calculated
+for each taxon in \code{data}? Four options exist: "con", "lat", "gcd", and
+"occ". This calls the corresponding \verb{tax_range_space_*()} function.}
 
 \item{spacing}{\code{numeric}. The desired spacing (in km) between the
 center of adjacent grid cells. The default is 100.}
 
-\item{method}{\code{character}. How should geographic range be calculated
-for each taxon in \code{data}? Four options exist: "con", "lat", "gcd", and
-"occ". This calls the corresponding \verb{tax_range_space_*()} function.}
+\item{coords}{\code{logical}. Should the output coordinates be returned?}
 }
 \value{
 A \code{dataframe} with method-specific columns:
@@ -101,11 +101,11 @@ These functions calculate the geographic range of fossil taxa from occurrence
 data. Geographic range can be calculated in four ways: convex
 hull, latitudinal range, maximum Great Circle Distance, and the number of
 occupied equal-area hexagonal grid cells.
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} \code{tax_range_space()} is deprecated, use
+one of the other \verb{tax_range_space_*()} functions instead.
 }
 \details{
-\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} \code{tax_range_space()} is deprecated, use
-one of the \verb{tax_range_space_*()} functions instead.
-
 Four commonly applied approaches (Darroch et al. 2020)
 are available for calculating ranges:
 \itemize{

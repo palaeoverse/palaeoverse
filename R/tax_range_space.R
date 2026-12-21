@@ -1,12 +1,13 @@
 #' Calculate the geographic range of fossil taxa
 #'
+#' @description
 #' These functions calculate the geographic range of fossil taxa from occurrence
 #' data. Geographic range can be calculated in four ways: convex
 #' hull, latitudinal range, maximum Great Circle Distance, and the number of
 #' occupied equal-area hexagonal grid cells.
 #'
 #' `r lifecycle::badge("deprecated")` `tax_range_space()` is deprecated, use
-#' one of the `tax_range_space_*()` functions instead.
+#' one of the other `tax_range_space_*()` functions instead.
 #'
 #' @param data \code{dataframe}. A dataframe of fossil occurrences. This
 #'   dataframe should contain at least three columns: names of taxa, longitude
@@ -113,63 +114,6 @@
 #' # Convex hull with coordinates
 #' ex5 <- tax_range_space_con(data = data, name = "genus", coords = TRUE)
 #' @name tax_range_space
-NULL
-
-#' @rdname tax_range_space
-#' @export
-tax_range_space_con <- function(
-  data,
-  name = "genus",
-  lng = "lng",
-  lat = "lat",
-  coords = FALSE
-) {
-  ensure_args_are_named(exceptions = "data")
-  rlang::check_bool(coords)
-  tax_range_space_impl(data, name, lng, lat, method = "con", coords = coords)
-}
-
-#' @rdname tax_range_space
-#' @export
-tax_range_space_lat <- function(
-  data,
-  name = "genus",
-  lng = "lng",
-  lat = "lat"
-) {
-  ensure_args_are_named(exceptions = "data")
-  tax_range_space_impl(data, name, lng, lat, method = "lat")
-}
-
-#' @rdname tax_range_space
-#' @export
-tax_range_space_gcd <- function(
-  data,
-  name = "genus",
-  lng = "lng",
-  lat = "lat",
-  coords = FALSE
-) {
-  ensure_args_are_named(exceptions = "data")
-  rlang::check_bool(coords)
-  tax_range_space_impl(data, name, lng, lat, method = "gcd", coords = coords)
-}
-
-#' @rdname tax_range_space
-#' @export
-tax_range_space_occ <- function(
-  data,
-  name = "genus",
-  lng = "lng",
-  lat = "lat",
-  spacing = 100
-) {
-  ensure_args_are_named(exceptions = "data")
-  rlang::check_number_decimal(spacing)
-  tax_range_space_impl(data, name, lng, lat, method = "occ", spacing = spacing)
-}
-
-#' @rdname tax_range_space
 #' @export
 tax_range_space <- function(
   data,
@@ -181,14 +125,17 @@ tax_range_space <- function(
   coords = FALSE
 ) {
   ensure_args_are_named(exceptions = "data")
-  lifecycle::deprecate_soft(
+  lifecycle::deprecate_warn(
     "2.0.0",
     "tax_range_space()",
-    details = "Use one of `tax_range_space_con()`, `tax_range_space_lat()`, `tax_range_space_gcd()`, or `tax_range_space_occ()` instead."
+    details = "Use one of `tax_range_space_con()`, `tax_range_space_lat()`, `tax_range_space_gcd()`, or `tax_range_space_occ()` instead.",
+    always = TRUE
   )
 
   rlang::check_string(method)
   method <- rlang::arg_match(method, values = c("lat", "con", "gcd", "occ"))
+
+  check_tax_range_space_args(data, name, lng, lat)
 
   switch(
     method,
@@ -217,17 +164,217 @@ tax_range_space <- function(
   )
 }
 
-tax_range_space_impl <- function(
+#' @rdname tax_range_space
+#' @export
+tax_range_space_con <- function(
+  data,
+  name = "genus",
+  lng = "lng",
+  lat = "lat",
+  coords = FALSE
+) {
+  ensure_args_are_named(exceptions = "data")
+  rlang::check_bool(coords)
+  check_tax_range_space_args(data, name, lng, lat)
+
+  unique_taxa <- sort(unique(data[[name]]))
+
+  # Generate dataframe for population
+  spat_df <- data.frame()
+  # Run for loop across unique taxa
+  for (i in seq_along(unique_taxa)) {
+    taxon <- unique_taxa[i]
+    taxon_id <- i
+    # Subset taxa
+    tmp <- data[which(data[[name]] == unique_taxa[i]), ]
+    # Calculate convex hull
+    tmp <- tmp[chull(x = tmp[[lng]], y = tmp[[lat]]), c(lng, lat)]
+    # Calculate area of convex hull and convert to km^2
+    # Need `as.data.frame()` because `tmp` can be of class `palaeoverse_bin_space`, which
+    # doesn't have an S4 method for `areaPolygon()`.
+    area <- geosphere::areaPolygon(as.data.frame(tmp)) / 1e+6
+    # Round to three decimal places
+    area <- round(area, digits = 3)
+    tmp <- cbind.data.frame(taxon, taxon_id, tmp, area)
+    spat_df <- rbind.data.frame(spat_df, tmp)
+  }
+  # Remove row names
+  row.names(spat_df) <- NULL
+
+  # simplify output?
+  if (!coords) {
+    spat_df <- spat_df[, -which(colnames(spat_df) %in% c(lng, lat))]
+    spat_df <- unique(spat_df)
+  }
+
+  spat_df
+}
+
+#' @rdname tax_range_space
+#' @export
+tax_range_space_lat <- function(
+  data,
+  name = "genus",
+  lng = "lng",
+  lat = "lat"
+) {
+  ensure_args_are_named(exceptions = "data")
+  check_tax_range_space_args(data, name, lng, lat)
+
+  unique_taxa <- sort(unique(data[[name]]))
+
+  # Generate dataframe for population
+  lat_df <- data.frame(
+    taxon = unique_taxa,
+    taxon_id = seq(1, length(unique_taxa), 1),
+    max_lat = rep(NA, length(unique_taxa)),
+    min_lat = rep(NA, length(unique_taxa)),
+    range_lat = rep(NA, length(unique_taxa))
+  )
+  # Run for loop across unique taxa
+  for (i in seq_along(unique_taxa)) {
+    vec <- which(data[[name]] == unique_taxa[i])
+    lat_df$max_lat[i] <- max(data[[lat]][vec])
+    lat_df$min_lat[i] <- min(data[[lat]][vec])
+    lat_df$range_lat[i] <- lat_df[["max_lat"]][i] - lat_df[["min_lat"]][i]
+  }
+  # Remove row names
+  row.names(lat_df) <- NULL
+
+  # Round off values
+  lat_df[, c("max_lat", "min_lat", "range_lat")] <- round(
+    x = lat_df[, c("max_lat", "min_lat", "range_lat")],
+    digits = 3
+  )
+
+  lat_df
+}
+
+#' @rdname tax_range_space
+#' @export
+tax_range_space_gcd <- function(
+  data,
+  name = "genus",
+  lng = "lng",
+  lat = "lat",
+  coords = FALSE
+) {
+  ensure_args_are_named(exceptions = "data")
+  rlang::check_bool(coords)
+  check_tax_range_space_args(data, name, lng, lat)
+
+  unique_taxa <- sort(unique(data[[name]]))
+
+  # Generate dataframe for population
+  gcd_df <- data.frame()
+  # Run for loop across unique taxa
+  for (i in seq_along(unique_taxa)) {
+    # Unique taxa name
+    taxon <- unique_taxa[i]
+    # taxon id
+    taxon_id <- i
+    # Subset df
+    tmp <- data[which(data[[name]] == unique_taxa[i]), ]
+    # Calculate GCD matrix using the Haversine method
+    vals <- geosphere::distm(
+      x = tmp[, c(lng, lat)],
+      fun = geosphere::distHaversine
+    )
+    # Convert to km
+    vals <- vals / 10^3
+    # Extract location of points with max GCD
+    loc <- which(vals == max(vals), arr.ind = TRUE)
+    # Get maximum GCD in km
+    gcd <- as.numeric(max(vals))
+    # Extract coordinates of points
+    xy <- data.frame(tmp[loc[1, 1:2], c(lng, lat)])
+    # Build dataframe
+    tmp <- cbind.data.frame(taxon, taxon_id, xy, gcd)
+    gcd_df <- rbind.data.frame(gcd_df, tmp)
+  }
+
+  # Remove row names
+  row.names(gcd_df) <- NULL
+
+  # Round off values
+  gcd_df[, c(lng, lat, "gcd")] <- round(
+    x = gcd_df[, c(lng, lat, "gcd")],
+    digits = 3
+  )
+
+  # simplify output?
+  if (!coords) {
+    gcd_df <- gcd_df[, -which(colnames(gcd_df) %in% c("lng", "lat"))]
+    gcd_df <- unique(gcd_df)
+  }
+
+  gcd_df
+}
+
+#' @rdname tax_range_space
+#' @export
+tax_range_space_occ <- function(
+  data,
+  name = "genus",
+  lng = "lng",
+  lat = "lat",
+  spacing = 100
+) {
+  ensure_args_are_named(exceptions = "data")
+  rlang::check_number_decimal(spacing)
+  check_tax_range_space_args(data, name, lng, lat)
+
+  unique_taxa <- sort(unique(data[[name]]))
+
+  # Generate dataframe for population
+  oc_df <- data.frame(
+    taxon = unique_taxa,
+    taxon_id = seq(1, length(unique_taxa), 1),
+    n_cells = rep(NA, length(unique_taxa)),
+    proportional_occ = rep(NA, length(unique_taxa)),
+    spacing = rep(NA, length(unique_taxa))
+  )
+  # Generate equal area hexagonal grid
+  # Which resolution should be used based on input distance/spacing?
+  # Use the h3jsr::h3_info_table to calculate resolution
+  grid <- h3jsr::h3_info_table[
+    which.min(abs(h3jsr::h3_info_table[["avg_cendist_km"]] - spacing)),
+  ]
+  # Add resolution spacing
+  oc_df$spacing <- grid[["avg_cendist_km"]]
+  # Track occupied cells
+  tracker <- vector()
+  # Run for loop over all unique taxa
+  for (i in seq_along(unique_taxa)) {
+    # Subset df
+    tmp <- data[which(data[[name]] == unique_taxa[i]), ]
+    # Extract cell ID
+    n_cells <- suppressMessages(
+      h3jsr::point_to_cell(tmp[, c(lng, lat)], res = grid[["h3_resolution"]])
+    )
+    # Calculate number of unique cells occupied
+    oc_df$n_cells[i] <- length(unique(n_cells))
+    # Append cells
+    tracker <- append(tracker, n_cells)
+  }
+  # Get proportional occupancy
+  oc_df$proportional_occ <- round(
+    oc_df[["n_cells"]] / length(unique(tracker)),
+    digits = 3
+  )
+
+  oc_df
+}
+
+check_tax_range_space_args <- function(
   data,
   name,
   lng,
   lat,
-  method,
-  spacing = NULL,
-  coords = FALSE,
   call = rlang::caller_env()
 ) {
-  # Errors are reported as coming from the exported function
+  # Errors are reported as coming from the exported function. Without this line,
+  # error messages would report `check_tax_range_space_args()`.
   rlang::local_error_call(call)
 
   check_data_frame(data)
@@ -244,165 +391,4 @@ tax_range_space_impl <- function(
   check_class(data, lng, "numeric")
   check_range(data, lat, -90, 90)
   check_range(data, lng, -180, 180)
-
-  #=== Set-up ===
-  unique_taxa <- unique(data[, name, drop = TRUE])
-  # Order taxa
-  unique_taxa <- sort(unique_taxa)
-
-  #=== convex hull  ===
-  if (method == "con") {
-    # Generate dataframe for population
-    spat_df <- data.frame()
-    # Run for loop across unique taxa
-    for (i in seq_along(unique_taxa)) {
-      taxon <- unique_taxa[i]
-      taxon_id <- i
-      # Subset taxa
-      tmp <- data[which(data[, name, drop = TRUE] == unique_taxa[i]), ]
-      # Calculate convex hull
-      tmp <- tmp[
-        chull(x = tmp[, lng, drop = TRUE], y = tmp[, lat, drop = TRUE]),
-        c(lng, lat)
-      ]
-      # Calculate area of convex hull and convert to km^2
-      # Need `as.data.frame()` because `tmp` can be of class `palaeoverse_bin_space`, which
-      # doesn't have an S4 method for `areaPolygon()`.
-      area <- geosphere::areaPolygon(as.data.frame(tmp)) / 1e+6
-      # Round to three decimal places
-      area <- round(area, digits = 3)
-      tmp <- cbind.data.frame(taxon, taxon_id, tmp, area)
-      spat_df <- rbind.data.frame(spat_df, tmp)
-    }
-    # Remove row names
-    row.names(spat_df) <- NULL
-
-    # simplify output?
-    if (!coords) {
-      spat_df <- spat_df[, -which(colnames(spat_df) %in% c(lng, lat))]
-      spat_df <- unique(spat_df)
-    }
-
-    return(spat_df)
-  }
-
-  #=== Latitudinal range ===
-  if (method == "lat") {
-    # Generate dataframe for population
-    lat_df <- data.frame(
-      taxon = unique_taxa,
-      taxon_id = seq(1, length(unique_taxa), 1),
-      max_lat = rep(NA, length(unique_taxa)),
-      min_lat = rep(NA, length(unique_taxa)),
-      range_lat = rep(NA, length(unique_taxa))
-    )
-    # Run for loop across unique taxa
-    for (i in seq_along(unique_taxa)) {
-      vec <- which(data[, name, drop = TRUE] == unique_taxa[i])
-      lat_df$max_lat[i] <- max(data[vec, lat])
-      lat_df$min_lat[i] <- min(data[vec, lat])
-      lat_df$range_lat[i] <- lat_df$max_lat[i] - lat_df$min_lat[i]
-    }
-    # Remove row names
-    row.names(lat_df) <- NULL
-
-    # Round off values
-    lat_df[, c("max_lat", "min_lat", "range_lat")] <- round(
-      x = lat_df[, c("max_lat", "min_lat", "range_lat")],
-      digits = 3
-    )
-
-    # Return dataframe
-    return(lat_df)
-  }
-
-  #=== Great Circle Distance  ===
-  if (method == "gcd") {
-    # Generate dataframe for population
-    gcd_df <- data.frame()
-    # Run for loop across unique taxa
-    for (i in seq_along(unique_taxa)) {
-      # Unique taxa name
-      taxon <- unique_taxa[i]
-      # taxon id
-      taxon_id <- i
-      # Subset df
-      tmp <- data[which(data[, name, drop = TRUE] == unique_taxa[i]), ]
-      # Calculate GCD matrix using the Haversine method
-      vals <- geosphere::distm(
-        x = tmp[, c(lng, lat)],
-        fun = geosphere::distHaversine
-      )
-      # Convert to km
-      vals <- vals / 10^3
-      # Extract location of points with max GCD
-      loc <- which(vals == max(vals), arr.ind = TRUE)
-      # Get maximum GCD in km
-      gcd <- as.numeric(max(vals))
-      # Extract coordinates of points
-      xy <- data.frame(tmp[loc[1, 1:2], c(lng, lat)])
-      # Build dataframe
-      tmp <- cbind.data.frame(taxon, taxon_id, xy, gcd)
-      gcd_df <- rbind.data.frame(gcd_df, tmp)
-    }
-
-    # Remove row names
-    row.names(gcd_df) <- NULL
-
-    # Round off values
-    gcd_df[, c(lng, lat, "gcd")] <- round(
-      x = gcd_df[, c(lng, lat, "gcd")],
-      digits = 3
-    )
-
-    # simplify output?
-    if (!coords) {
-      gcd_df <- gcd_df[, -which(colnames(gcd_df) %in% c("lng", "lat"))]
-      gcd_df <- unique(gcd_df)
-    }
-
-    # Return dataframe
-    return(gcd_df)
-  }
-  #=== Occupied grid cells  ===
-  if (method == "occ") {
-    # Generate dataframe for population
-    oc_df <- data.frame(
-      taxon = unique_taxa,
-      taxon_id = seq(1, length(unique_taxa), 1),
-      n_cells = rep(NA, length(unique_taxa)),
-      proportional_occ = rep(NA, length(unique_taxa)),
-      spacing = rep(NA, length(unique_taxa))
-    )
-    # Generate equal area hexagonal grid
-    # Which resolution should be used based on input distance/spacing?
-    # Use the h3jsr::h3_info_table to calculate resolution
-    grid <- h3jsr::h3_info_table[
-      which.min(abs(h3jsr::h3_info_table$avg_cendist_km - spacing)),
-    ]
-    # Add resolution spacing
-    oc_df$spacing <- grid$avg_cendist_km
-    # Track occupied cells
-    tracker <- vector()
-    # Run for loop over all unique taxa
-    for (i in seq_along(unique_taxa)) {
-      # Subset df
-      tmp <- data[which(data[, name, drop = TRUE] == unique_taxa[i]), ]
-      # Extract cell ID
-      n_cells <- suppressMessages(
-        h3jsr::point_to_cell(tmp[, c(lng, lat)], res = grid$h3_resolution)
-      )
-      # Calculate number of unique cells occupied
-      oc_df$n_cells[i] <- length(unique(n_cells))
-      # Append cells
-      tracker <- append(tracker, n_cells)
-    }
-    # Get proportional occupancy
-    oc_df$proportional_occ <- round(
-      oc_df$n_cells / length(unique(tracker)),
-      digits = 3
-    )
-    # Return data
-    return(oc_df)
-  }
 }
