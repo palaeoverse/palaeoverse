@@ -64,7 +64,7 @@ tax_expand_time <- function(
   ext_orig = TRUE
 ) {
   ensure_args_are_named(exceptions = "data")
-  check_data_frame(data)
+  check_data_frame(data, allow_empty = FALSE)
 
   check_column_presence(data, max_ma)
   check_column_presence(data, min_ma)

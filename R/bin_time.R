@@ -468,7 +468,7 @@ check_bin_time_args <- function(
   # error messages would report `check_bin_time_args()`.
   rlang::local_error_call(call)
 
-  check_data_frame(data)
+  check_data_frame(data, allow_empty = FALSE)
   check_data_frame(bins)
 
   check_column_presence(data, min_ma)

@@ -22,6 +22,7 @@ test_that("basic behaviour works", {
 
   # input checks
   expect_snapshot(tax_range_time(data = data.frame()), error = TRUE)
+  expect_snapshot(tax_range_time(data = data.frame(x = 1)), error = TRUE)
   expect_snapshot(tax_range_time(data = NULL), error = TRUE)
   expect_snapshot(tax_range_time(data = NA), error = TRUE)
   expect_snapshot(tax_range_time(data = "a"), error = TRUE)

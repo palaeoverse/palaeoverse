@@ -75,7 +75,7 @@
 as_palaeoverse <- function(data, lat, lng) {
   ensure_args_are_named(exceptions = "data")
 
-  check_data_frame(data)
+  check_data_frame(data, allow_empty = FALSE)
 
   # Automatically loop through all arguments except for "data".
   args_attributes <- names(match.call())

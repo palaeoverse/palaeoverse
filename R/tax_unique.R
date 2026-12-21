@@ -143,7 +143,7 @@ tax_unique <- function(
 ) {
   ensure_args_are_named(exceptions = "data")
 
-  check_data_frame(data)
+  check_data_frame(data, allow_empty = FALSE)
   rlang::check_bool(append)
   rlang::check_string(resolution)
   resolution <- rlang::arg_match(resolution, values = c("species", "genus"))

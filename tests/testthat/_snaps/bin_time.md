@@ -17,7 +17,15 @@
 ---
 
     Code
-      bin_time_mid(data = data.frame(), bins = c(50, 20, 10))
+      bin_time_mid(data = data.frame(), bins = time_bins())
+    Condition
+      Error in `bin_time_mid()`:
+      ! `data` must have at least one row.
+
+---
+
+    Code
+      bin_time_mid(data = data.frame(x = 1), bins = c(50, 20, 10))
     Condition
       Error in `bin_time_mid()`:
       ! `bins` must be of class <data.frame>, not a double vector.
@@ -25,7 +33,7 @@
 ---
 
     Code
-      bin_time_mid(data = data.frame(), bins = data.frame())
+      bin_time_mid(data = data.frame(x = 1), bins = data.frame())
     Condition
       Error in `bin_time_mid()`:
       ! Column "min_ma" not found in `data`.

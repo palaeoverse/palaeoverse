@@ -184,7 +184,7 @@ palaeorotate <- function(
   # in `tryCatch()`.
   caller_env <- rlang::current_env()
 
-  check_data_frame(data)
+  check_data_frame(data, allow_empty = FALSE)
 
   check_column_presence(data, lng)
   check_column_presence(data, lat)
