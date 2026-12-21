@@ -275,7 +275,7 @@ test_that("argument 'coords' works", {
   expect_snapshot(tax_range_space_gcd(data, coords = NA), error = TRUE)
 })
 
-test_that("coords = FALSE drops coords columns with custom names", {
+test_that("'gcd' and 'con' methods work with coords = FALSE and custom coords column names", {
   data <- data.frame(
     genus = c("A", "A", "A", "A", "B", "B", "C"),
     my_lng = c(0, 10, 10, 0, 30, 40, 100),
