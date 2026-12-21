@@ -151,14 +151,14 @@ print.palaeoverse_data <- function(x, ...) {
 #' explicitly passed:
 #'
 #' ```
-#' dat <- as_palaeoverse(dat, dat = "some_lat")
+#' dat <- as_palaeoverse(dat, lat = "some_lat")
 #' bin_lat(dat, ..., lat = "my_lat")
 #' ```
 #'
 #' In the following example, `bin_lat()` would use `lat = "some_lat"`:
 #'
 #' ```
-#' dat <- as_palaeoverse(dat, dat = "some_lat")
+#' dat <- as_palaeoverse(dat, lat = "some_lat")
 #' bin_lat(dat, ...)
 #' ```
 #'
