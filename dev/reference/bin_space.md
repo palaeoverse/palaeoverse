@@ -185,10 +185,10 @@ Bethany Allen & Kilian Eichenseer
 data("reefs")
 
 # Reduce data for plotting
-data <- reefs[1:250, ]
+data <- reefs[1:50, ]
 
 # Bin data using a hexagonal equal-area grid
-ex1 <- bin_space(data = data, bins = space_bins(spacing = 500))
+ex1 <- bin_space(data = data, bins = space_bins(spacing = 1000))
 #> ℹ H3 resolution: 1
 #> ℹ Average spacing between adjacent cells: 725.17 km.
 #> ℹ Average cell area: 609,788.4 sq. km.
@@ -201,47 +201,47 @@ plot(ex1, col = adjustcolor("#E69F00", alpha.f = 0.5))
 
 # Bin data using a hexagonal equal-area grid and sub-grid
 ex2 <- data |>
-  bin_space(bins = space_bins(spacing = 1000)) |>
-  bin_space(bins = space_bins(spacing = 250))
+  bin_space(bins = space_bins(spacing = 3000)) |>
+  bin_space(bins = space_bins(spacing = 1000))
+#> ℹ H3 resolution: 0
+#> ℹ Average spacing between adjacent cells: 1,918.61 km.
+#> ℹ Average cell area: 4,357,449 sq. km.
 #> ℹ H3 resolution: 1
 #> ℹ Average spacing between adjacent cells: 725.17 km.
 #> ℹ Average cell area: 609,788.4 sq. km.
-#> ℹ H3 resolution: 2
-#> ℹ Average spacing between adjacent cells: 274.09 km.
-#> ℹ Average cell area: 86,801.78 sq. km.
 
 plot(ex2, main = "Reefs", subtitles = c("Africa", "Pacific", "Americas"))
 
 
 # EXAMPLE: rarefy
 # Load data
-data <- tetrapods[1:250, ]
+data <- tetrapods[1:50, ]
 
 # Assign to spatial bins and sub-bins
 data <- data |>
-  bin_space(bins = space_bins(spacing = 1000)) |>
-  bin_space(bins = space_bins(spacing = 250))
+  bin_space(bins = space_bins(spacing = 3000)) |>
+  bin_space(bins = space_bins(spacing = 1000))
+#> ℹ H3 resolution: 0
+#> ℹ Average spacing between adjacent cells: 1,918.61 km.
+#> ℹ Average cell area: 4,357,449 sq. km.
 #> ℹ H3 resolution: 1
 #> ℹ Average spacing between adjacent cells: 725.17 km.
 #> ℹ Average cell area: 609,788.4 sq. km.
-#> ℹ H3 resolution: 2
-#> ℹ Average spacing between adjacent cells: 274.09 km.
-#> ℹ Average cell area: 86,801.78 sq. km.
 
 # Get unique bins
-bins <- unique(data$cell_ID_1)
+bins <- unique(data$cell_ID_0)
 
 # n reps
-n <- 10
+n <- 5
 
 # Rarefy data across sub-grid grid cells
 # Returns a list with each element a bin with respective mean genus richness
 df <- lapply(bins, function(x) {
   # subset data for respective grid cell
-  tmp <- data[which(data$cell_ID_1 == x), ]
+  tmp <- data[which(data$cell_ID_0 == x), ]
 
   # Which sub-grid cells are there within this bin?
-  sub_bin <- unique(tmp$cell_ID_2)
+  sub_bin <- unique(tmp$cell_ID_1)
 
   # Sample 1 sub-grid cell n times
   s <- sample(sub_bin, size = n, replace = TRUE)
@@ -249,7 +249,7 @@ df <- lapply(bins, function(x) {
   # Count the number of unique genera within each sub_grid cell for each rep
   counts <- sapply(s, function(i) {
     # Number of unique genera within each sample
-    length(unique(tmp[which(tmp$cell_ID_2 == i), ]$genus))
+    length(unique(tmp[which(tmp$cell_ID_1 == i), ]$genus))
   })
 
   # Mean richness across subsamples
@@ -257,42 +257,18 @@ df <- lapply(bins, function(x) {
 })
 df
 #> [[1]]
-#> [1] 3
+#> [1] 4.8
 #> 
 #> [[2]]
-#> [1] 1.5
-#> 
-#> [[3]]
-#> [1] 15.8
-#> 
-#> [[4]]
-#> [1] 1
-#> 
-#> [[5]]
-#> [1] 1
-#> 
-#> [[6]]
-#> [1] 4
-#> 
-#> [[7]]
-#> [1] 3.5
-#> 
-#> [[8]]
-#> [1] 3.6
-#> 
-#> [[9]]
-#> [1] 1
-#> 
-#> [[10]]
 #> [1] 2
 #> 
-#> [[11]]
+#> [[3]]
 #> [1] 1
 #> 
-#> [[12]]
-#> [1] 1
+#> [[4]]
+#> [1] 4
 #> 
-#> [[13]]
-#> [1] 1
+#> [[5]]
+#> [1] 4
 #> 
 ```

@@ -32,7 +32,12 @@ Functions for binning occurrence data.
   [`plot(`*`<palaeoverse_bin_space>`*`)`](https://palaeoverse.palaeoverse.org/dev/reference/bin_space.md)
   : Assign fossil occurrences to spatial bins
 - [`bin_time()`](https://palaeoverse.palaeoverse.org/dev/reference/bin_time.md)
-  : Assign fossil occurrences to time bins
+  [`bin_time_mid()`](https://palaeoverse.palaeoverse.org/dev/reference/bin_time.md)
+  [`bin_time_majority()`](https://palaeoverse.palaeoverse.org/dev/reference/bin_time.md)
+  [`bin_time_all()`](https://palaeoverse.palaeoverse.org/dev/reference/bin_time.md)
+  [`bin_time_random()`](https://palaeoverse.palaeoverse.org/dev/reference/bin_time.md)
+  [`bin_time_point()`](https://palaeoverse.palaeoverse.org/dev/reference/bin_time.md)
+  **\[deprecated\]** : Assign observations to time bins
 
 ## Data summarisation
 

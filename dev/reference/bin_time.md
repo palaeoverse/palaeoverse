@@ -1,7 +1,10 @@
-# Assign fossil occurrences to time bins
+# Assign observations to time bins
 
-A function to assign fossil occurrences to specified time bins based on
-different approaches commonly applied in palaeobiology.
+These functions assign observations to specified time bins based on
+different approaches commonly applied in palaeobiology (see Details).
+
+**\[deprecated\]** `bin_time()` is deprecated, use one of the other
+`bin_time_*()` functions instead.
 
 ## Usage
 
@@ -16,15 +19,33 @@ bin_time(
   fun = dunif,
   ...
 )
+
+bin_time_mid(data, min_ma = "min_ma", max_ma = "max_ma", bins)
+
+bin_time_majority(data, min_ma = "min_ma", max_ma = "max_ma", bins)
+
+bin_time_all(data, min_ma = "min_ma", max_ma = "max_ma", bins)
+
+bin_time_random(data, min_ma = "min_ma", max_ma = "max_ma", bins, reps = 100)
+
+bin_time_point(
+  data,
+  min_ma = "min_ma",
+  max_ma = "max_ma",
+  bins,
+  reps = 100,
+  fun = dunif,
+  ...
+)
 ```
 
 ## Arguments
 
 - data:
 
-  `dataframe`. A dataframe of the fossil occurrences you wish to bin.
-  This dataframe should contain at least two columns with `numeric`
-  values: maximum age of occurrence and minimum age of occurrence (see
+  `data.frame`. A dataframe of the observations you wish to bin. This
+  dataframe should contain at least two columns with `numeric` values:
+  maximum age of observation and minimum age of observation (see
   `max_ma`, `min_ma`). If required, `numeric` ages can be generated from
   interval names via the
   [`look_up()`](https://palaeoverse.palaeoverse.org/dev/reference/look_up.md)
@@ -42,8 +63,8 @@ bin_time(
 
 - bins:
 
-  `dataframe`. A dataframe of the bins that you wish to allocate fossil
-  occurrences to such as that returned by
+  `data.frame`. A dataframe of the bins that you wish to allocate
+  observations to such as that returned by
   [`time_bins()`](https://palaeoverse.palaeoverse.org/dev/reference/time_bins.md).
   This dataframe must contain at least the following named columns:
   "bin" and those specified to `max_ma` (default: "max_ma") and `min_ma`
@@ -52,87 +73,86 @@ bin_time(
 
 - method:
 
-  `character`. The method desired for binning fossil occurrences.
-  Currently, five methods exist in this function: "mid", "majority",
-  "all", "random", and "point". See Details for a description of each.
+  `character`. The method desired for binning observations: "mid",
+  "majority", "all", "random", or "point". This calls the corresponding
+  `bin_time_*()` function.
 
 - reps:
 
-  `numeric`. A non-negative `numeric` specifying the number of
-  replications for sampling. This argument is only useful in the case of
-  the "random" or "point" method being specified in the `method`
-  argument. Defaults to 100.
+  `numeric`. A positive whole number specifying the number of
+  replications for sampling. Defaults to 100.
 
 - fun:
 
   `function`. A probability density function from the stats package such
   as [dunif](https://rdrr.io/r/stats/Uniform.html) or
-  [dnorm](https://rdrr.io/r/stats/Normal.html). This argument is only
-  useful if the "point" method is specified in the `method` argument.
+  [dnorm](https://rdrr.io/r/stats/Normal.html).
 
 - ...:
 
-  Additional arguments available in the called function (`fun`). These
-  arguments may be required for function arguments without default
-  values, or if you wish to overwrite the default argument value (see
-  example). `x` input values are generated internally based on the age
-  range of the fossil occurrence and should not be manually provided.
-  Note that `x` input values range between 0 and 1, and function
-  arguments should therefore be scaled to be within these bounds.
+  Additional arguments passed to `fun`. These arguments may be required
+  for function arguments without default values, or if you wish to
+  overwrite the default argument value (see examples). `x` input values
+  are generated internally based on the age range of the observation and
+  should not be manually provided. Note that `x` input values range
+  between 0 and 1, and function arguments should therefore be scaled to
+  be within these bounds.
 
 ## Value
 
-For methods "mid", "majority" and "all", a `dataframe` of the original
-input `data` with the following appended columns is returned: occurrence
-id (`id`), number of bins that the occurrence age range covers
-(`n_bins`), bin assignment (`bin_assignment`), and bin midpoint
-(`bin_midpoint`). In the case of the "majority" method, an additional
-column of the majority percentage overlap (`overlap_percentage`) is also
-appended. For the "random" and "point" method, a `list` is returned (of
-length reps) with each element a copy of the `data` and appended columns
-(random: `bin_assignment` and `bin_midpoint`; point: `bin_assignment`
-and `point_estimates`).
+For `bin_time_mid()`, `bin_time_majority()` and `bin_time_all()`, a
+`dataframe` of the original input `data` with the following appended
+columns is returned: observation id (`id`), number of bins that the
+observation age range covers (`n_bins`), bin assignment
+(`bin_assignment`), and bin midpoint (`bin_midpoint`).
+
+For `bin_time_majority()`, an additional column of the majority
+percentage overlap (`overlap_percentage`) is also appended.
+
+For `bin_time_random()` and `bin_time_point()`, a list of length `reps`
+is returned with each element a copy of the `data` and appended columns
+(random method: `bin_assignment` and `bin_midpoint`; point method:
+`bin_assignment` and `point_estimates`).
 
 ## Details
 
-Five approaches (methods) exist in the `bin_time()` function for
-assigning occurrences to time bins:
+Five approaches (methods) exist for assigning observations to time bins:
 
-- Midpoint: The "mid" method is the simplest approach and uses the
-  midpoint of the fossil occurrence age range to bin the occurrence.
+- Midpoint: `bin_time_mid()` is the simplest approach and uses the
+  midpoint of the observation's age range to bin it.
 
-- Majority: The "majority" method bins an occurrence into the bin which
+- Majority: `bin_time_majority()` bins an observation into the bin which
   it most overlaps with. As part of this implementation, the majority
-  percentage overlap of the occurrence is also calculated and returned
+  percentage overlap of the observation is also calculated and returned
   as an additional column in `data`. If desired, these percentages can
-  be used to further filter an occurrence dataset.
+  be used to further filter the dataset.
 
-- All: The "all" method bins an occurrence into every bin its age range
-  covers. For occurrences with age ranges of more than one bin, the
-  occurrence row is duplicated. Each occurrence is assigned an ID in the
+- All: `bin_time_all()` bins an observation into every bin its age range
+  covers. For observations with age ranges of more than one bin, the
+  observation is duplicated. Each observation is assigned an ID in the
   column `data$id` so that duplicates can be tracked. Additionally,
-  `data$n_bins` records the number of bins each occurrence appears
+  `data$n_bins` records the number of bins each observation appears
   within.
 
-- Random: The "random" method randomly samples X amount of bins (with
-  replacement) from the bins that the fossil occurrence age range covers
-  with equal probability regardless of bin length. The `reps` argument
+- Random: `bin_time_random()` randomly samples X amount of bins (with
+  replacement) from the bins that the observation's age range covers
+  with equal probability regardless of bin length. Its `reps` argument
   determines the number of times the sample process is repeated. All
   replications are stored as individual elements within the returned
   list with an appended `bin_assignment` and `bin_midpoint` column to
   the original input `data`. If desired, users can easily bind this list
   using `do.call(rbind, x)`.
 
-- Point: The "point" method randomly samples X (`reps`) amount of point
-  age estimates from the age range of the fossil occurrence. Sampling
-  follows a user-input probability density function such as
+- Point: `bin_time_point()` randomly samples X (`reps`) amount of point
+  age estimates from the age range of the observation. Sampling follows
+  a user-input probability density function such as
   [dnorm](https://rdrr.io/r/stats/Normal.html) (see example 5). Users
   should also provide any additional arguments for the probability
   density function (see `...`). However, `x` (vector of quantiles)
   values should not be provided as these values are input from the age
-  range of each occurrence. These values range between 0 and 1, and
+  range of each observation. These values range between 0 and 1, and
   therefore function arguments should be scaled to be within these
-  bounds. The `reps` argument determines the number of times the sample
+  bounds. Its `reps` argument determines the number of times the sample
   process is repeated. All replications are stored as individual
   elements within the returned list with an appended `bin_assignment`
   and `point_estimates` column to the original input `data`. If desired,
@@ -154,19 +174,18 @@ data <- tetrapods[1:100, ]
 bins <- time_bins()
 
 #Assign via midpoint age of fossil occurrence data
-ex1 <- bin_time(data = data, bins = bins, method = "mid")
-#> Warning: One or more occurrences have a midpoint age equivalent to a bin boundary. Binning skipped for these occurrences. Hint: `which(is.na(data$bin_assignment))`.
+ex1 <- bin_time_mid(data = data, bins = bins)
 
 #Assign to all bins that age range covers
-ex2 <- bin_time(data = data, bins = bins, method = "all")
+ex2 <- bin_time_all(data = data, bins = bins)
 
 #Assign via majority overlap based on fossil occurrence age range
-ex3 <- bin_time(data = data, bins = bins, method = "majority")
+ex3 <- bin_time_majority(data = data, bins = bins)
 
 #Assign randomly to overlapping bins based on fossil occurrence age range
-ex4 <- bin_time(data = data, bins = bins, method = "random", reps = 5)
+ex4 <- bin_time_random(data = data, bins = bins, reps = 5)
 
 #Assign point estimates following a normal distribution
-ex5 <- bin_time(data = data, bins = bins, method = "point", reps = 5,
-                fun = dnorm, mean = 0.5, sd = 0.25)
+ex5 <- bin_time_point(data = data, bins = bins, reps = 5, fun = dnorm,
+                      mean = 0.5, sd = 0.25)
 ```

@@ -3,7 +3,7 @@
 **Authors:** [The Palaeoverse Development
 Team](https://palaeoverse.org/about/about-us)
 
-**Last updated:** 2026-12-17
+**Last updated:** 2026-12-21
 
 ## Introduction
 
@@ -218,9 +218,10 @@ tetrapods[1:5, 35:37]
 As you can see we’ve got some new columns with updated interval ages.
 Handy!
 
-Now we’re ready to bin the occurrences into these time bins using
-`bin_time`. For now, we’ll go with the ‘mid’ method, but we’ll talk
-about this more in a minute.
+Now we’re ready to bin the occurrences into these time bins. For now,
+we’ll use the
+[`bin_time_mid()`](https://palaeoverse.palaeoverse.org/dev/reference/bin_time.md)
+function, but we’ll talk about this more in a minute.
 
 ``` r
 
@@ -229,19 +230,19 @@ colnames(tetrapods)[9:10] <- c("old_max_ma", "old_min_ma")
 colnames(tetrapods)[c(35, 37)] <- c("max_ma", "min_ma")
 
 # Generate time bins
-tetrapods <- bin_time(data = tetrapods,
-                      bins = bins,
-                      method = "mid")
+tetrapods <- bin_time_mid(data = tetrapods,
+                          bins = bins)
 ```
 
-    ## Error in `bin_time()`:
+    ## Error in `bin_time_mid()`:
     ## ! Minimum age of occurrence data (247.2) is less than minimum age of
     ##   bins (252.2).
 
 Oh no! We’ve hit an error. This is because there’s some occurrences that
-sit outside of the time intervals we’re interested in. `bin_time` can’t
-bin occurrences which sit outside of the time intervals you’ve chosen,
-so for it to work, we’ll first have to remove these occurrences.
+sit outside of the time intervals we’re interested in. `bin_time_*()`
+functions can’t bin occurrences which sit outside of the time intervals
+you’ve chosen, so for it to work, we’ll first have to remove these
+occurrences.
 
 ``` r
 
@@ -249,14 +250,9 @@ so for it to work, we’ll first have to remove these occurrences.
 cp_tetrapods <- subset(tetrapods, min_ma > min(bins$min_ma))
 
 # Bin occurrences into chosen time bins
-mid_tetrapods <- bin_time(data = cp_tetrapods,
-                          bins = bins,
-                          method = "mid")
+mid_tetrapods <- bin_time_mid(data = cp_tetrapods,
+                              bins = bins)
 ```
-
-    ## Warning in bin_time(data = cp_tetrapods, bins = bins, method = "mid"): One or
-    ## more occurrences have a midpoint age equivalent to a bin boundary. Binning
-    ## skipped for these occurrences. Hint: `which(is.na(data$bin_assignment))`.
 
 That’s better! Let’s see how our dataset has changed.
 
@@ -310,18 +306,17 @@ table(mid_tetrapods$n_bins) / nrow(mid_tetrapods) # proportions
 
 As you can see, only ~25% of the dataset can be assigned to just one
 bin - the other occurrences can’t be confidently assigned to an
-individual time interval. This is where the other methods for the
-`bin_time` function come in handy. They provide the user with different
-options when assigning occurrences to bins. Instead of the ‘mid’ method,
-let’s try the ‘majority’ method instead, which places the occurrences in
-the bin which covers the majority of their potential time range.
+individual time interval. This is where the other `bin_time_*()`
+functions come in handy. They provide the user with different options
+when assigning occurrences to bins. Instead of the ‘mid’ method, let’s
+try the ‘majority’ method instead, which places the occurrences in the
+bin which covers the majority of their potential time range.
 
 ``` r
 
 # Bin occurrences into chosen time bins
-maj_tetrapods <- bin_time(data = cp_tetrapods,
-                          bins = bins,
-                          method = "majority")
+maj_tetrapods <- bin_time_majority(data = cp_tetrapods,
+                                   bins = bins)
 ```
 
 We’d recommend playing around with these different options and seeing
