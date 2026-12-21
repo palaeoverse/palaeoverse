@@ -135,7 +135,7 @@ tax_range_space <- function(
   rlang::check_string(method)
   method <- rlang::arg_match(method, values = c("lat", "con", "gcd", "occ"))
 
-  check_tax_range_space_args(data, name, lng, lat)
+  check_tax_range_space_args(data, name = name, lng = lng, lat = lat)
 
   switch(
     method,
@@ -175,7 +175,7 @@ tax_range_space_con <- function(
 ) {
   ensure_args_are_named(exceptions = "data")
   rlang::check_bool(coords)
-  check_tax_range_space_args(data, name, lng, lat)
+  check_tax_range_space_args(data, name = name, lng = lng, lat = lat)
 
   unique_taxa <- sort(unique(data[[name]]))
 
@@ -219,7 +219,7 @@ tax_range_space_lat <- function(
   lat = "lat"
 ) {
   ensure_args_are_named(exceptions = "data")
-  check_tax_range_space_args(data, name, lng, lat)
+  check_tax_range_space_args(data, name = name, lng = lng, lat = lat)
 
   unique_taxa <- sort(unique(data[[name]]))
 
@@ -261,7 +261,7 @@ tax_range_space_gcd <- function(
 ) {
   ensure_args_are_named(exceptions = "data")
   rlang::check_bool(coords)
-  check_tax_range_space_args(data, name, lng, lat)
+  check_tax_range_space_args(data, name = name, lng = lng, lat = lat)
 
   unique_taxa <- sort(unique(data[[name]]))
 
@@ -322,7 +322,7 @@ tax_range_space_occ <- function(
 ) {
   ensure_args_are_named(exceptions = "data")
   rlang::check_number_decimal(spacing)
-  check_tax_range_space_args(data, name, lng, lat)
+  check_tax_range_space_args(data, name = name, lng = lng, lat = lat)
 
   unique_taxa <- sort(unique(data[[name]]))
 
