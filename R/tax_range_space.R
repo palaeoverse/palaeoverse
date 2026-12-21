@@ -133,9 +133,7 @@ tax_range_space <- function(
   check_na(data, name)
   check_empty_string(data, name)
   check_na(data, lat)
-  check_empty_string(data, lat)
   check_na(data, lng)
-  check_empty_string(data, lng)
 
   check_class(data, lat, "numeric")
   check_class(data, lng, "numeric")
