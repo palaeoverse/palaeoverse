@@ -9,17 +9,17 @@
 \title{Calculate the geographic range of fossil taxa}
 \usage{
 tax_range_space_con(
-  occdf,
+  data,
   name = "genus",
   lng = "lng",
   lat = "lat",
   coords = FALSE
 )
 
-tax_range_space_lat(occdf, name = "genus", lng = "lng", lat = "lat")
+tax_range_space_lat(data, name = "genus", lng = "lng", lat = "lat")
 
 tax_range_space_gcd(
-  occdf,
+  data,
   name = "genus",
   lng = "lng",
   lat = "lat",
@@ -27,7 +27,7 @@ tax_range_space_gcd(
 )
 
 tax_range_space_occ(
-  occdf,
+  data,
   name = "genus",
   lng = "lng",
   lat = "lat",
@@ -35,7 +35,7 @@ tax_range_space_occ(
 )
 
 tax_range_space(
-  occdf,
+  data,
   name = "genus",
   lng = "lng",
   lat = "lat",
@@ -45,7 +45,7 @@ tax_range_space(
 )
 }
 \arguments{
-\item{occdf}{\code{dataframe}. A dataframe of fossil occurrences. This
+\item{data}{\code{dataframe}. A dataframe of fossil occurrences. This
 dataframe should contain at least three columns: names of taxa, longitude
 and latitude (see \code{name}, \code{lng}, and \code{lat} arguments).}
 
@@ -67,7 +67,7 @@ prior to function call.}
 center of adjacent grid cells. The default is 100.}
 
 \item{method}{\code{character}. How should geographic range be calculated
-for each taxon in \code{occdf}? Four options exist: "con", "lat", "gcd", and
+for each taxon in \code{data}? Four options exist: "con", "lat", "gcd", and
 "occ". This calls the corresponding \verb{tax_range_space_*()} function.}
 }
 \value{
@@ -110,18 +110,18 @@ Four commonly applied approaches (Darroch et al. 2020)
 are available for calculating ranges:
 \itemize{
 \item Convex hull: \code{tax_range_space_con()} calculates the geographic range of taxa
-using a convex hull for each taxon in \code{occdf}, and calculates the area of
+using a convex hull for each taxon in \code{data}, and calculates the area of
 the convex hull (in km\ifelse{html}{\out{<sup>2</sup>}}{\eqn{^2}}) using
 \code{\link[geosphere:areaPolygon]{geosphere::areaPolygon()}}. The
 convex hull method works by creating a polygon that encompasses all
 occurrence points of the taxon.
 \item Latitudinal: \code{tax_range_space_lat()} calculates the palaeolatitudinal
-range of a taxon. It does so for each taxon in \code{occdf} by finding their
+range of a taxon. It does so for each taxon in \code{data} by finding their
 maximum and minimum latitudinal occurrence (from input \code{lat}).
 The palaeolatitudinal range of each taxon is also calculated (i.e. the
 difference between the minimum and maximum latitude).
 \item Maximum Great Circle Distance: \code{tax_range_space_gcd()} calculates the maximum
-Great Circle Distance between occurrences for each taxon in \code{occdf}. It does
+Great Circle Distance between occurrences for each taxon in \code{data}. It does
 so using \code{\link[geosphere:distHaversine]{geosphere::distHaversine()}}.
 This function calculates Great Circle Distance using the Haversine method
 with the radius of the Earth set to the 6378.137 km.
@@ -161,17 +161,17 @@ Bethany Allen & Christopher D. Dean
 
 \examples{
 # Grab internal data
-occdf <- tetrapods[1:100, ]
+data <- tetrapods[1:100, ]
 # Remove NAs
-occdf <- subset(occdf, !is.na(genus))
+data <- subset(data, !is.na(genus))
 # Convex hull
-ex1 <- tax_range_space_con(occdf = occdf, name = "genus")
+ex1 <- tax_range_space_con(data = data, name = "genus")
 # Latitudinal range
-ex2 <- tax_range_space_lat(occdf = occdf, name = "genus")
+ex2 <- tax_range_space_lat(data = data, name = "genus")
 # Great Circle Distance
-ex3 <- tax_range_space_gcd(occdf = occdf, name = "genus")
+ex3 <- tax_range_space_gcd(data = data, name = "genus")
 # Occupied grid cells
-ex4 <- tax_range_space_occ(occdf = occdf, name = "genus", spacing = 500)
+ex4 <- tax_range_space_occ(data = data, name = "genus", spacing = 500)
 # Convex hull with coordinates
-ex5 <- tax_range_space_con(occdf = occdf, name = "genus", coords = TRUE)
+ex5 <- tax_range_space_con(data = data, name = "genus", coords = TRUE)
 }

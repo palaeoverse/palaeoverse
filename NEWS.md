@@ -16,10 +16,17 @@ guidance to update existing code.
   and a new argument `bins` is added. The same functionality is made possible with
   the new `space_bins()` (see "New features") (#344).
 
+* In `tax_range_time()`, the argument `by` is deprecated and replaced by `sort` (#383).
+
 ## New features
 
 * New `space_bins()` to generate spatial bins. The output of this function can be passed
  to the `bins` argument of `bin_space()` (#344).
+
+* New `as_palaeoverse()` to define default values for arguments used in several `palaeoverse`
+  functions, so that it is no longer necessary to explicitly pass them. For example, 
+  after `as_palaeoverse(my_data, lat = "latitude")`, it is no longer necessary to specify
+  `lat` in `bin_lat(my_data)` (#295).
   
 ## Bug fixes
 
@@ -28,6 +35,9 @@ guidance to update existing code.
 * `tax_range_space()` now errors if `spacing` is a numeric vector (#325).
 
 * `tax_check()` now errors if `start = NULL` (#336).
+
+* `tax_certainty()` now handles data frames with zero or one row correctly
+  (@chenyangsu, #396).
 
 # palaeoverse 1.5.0
 

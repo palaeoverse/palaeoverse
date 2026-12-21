@@ -8,7 +8,7 @@
 #' `r lifecycle::badge("deprecated")` `tax_range_space()` is deprecated, use
 #' one of the `tax_range_space_*()` functions instead.
 #'
-#' @param occdf \code{dataframe}. A dataframe of fossil occurrences. This
+#' @param data \code{dataframe}. A dataframe of fossil occurrences. This
 #'   dataframe should contain at least three columns: names of taxa, longitude
 #'   and latitude (see `name`, `lng`, and `lat` arguments).
 #' @param name \code{character}. The name of the column you wish to be treated
@@ -21,7 +21,7 @@
 #'   as the input latitude (e.g. "lat" or "p_lat"). NA data should be removed
 #'   prior to function call.
 #' @param method \code{character}. How should geographic range be calculated
-#'   for each taxon in `occdf`? Four options exist: "con", "lat", "gcd", and
+#'   for each taxon in `data`? Four options exist: "con", "lat", "gcd", and
 #'   "occ". This calls the corresponding `tax_range_space_*()` function.
 #' @param spacing \code{numeric}. The desired spacing (in km) between the
 #'   center of adjacent grid cells. The default is 100.
@@ -53,18 +53,18 @@
 #' @details Four commonly applied approaches (Darroch et al. 2020)
 #' are available for calculating ranges:
 #' - Convex hull: `tax_range_space_con()` calculates the geographic range of taxa
-#' using a convex hull for each taxon in `occdf`, and calculates the area of
+#' using a convex hull for each taxon in `data`, and calculates the area of
 #' the convex hull (in km\ifelse{html}{\out{<sup>2</sup>}}{\eqn{^2}}) using
 #' \code{\link[geosphere:areaPolygon]{geosphere::areaPolygon()}}. The
 #' convex hull method works by creating a polygon that encompasses all
 #' occurrence points of the taxon.
 #' - Latitudinal: `tax_range_space_lat()` calculates the palaeolatitudinal
-#' range of a taxon. It does so for each taxon in `occdf` by finding their
+#' range of a taxon. It does so for each taxon in `data` by finding their
 #' maximum and minimum latitudinal occurrence (from input `lat`).
 #' The palaeolatitudinal range of each taxon is also calculated (i.e. the
 #' difference between the minimum and maximum latitude).
 #' - Maximum Great Circle Distance: `tax_range_space_gcd()` calculates the maximum
-#' Great Circle Distance between occurrences for each taxon in `occdf`. It does
+#' Great Circle Distance between occurrences for each taxon in `data`. It does
 #' so using \code{\link[geosphere:distHaversine]{geosphere::distHaversine()}}.
 #' This function calculates Great Circle Distance using the Haversine method
 #' with the radius of the Earth set to the 6378.137 km.
@@ -99,80 +99,80 @@
 #' @importFrom h3jsr point_to_cell
 #' @examples
 #' # Grab internal data
-#' occdf <- tetrapods[1:100, ]
+#' data <- tetrapods[1:100, ]
 #' # Remove NAs
-#' occdf <- subset(occdf, !is.na(genus))
+#' data <- subset(data, !is.na(genus))
 #' # Convex hull
-#' ex1 <- tax_range_space_con(occdf = occdf, name = "genus")
+#' ex1 <- tax_range_space_con(data = data, name = "genus")
 #' # Latitudinal range
-#' ex2 <- tax_range_space_lat(occdf = occdf, name = "genus")
+#' ex2 <- tax_range_space_lat(data = data, name = "genus")
 #' # Great Circle Distance
-#' ex3 <- tax_range_space_gcd(occdf = occdf, name = "genus")
+#' ex3 <- tax_range_space_gcd(data = data, name = "genus")
 #' # Occupied grid cells
-#' ex4 <- tax_range_space_occ(occdf = occdf, name = "genus", spacing = 500)
+#' ex4 <- tax_range_space_occ(data = data, name = "genus", spacing = 500)
 #' # Convex hull with coordinates
-#' ex5 <- tax_range_space_con(occdf = occdf, name = "genus", coords = TRUE)
+#' ex5 <- tax_range_space_con(data = data, name = "genus", coords = TRUE)
 #' @name tax_range_space
 NULL
 
 #' @rdname tax_range_space
 #' @export
 tax_range_space_con <- function(
-  occdf,
+  data,
   name = "genus",
   lng = "lng",
   lat = "lat",
   coords = FALSE
 ) {
-  ensure_args_are_named(exceptions = "occdf")
+  ensure_args_are_named(exceptions = "data")
   rlang::check_bool(coords)
-  tax_range_space_impl(occdf, name, lng, lat, method = "con", coords = coords)
+  tax_range_space_impl(data, name, lng, lat, method = "con", coords = coords)
 }
 
 #' @rdname tax_range_space
 #' @export
 tax_range_space_lat <- function(
-  occdf,
+  data,
   name = "genus",
   lng = "lng",
   lat = "lat"
 ) {
-  ensure_args_are_named(exceptions = "occdf")
-  tax_range_space_impl(occdf, name, lng, lat, method = "lat")
+  ensure_args_are_named(exceptions = "data")
+  tax_range_space_impl(data, name, lng, lat, method = "lat")
 }
 
 #' @rdname tax_range_space
 #' @export
 tax_range_space_gcd <- function(
-  occdf,
+  data,
   name = "genus",
   lng = "lng",
   lat = "lat",
   coords = FALSE
 ) {
-  ensure_args_are_named(exceptions = "occdf")
+  ensure_args_are_named(exceptions = "data")
   rlang::check_bool(coords)
-  tax_range_space_impl(occdf, name, lng, lat, method = "gcd", coords = coords)
+  tax_range_space_impl(data, name, lng, lat, method = "gcd", coords = coords)
 }
 
 #' @rdname tax_range_space
 #' @export
 tax_range_space_occ <- function(
-  occdf,
+  data,
   name = "genus",
   lng = "lng",
   lat = "lat",
   spacing = 100
 ) {
-  ensure_args_are_named(exceptions = "occdf")
+  ensure_args_are_named(exceptions = "data")
   rlang::check_number_decimal(spacing)
-  tax_range_space_impl(occdf, name, lng, lat, method = "occ", spacing = spacing)
+  tax_range_space_impl(data, name, lng, lat, method = "occ", spacing = spacing)
 }
 
 #' @rdname tax_range_space
 #' @export
 tax_range_space <- function(
-  occdf,
+  data,
   name = "genus",
   lng = "lng",
   lat = "lat",
@@ -180,7 +180,7 @@ tax_range_space <- function(
   spacing = 100,
   coords = FALSE
 ) {
-  ensure_args_are_named(exceptions = "occdf")
+  ensure_args_are_named(exceptions = "data")
   lifecycle::deprecate_soft(
     "2.0.0",
     "tax_range_space()",
@@ -193,22 +193,22 @@ tax_range_space <- function(
   switch(
     method,
     con = tax_range_space_con(
-      occdf,
+      data,
       name = name,
       lng = lng,
       lat = lat,
       coords = coords
     ),
-    lat = tax_range_space_lat(occdf, name = name, lng = lng, lat = lat),
+    lat = tax_range_space_lat(data, name = name, lng = lng, lat = lat),
     gcd = tax_range_space_gcd(
-      occdf,
+      data,
       name = name,
       lng = lng,
       lat = lat,
       coords = coords
     ),
     occ = tax_range_space_occ(
-      occdf,
+      data,
       name = name,
       lng = lng,
       lat = lat,
@@ -218,7 +218,7 @@ tax_range_space <- function(
 }
 
 tax_range_space_impl <- function(
-  occdf,
+  data,
   name,
   lng,
   lat,
@@ -230,23 +230,23 @@ tax_range_space_impl <- function(
   # Errors are reported as coming from the exported function
   rlang::local_error_call(call)
 
-  check_data_frame(occdf)
+  check_data_frame(data)
 
-  check_column_presence(occdf, name)
-  check_column_presence(occdf, lng)
-  check_column_presence(occdf, lat)
+  check_column_presence(data, name)
+  check_column_presence(data, lng)
+  check_column_presence(data, lat)
 
-  check_na(occdf, name)
-  check_na(occdf, lat)
-  check_na(occdf, lng)
+  check_na(data, name)
+  check_na(data, lat)
+  check_na(data, lng)
 
-  check_class(occdf, lat, "numeric")
-  check_class(occdf, lng, "numeric")
-  check_range(occdf, lat, -90, 90)
-  check_range(occdf, lng, -180, 180)
+  check_class(data, lat, "numeric")
+  check_class(data, lng, "numeric")
+  check_range(data, lat, -90, 90)
+  check_range(data, lng, -180, 180)
 
   #=== Set-up ===
-  unique_taxa <- unique(occdf[, name, drop = TRUE])
+  unique_taxa <- unique(data[, name, drop = TRUE])
   # Order taxa
   unique_taxa <- sort(unique_taxa)
 
@@ -259,14 +259,16 @@ tax_range_space_impl <- function(
       taxon <- unique_taxa[i]
       taxon_id <- i
       # Subset taxa
-      tmp <- occdf[which(occdf[, name, drop = TRUE] == unique_taxa[i]), ]
+      tmp <- data[which(data[, name, drop = TRUE] == unique_taxa[i]), ]
       # Calculate convex hull
       tmp <- tmp[
         chull(x = tmp[, lng, drop = TRUE], y = tmp[, lat, drop = TRUE]),
         c(lng, lat)
       ]
       # Calculate area of convex hull and convert to km^2
-      area <- geosphere::areaPolygon(tmp) / 1e+6
+      # Need `as.data.frame()` because `tmp` can be of class `palaeoverse_bin_space`, which
+      # doesn't have an S4 method for `areaPolygon()`.
+      area <- geosphere::areaPolygon(as.data.frame(tmp)) / 1e+6
       # Round to three decimal places
       area <- round(area, digits = 3)
       tmp <- cbind.data.frame(taxon, taxon_id, tmp, area)
@@ -296,9 +298,9 @@ tax_range_space_impl <- function(
     )
     # Run for loop across unique taxa
     for (i in seq_along(unique_taxa)) {
-      vec <- which(occdf[, name, drop = TRUE] == unique_taxa[i])
-      lat_df$max_lat[i] <- max(occdf[vec, lat])
-      lat_df$min_lat[i] <- min(occdf[vec, lat])
+      vec <- which(data[, name, drop = TRUE] == unique_taxa[i])
+      lat_df$max_lat[i] <- max(data[vec, lat])
+      lat_df$min_lat[i] <- min(data[vec, lat])
       lat_df$range_lat[i] <- lat_df$max_lat[i] - lat_df$min_lat[i]
     }
     # Remove row names
@@ -325,7 +327,7 @@ tax_range_space_impl <- function(
       # taxon id
       taxon_id <- i
       # Subset df
-      tmp <- occdf[which(occdf[, name, drop = TRUE] == unique_taxa[i]), ]
+      tmp <- data[which(data[, name, drop = TRUE] == unique_taxa[i]), ]
       # Calculate GCD matrix using the Haversine method
       vals <- geosphere::distm(
         x = tmp[, c(lng, lat)],
@@ -385,7 +387,7 @@ tax_range_space_impl <- function(
     # Run for loop over all unique taxa
     for (i in seq_along(unique_taxa)) {
       # Subset df
-      tmp <- occdf[which(occdf[, name, drop = TRUE] == unique_taxa[i]), ]
+      tmp <- data[which(data[, name, drop = TRUE] == unique_taxa[i]), ]
       # Extract cell ID
       n_cells <- suppressMessages(
         h3jsr::point_to_cell(tmp[, c(lng, lat)], res = grid$h3_resolution)

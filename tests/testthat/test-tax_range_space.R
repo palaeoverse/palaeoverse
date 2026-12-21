@@ -1,10 +1,10 @@
 test_that("tax_range_space_lat() works", {
-  occdf <- data.frame(
+  data <- data.frame(
     genus = c("A", "A", "A", "A", "B", "B", "C"),
     lng = c(0, 10, 10, 0, 30, 40, 100),
     lat = c(0, 0, 10, 10, 45, 50, -10)
   )
-  out <- tax_range_space_lat(occdf)
+  out <- tax_range_space_lat(data)
 
   expect_equal(
     out,
@@ -21,23 +21,23 @@ test_that("tax_range_space_lat() works", {
   # jarl-ignore expect_length: would be less readable to use expect_length in this case
   expect_equal(
     nrow(out),
-    length(unique(occdf$genus))
+    length(unique(data$genus))
   )
 
   # input checks
-  expect_snapshot(tax_range_space_lat(occdf = data.frame()), error = TRUE)
-  expect_snapshot(tax_range_space_lat(occdf = NA), error = TRUE)
-  expect_snapshot(tax_range_space_lat(occdf = "a"), error = TRUE)
+  expect_snapshot(tax_range_space_lat(data = data.frame()), error = TRUE)
+  expect_snapshot(tax_range_space_lat(data = NA), error = TRUE)
+  expect_snapshot(tax_range_space_lat(data = "a"), error = TRUE)
 })
 
 test_that("tax_range_space_con() works", {
-  occdf <- data.frame(
+  data <- data.frame(
     genus = c("A", "A", "A", "A", "B", "B", "C"),
     lng = c(0, 10, 10, 0, 30, 40, 100),
     lat = c(0, 0, 10, 10, 45, 50, -10)
   )
   expect_equal(
-    tax_range_space_con(occdf),
+    tax_range_space_con(data),
     data.frame(
       taxon = c("A", "B", "C"),
       taxon_id = 1:3,
@@ -48,13 +48,13 @@ test_that("tax_range_space_con() works", {
 })
 
 test_that("tax_range_space_gcd() works", {
-  occdf <- data.frame(
+  data <- data.frame(
     genus = c("A", "A", "A", "A", "B", "B", "C"),
     lng = c(0, 10, 10, 0, 30, 40, 100),
     lat = c(0, 0, 10, 10, 45, 50, -10)
   )
   expect_equal(
-    tax_range_space_gcd(occdf),
+    tax_range_space_gcd(data),
     data.frame(
       taxon = c("A", "B", "C"),
       taxon_id = 1:3,
@@ -65,13 +65,13 @@ test_that("tax_range_space_gcd() works", {
 })
 
 test_that("tax_range_space_occ() works", {
-  occdf <- data.frame(
+  data <- data.frame(
     genus = c("A", "A", "A", "A", "B", "B", "C"),
     lng = c(0, 10, 10, 0, 30, 40, 100),
     lat = c(0, 0, 10, 10, 45, 50, -10)
   )
   expect_equal(
-    tax_range_space_occ(occdf),
+    tax_range_space_occ(data),
     data.frame(
       taxon = c("A", "B", "C"),
       taxon_id = c(1, 2, 3),
@@ -83,40 +83,40 @@ test_that("tax_range_space_occ() works", {
 })
 
 test_that("piping and not piping the first argument give the same result", {
-  occdf <- data.frame(
+  data <- data.frame(
     genus = c("A", "A", "A", "A", "B", "B", "C"),
     lng = c(0, 10, 10, 0, 30, 40, 100),
     lat = c(0, 0, 10, 10, 45, 50, -10)
   )
   expect_equal(
-    occdf |> tax_range_space_lat(name = "genus"),
-    tax_range_space_lat(occdf, name = "genus")
+    data |> tax_range_space_lat(name = "genus"),
+    tax_range_space_lat(data, name = "genus")
   )
 })
 
 test_that("tax_range_space_*() functions error with unnamed args", {
-  occdf <- data.frame(
+  data <- data.frame(
     genus = c("A", "A", "B"),
     lng = c(0, 10, 30),
     lat = c(0, 0, 45)
   )
-  expect_snapshot(tax_range_space_lat(occdf, "genus"), error = TRUE)
-  expect_snapshot(tax_range_space_lat(occdf, "genus", "lng"), error = TRUE)
+  expect_snapshot(tax_range_space_lat(data, "genus"), error = TRUE)
+  expect_snapshot(tax_range_space_lat(data, "genus", "lng"), error = TRUE)
   expect_snapshot(
-    tax_range_space_lat(occdf, "genus", lng = "lng"),
+    tax_range_space_lat(data, "genus", lng = "lng"),
     error = TRUE
   )
 })
 
 test_that("argument 'name' works", {
-  occdf <- data.frame(
+  data <- data.frame(
     species = c("A", "A", "A", "A", "B", "B", "C"),
     lng = c(0, 10, 10, 0, 30, 40, 100),
     lat = c(0, 0, 10, 10, 45, 50, -10)
   )
 
   expect_equal(
-    tax_range_space_lat(occdf, name = "species"),
+    tax_range_space_lat(data, name = "species"),
     data.frame(
       taxon = c("A", "B", "C"),
       taxon_id = 1:3,
@@ -128,26 +128,26 @@ test_that("argument 'name' works", {
 
   # input checks
   expect_snapshot(
-    tax_range_space_lat(occdf = occdf, name = "nonexistent"),
+    tax_range_space_lat(data = data, name = "nonexistent"),
     error = TRUE
   )
-  nadf <- occdf
+  nadf <- data
   nadf$genus[1] <- NA
   expect_snapshot(
-    tax_range_space_lat(occdf = nadf, name = "genus"),
+    tax_range_space_lat(data = nadf, name = "genus"),
     error = TRUE
   )
 })
 
 test_that("argument 'lng' works", {
-  occdf <- data.frame(
+  data <- data.frame(
     genus = c("A", "A", "A", "A", "B", "B", "C"),
     p_lng = c(0, 10, 10, 0, 30, 40, 100),
     lat = c(0, 0, 10, 10, 45, 50, -10)
   )
 
   expect_equal(
-    tax_range_space_lat(occdf, lng = "p_lng"),
+    tax_range_space_lat(data, lng = "p_lng"),
     data.frame(
       taxon = c("A", "B", "C"),
       taxon_id = 1:3,
@@ -159,7 +159,7 @@ test_that("argument 'lng' works", {
 
   # input checks
   expect_snapshot(
-    tax_range_space_lat(occdf, lng = "nonexistent"),
+    tax_range_space_lat(data, lng = "nonexistent"),
     error = TRUE
   )
   # the "lng" column must be numeric
@@ -177,14 +177,14 @@ test_that("argument 'lng' works", {
 })
 
 test_that("argument 'lat' works", {
-  occdf <- data.frame(
+  data <- data.frame(
     genus = c("A", "A", "A", "A", "B", "B", "C"),
     lng = c(0, 10, 10, 0, 30, 40, 100),
     p_lat = c(0, 0, 10, 10, 45, 50, -10)
   )
 
   expect_equal(
-    tax_range_space_lat(occdf, lat = "p_lat"),
+    tax_range_space_lat(data, lat = "p_lat"),
     data.frame(
       taxon = c("A", "B", "C"),
       taxon_id = 1:3,
@@ -196,7 +196,7 @@ test_that("argument 'lat' works", {
 
   # input checks
   expect_snapshot(
-    tax_range_space_lat(occdf, lat = "nonexistent"),
+    tax_range_space_lat(data, lat = "nonexistent"),
     error = TRUE
   )
   # the "lat" column must be numeric
@@ -214,36 +214,36 @@ test_that("argument 'lat' works", {
 })
 
 test_that("argument 'spacing' works", {
-  occdf <- data.frame(
+  data <- data.frame(
     genus = c("A", "A", "A", "A", "B", "B", "C"),
     lng = c(0, 10, 10, 0, 30, 40, 100),
     lat = c(0, 0, 10, 10, 45, 50, -10)
   )
 
-  small <- tax_range_space_occ(occdf, spacing = 100)
-  large <- tax_range_space_occ(occdf, spacing = 500)
+  small <- tax_range_space_occ(data, spacing = 100)
+  large <- tax_range_space_occ(data, spacing = 500)
 
   expect_true(unique(large$spacing) > unique(small$spacing))
   expect_length(unique(small$spacing), 1L)
 
   # input checks
-  expect_snapshot(tax_range_space_occ(occdf, spacing = "a"), error = TRUE)
+  expect_snapshot(tax_range_space_occ(data, spacing = "a"), error = TRUE)
   expect_snapshot(
-    tax_range_space_occ(occdf, spacing = numeric(0)),
+    tax_range_space_occ(data, spacing = numeric(0)),
     error = TRUE
   )
-  expect_snapshot(tax_range_space_occ(occdf, spacing = NA), error = TRUE)
-  expect_snapshot(tax_range_space_occ(occdf, spacing = 1:2), error = TRUE)
+  expect_snapshot(tax_range_space_occ(data, spacing = NA), error = TRUE)
+  expect_snapshot(tax_range_space_occ(data, spacing = 1:2), error = TRUE)
 })
 
 test_that("argument 'coords' works", {
-  occdf <- data.frame(
+  data <- data.frame(
     genus = c("A", "A", "A", "A", "B", "B", "C"),
     lng = c(0, 10, 10, 0, 30, 40, 100),
     lat = c(0, 0, 10, 10, 45, 50, -10)
   )
   expect_equal(
-    tax_range_space_con(occdf, coords = TRUE),
+    tax_range_space_con(data, coords = TRUE),
     data.frame(
       taxon = rep(c("A", "B", "C"), c(4L, 2L, 1L)),
       taxon_id = rep(1:3, c(4L, 2L, 1L)),
@@ -256,7 +256,7 @@ test_that("argument 'coords' works", {
   # For tax_range_space_gcd(), coords = TRUE returns the coordinates of the two
   # most distant points
   expect_equal(
-    tax_range_space_gcd(occdf, coords = TRUE),
+    tax_range_space_gcd(data, coords = TRUE),
     data.frame(
       taxon = rep(c("A", "B", "C"), each = 2L),
       taxon_id = rep(1:3, each = 2L),
@@ -267,45 +267,45 @@ test_that("argument 'coords' works", {
   )
 
   # input checks
-  expect_snapshot(tax_range_space_gcd(occdf, coords = "a"), error = TRUE)
+  expect_snapshot(tax_range_space_gcd(data, coords = "a"), error = TRUE)
   expect_snapshot(
-    tax_range_space_gcd(occdf, coords = logical(0)),
+    tax_range_space_gcd(data, coords = logical(0)),
     error = TRUE
   )
-  expect_snapshot(tax_range_space_gcd(occdf, coords = NA), error = TRUE)
+  expect_snapshot(tax_range_space_gcd(data, coords = NA), error = TRUE)
 })
 
 test_that("tax_range_space() is deprecated but still works", {
-  occdf <- data.frame(
+  data <- data.frame(
     genus = c("A", "A", "A", "A", "B", "B", "C"),
     lng = c(0, 10, 10, 0, 30, 40, 100),
     lat = c(0, 0, 10, 10, 45, 50, -10)
   )
 
-  lifecycle::expect_deprecated(old <- tax_range_space(occdf))
-  expect_equal(old, tax_range_space_lat(occdf))
+  lifecycle::expect_deprecated(old <- tax_range_space(data))
+  expect_equal(old, tax_range_space_lat(data))
 
   rlang::local_options(lifecycle_verbosity = "quiet")
   expect_equal(
-    tax_range_space(occdf, method = "con", coords = TRUE),
-    tax_range_space_con(occdf, coords = TRUE)
+    tax_range_space(data, method = "con", coords = TRUE),
+    tax_range_space_con(data, coords = TRUE)
   )
   expect_equal(
-    tax_range_space(occdf, method = "gcd", coords = TRUE),
-    tax_range_space_gcd(occdf, coords = TRUE)
+    tax_range_space(data, method = "gcd", coords = TRUE),
+    tax_range_space_gcd(data, coords = TRUE)
   )
   expect_equal(
-    tax_range_space(occdf, method = "occ", spacing = 500),
-    tax_range_space_occ(occdf, spacing = 500)
+    tax_range_space(data, method = "occ", spacing = 500),
+    tax_range_space_occ(data, spacing = 500)
   )
 
   # input checks
   expect_snapshot(
-    tax_range_space(occdf, method = c("gcd", "occ")),
+    tax_range_space(data, method = c("gcd", "occ")),
     error = TRUE
   )
-  expect_snapshot(tax_range_space(occdf, method = "test"), error = TRUE)
-  expect_snapshot(tax_range_space(occdf, method = character(0)), error = TRUE)
-  expect_snapshot(tax_range_space(occdf, method = NA), error = TRUE)
-  expect_snapshot(tax_range_space(occdf, method = 1), error = TRUE)
+  expect_snapshot(tax_range_space(data, method = "test"), error = TRUE)
+  expect_snapshot(tax_range_space(data, method = character(0)), error = TRUE)
+  expect_snapshot(tax_range_space(data, method = NA), error = TRUE)
+  expect_snapshot(tax_range_space(data, method = 1), error = TRUE)
 })
