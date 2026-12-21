@@ -1,16 +1,13 @@
 #' Palaeorotate fossil occurrences
 #'
-#' These functions estimate palaeocoordinates for fossil occurrence data
+#' A function to estimate palaeocoordinates for fossil occurrence data
 #' (i.e. reconstruct the geographic distribution of organisms'
 #' remains at time of deposition). Each occurrence is assigned
 #' palaeocoordinates based on its current geographic position and age
 #' estimate.
 #'
-#' `r lifecycle::badge("deprecated")` `palaeorotate()` is deprecated, use
-#' `palaeorotate_point()` or `palaeorotate_grid()` instead.
-#'
-#' @param occdf \code{data.frame}. Fossil occurrences to be
-#'   palaeogeographically reconstructed. \code{occdf} should contain columns
+#' @param data \code{data.frame}. Fossil occurrences to be
+#'   palaeogeographically reconstructed. \code{data} should contain columns
 #'   with longitudinal and latitudinal coordinates, as well as age estimates.
 #'   The age of rotation should be supplied in millions of years before
 #'   present.
@@ -24,10 +21,9 @@
 #'   to be used to reconstruct palaeocoordinates. See details for available
 #'   models.
 #' @param method \code{character}. Method used to calculate palaeocoordinates
-#'   for fossil occurrences. Either "grid" to use reconstruction files
-#'   (`palaeorotate_grid()`), or "point" (default) to use the GPlates API
-#'   service (`palaeorotate_point()`). See details section for specific
-#'   details.
+#'   for fossil occurrences. Either "grid" to use reconstruction files, or
+#'   "point" (default) to use the GPlates API service. See details section for
+#'   specific details.
 #' @param uncertainty \code{logical}. Should the uncertainty in
 #'   palaeogeographic reconstructions be returned? If set to TRUE (default),
 #'   the palaeolatitudinal range and maximum geographic distance (in km)
@@ -35,14 +31,14 @@
 #'   relevant if more than one Global Plate Model is specified in `model`.
 #' @param round \code{numeric}. Numeric value indicating the number of decimal
 #'   places `lng`, `lat` and `age` should be rounded to. This functionality is
-#'   mostly relevant for `palaeorotate_point()`. Rounding can speed up
+#'   only relevant for the "point" `method`. Rounding can speed up
 #'   palaeorotation by reducing the number of unique coordinate pairs.
 #'   Defaults to a value of 3. If no rounding is desired, set this value to
 #'   `NULL`.
 #'
 #' @return A \code{data.frame} containing the original input occurrence
-#'   `data.frame` and the reconstructed coordinates (i.e. "p_lng", "p_lat").
-#'   `palaeorotate_grid()` also returns the age of rotation ("rot_age") and the
+#'   `data.frame` and the reconstructed coordinates (i.e. "p_lng", "p_lat"). The
+#'   "grid" `method` also returns the age of rotation ("rot_age") and the
 #'   reference coordinates rotated ("rot_lng" and "rot_lat"). If only one
 #'   model is requested, a column containing the rotation model used
 #'   ("rot_model") is also appended. Otherwise, the name of each model is
@@ -52,30 +48,30 @@
 #'   distance ("max_dist") in km between palaeocoordinates will also be
 #'   returned (the latter calculated via \code{\link[geosphere]{distGeo}}).
 #'
-#' @details Palaeocoordinates can be estimated using two different
-#'   approaches:
+#' @details This function can estimate palaeocoordinates using two different
+#'   approaches (`method`):
 #'
-#' - Reconstruction files: `palaeorotate_grid()` uses reconstruction files from
+#' - Reconstruction files: The "grid" `method` uses reconstruction files from
 #' Jones & Domeier (2024) to spatiotemporally link present-day geographic
 #' coordinates and age estimates with a discrete global grid rotated at one
 #' million-year time steps throughout the Phanerozoic (540--0 Ma). Here,
 #' resolution 3 (~119 km spacing) of the reconstruction files is used. All
 #' files, and the process used to generate them, are available and documented
 #' in Jones & Domeier (2024). If fine-scale spatial analyses are being
-#' conducted, use of `palaeorotate_point()` (see GPlates API below) may be
+#' conducted, use of the "point" `method` (see GPlates API below) may be
 #' preferred (particularly if occurrences are close to plate boundaries). When
-#' using `palaeorotate_grid()`, coordinates within the same grid cell will be
+#' using the "grid" `method`, coordinates within the same grid cell will be
 #' assigned equivalent palaeocoordinates due to spatial aggregation. However,
 #' this approach enables efficient estimation of the past distribution of
 #' fossil occurrences. Note: each reconstruction file is ~45 MB in size.
 #'
-#' - GPlates API: `palaeorotate_point()` uses the [GPlates Web Service](
+#' - GPlates API: The "point" `method` uses the [GPlates Web Service](
 #' https://gwsdoc.gplates.org) to reconstruct palaeocoordinates for point
-#' data. It is slower than `palaeorotate_grid()` if many
+#' data. The use of this `method` is slower than the "grid" `method` if many
 #' unique time intervals exist in your dataset. However, it provides
 #' palaeocoordinates with higher precision.
 #'
-#' Available models and timespan for each method:
+#' Available models and timespan for each `method`:
 #' - "MERDITH2021" (Merdith et al., 2021)
 #'   - 0--1000 Ma (point)
 #'   - 0--540 Ma (grid)
@@ -134,22 +130,23 @@
 #' @examples
 #' \dontrun{
 #' #Generic example with a few occurrences
-#' occdf <- data.frame(lng = c(2, -103, -66),
+#' data <- data.frame(lng = c(2, -103, -66),
 #'                 lat = c(46, 35, -7),
 #'                 age = c(88, 125, 200))
 #'
 #' #Calculate palaeocoordinates using reconstruction files
-#' ex1 <- palaeorotate_grid(occdf = occdf)
+#' ex1 <- palaeorotate(data = data, method = "grid")
 #'
 #' #Calculate palaeocoordinates using the GPlates API
-#' ex2 <- palaeorotate_point(occdf = occdf)
+#' ex2 <- palaeorotate(data = data, method = "point")
 #'
 #' #Calculate uncertainity in palaeocoordinates from models
-#' ex3 <- palaeorotate_grid(occdf = occdf,
-#'                          model = c("MERDITH2021",
-#'                                    "GOLONKA",
-#'                                    "PALEOMAP"),
-#'                          uncertainty = TRUE)
+#' ex3 <- palaeorotate(data = data,
+#'                     method = "grid",
+#'                     model = c("MERDITH2021",
+#'                               "GOLONKA",
+#'                               "PALEOMAP"),
+#'                     uncertainty = TRUE)
 #'
 #' #Now with some real fossil occurrence data!
 #'
@@ -160,70 +157,18 @@
 #' tetrapods$age <- (tetrapods$max_ma + tetrapods$min_ma)/2
 #'
 #' #Rotate the data
-#' ex3 <- palaeorotate_point(occdf = tetrapods)
+#' ex3 <- palaeorotate(data = tetrapods)
 #'
 #' #Calculate uncertainity in palaeocoordinates from models
-#' ex4 <- palaeorotate_point(occdf = tetrapods,
-#'                           model = c("MERDITH2021",
-#'                                     "GOLONKA",
-#'                                     "PALEOMAP"),
-#'                           uncertainty = TRUE)
+#' ex4 <- palaeorotate(data = tetrapods,
+#'                     model = c("MERDITH2021",
+#'                               "GOLONKA",
+#'                               "PALEOMAP"),
+#'                     uncertainty = TRUE)
 #' }
-#' @name palaeorotate
-NULL
-
-#' @rdname palaeorotate
-#' @export
-palaeorotate_point <- function(
-  occdf,
-  lng = "lng",
-  lat = "lat",
-  age = "age",
-  model = "MERDITH2021",
-  uncertainty = TRUE,
-  round = 3
-) {
-  ensure_args_are_named(exceptions = "occdf")
-  palaeorotate_impl(
-    occdf,
-    lng = lng,
-    lat = lat,
-    age = age,
-    model = model,
-    method = "point",
-    uncertainty = uncertainty,
-    round = round
-  )
-}
-
-#' @rdname palaeorotate
-#' @export
-palaeorotate_grid <- function(
-  occdf,
-  lng = "lng",
-  lat = "lat",
-  age = "age",
-  model = "MERDITH2021",
-  uncertainty = TRUE,
-  round = 3
-) {
-  ensure_args_are_named(exceptions = "occdf")
-  palaeorotate_impl(
-    occdf,
-    lng = lng,
-    lat = lat,
-    age = age,
-    model = model,
-    method = "grid",
-    uncertainty = uncertainty,
-    round = round
-  )
-}
-
-#' @rdname palaeorotate
 #' @export
 palaeorotate <- function(
-  occdf,
+  data,
   lng = "lng",
   lat = "lat",
   age = "age",
@@ -232,60 +177,28 @@ palaeorotate <- function(
   uncertainty = TRUE,
   round = 3
 ) {
-  ensure_args_are_named(exceptions = "occdf")
-  lifecycle::deprecate_soft(
-    "2.0.0",
-    "palaeorotate()",
-    details = "Use `palaeorotate_point()` or `palaeorotate_grid()` instead."
-  )
-
-  rlang::check_string(method)
-  method <- rlang::arg_match(method, values = c("point", "grid"))
-
-  fn <- if (method == "point") palaeorotate_point else palaeorotate_grid
-  fn(
-    occdf,
-    lng = lng,
-    lat = lat,
-    age = age,
-    model = model,
-    uncertainty = uncertainty,
-    round = round
-  )
-}
-
-palaeorotate_impl <- function(
-  occdf,
-  lng,
-  lat,
-  age,
-  model,
-  method,
-  uncertainty,
-  round,
-  call = rlang::caller_env()
-) {
-  # Errors are reported as coming from the exported function
-  rlang::local_error_call(call)
+  ensure_args_are_named(exceptions = "data")
 
   # This is used in error messages to report in which function call the error occurred. We save it
   # here so that we don't need to use e.g. `rlang::caller_env(4)` when running `cli::cli_abort()`
   # in `tryCatch()`.
-  caller_env <- call
+  caller_env <- rlang::current_env()
 
-  check_data_frame(occdf)
+  check_data_frame(data)
 
-  check_column_presence(occdf, lng)
-  check_column_presence(occdf, lat)
-  check_column_presence(occdf, age)
+  check_column_presence(data, lng)
+  check_column_presence(data, lat)
+  check_column_presence(data, age)
 
-  check_class(occdf, lat, "numeric")
-  check_class(occdf, lng, "numeric")
-  check_class(occdf, age, "numeric")
-  check_range(occdf, lat, -90, 90)
-  check_range(occdf, lng, -180, 180)
-  check_range(occdf, age, 0, Inf)
+  check_class(data, lat, "numeric")
+  check_class(data, lng, "numeric")
+  check_class(data, age, "numeric")
+  check_range(data, lat, -90, 90)
+  check_range(data, lng, -180, 180)
+  check_range(data, age, 0, Inf)
 
+  rlang::check_string(method)
+  method <- rlang::arg_match(method, values = c("point", "grid"))
   rlang::check_number_whole(round, allow_null = TRUE)
   rlang::check_bool(uncertainty)
 
@@ -324,19 +237,19 @@ palaeorotate_impl <- function(
   # If only one model selected, add column of model name and set uncertainty
   # to FALSE
   if (length(model) == 1) {
-    occdf$rot_model <- model
+    data$rot_model <- model
     uncertainty <- FALSE
   }
 
   # Should coordinates be rounded off?
   if (!is.null(round)) {
-    occdf[, c(lng, lat, age)] <- round(
-      occdf[, c(lng, lat, age)],
+    data[, c(lng, lat, age)] <- round(
+      data[, c(lng, lat, age)],
       digits = round
     )
   }
   # Unique localities for rotating
-  coords <- unique(occdf[, c(lng, lat, age)])
+  coords <- unique(data[, c(lng, lat, age)])
   # Add columns for populating
   uni_ages <- unique(coords[, age, drop = TRUE])
 
@@ -389,12 +302,12 @@ palaeorotate_impl <- function(
       }
     }
     # Calculate rotation ages for data
-    occdf$rot_age <- round(occdf[, age, drop = TRUE], digits = 0)
+    data$rot_age <- round(data[, age, drop = TRUE], digits = 0)
 
     # Set-up
     # Convert to sf object and add CRS
-    occdf_sf <- st_as_sf(
-      x = occdf,
+    data_sf <- st_as_sf(
+      x = data,
       coords = c(lng, lat),
       remove = FALSE,
       crs = "EPSG:4326"
@@ -402,7 +315,7 @@ palaeorotate_impl <- function(
 
     # Match points with cells
     h3 <- point_to_cell(
-      input = occdf_sf,
+      input = data_sf,
       res = 3, # Grid resolution
       simple = TRUE
     )
@@ -411,7 +324,7 @@ palaeorotate_impl <- function(
     # Create df
     xy <- data.frame(h3 = h3, rot_lng = xy[, 1], rot_lat = xy[, 2])
     # Bind rotation coordinates
-    occdf <- cbind.data.frame(occdf, xy)
+    data <- cbind.data.frame(data, xy)
     # Assign model coordinates
     for (m in model) {
       # Load reconstruction files
@@ -420,14 +333,14 @@ palaeorotate_impl <- function(
       colnames(prm)[which(colnames(prm) %in% c("lng", "lat"))] <-
         c("lng_0", "lat_0")
       # Extract coordinates
-      row_match <- match(x = occdf$h3, table = prm$h3)
+      row_match <- match(x = data$h3, table = prm$h3)
 
-      p_lng <- sapply(seq_len(nrow(occdf)), function(i) {
-        prm[row_match[i], c(paste0("lng_", occdf$rot_age[i]))]
+      p_lng <- sapply(seq_len(nrow(data)), function(i) {
+        prm[row_match[i], c(paste0("lng_", data$rot_age[i]))]
       })
 
-      p_lat <- sapply(seq_len(nrow(occdf)), function(i) {
-        prm[row_match[i], c(paste0("lat_", occdf$rot_age[i]))]
+      p_lat <- sapply(seq_len(nrow(data)), function(i) {
+        prm[row_match[i], c(paste0("lat_", data$rot_age[i]))]
       })
 
       # Replace NULL values
@@ -438,15 +351,15 @@ palaeorotate_impl <- function(
       }
       # Assign to columns
       if (length(model) > 1) {
-        occdf[, paste0("p_lng_", m)] <- unlist(p_lng)
-        occdf[, paste0("p_lat_", m)] <- unlist(p_lat)
+        data[, paste0("p_lng_", m)] <- unlist(p_lng)
+        data[, paste0("p_lat_", m)] <- unlist(p_lat)
       } else {
-        occdf$p_lng <- unlist(p_lng)
-        occdf$p_lat <- unlist(p_lat)
+        data$p_lng <- unlist(p_lng)
+        data$p_lat <- unlist(p_lat)
       }
     }
     # Drop h3 column
-    occdf <- occdf[, -which(colnames(occdf) == "h3")]
+    data <- data[, -which(colnames(data) == "h3")]
   }
 
   # Point rotations ---------------------------------------------------------
@@ -503,12 +416,12 @@ palaeorotate_impl <- function(
       "_",
       coords[, age, drop = TRUE]
     )
-    occdf$match <- paste0(
-      occdf[, lng, drop = TRUE],
+    data$match <- paste0(
+      data[, lng, drop = TRUE],
       "_",
-      occdf[, lat, drop = TRUE],
+      data[, lat, drop = TRUE],
       "_",
-      occdf[, age, drop = TRUE]
+      data[, age, drop = TRUE]
     )
     # Prepare points query
     # Split dataframe by age
@@ -540,8 +453,8 @@ palaeorotate_impl <- function(
           req <- query[[m]]
           req$time <- i
           req$model <- m
-          req$lats <- paste(x[, lat], sep = ",", collapse = ",")
-          req$lons <- paste(x[, lng], sep = ",", collapse = ",")
+          req$lats <- paste(x[[lat]], sep = ",", collapse = ",")
+          req$lons <- paste(x[[lng]], sep = ",", collapse = ",")
           return(req)
         })
         # Call API and extract coordinates
@@ -587,12 +500,12 @@ palaeorotate_impl <- function(
     # Match data
     for (i in seq_along(multi_model)) {
       x <- multi_model[[i]]
-      mch <- match(x = occdf$match, table = x$match)
-      occdf[, colnames(x)] <- x[mch, ]
+      mch <- match(x = data$match, table = x$match)
+      data[, colnames(x)] <- x[mch, ]
     }
 
     # Drop match column
-    occdf <- occdf[, -which(colnames(occdf) == "match"), drop = TRUE]
+    data <- data[, -which(colnames(data) == "match"), drop = TRUE]
   }
 
   # Uncertainty calculation -------------------------------------------------
@@ -600,8 +513,8 @@ palaeorotate_impl <- function(
     # Calculate uncertainty (range)
     lng_nme <- paste0("p_lng_", model)
     lat_nme <- paste0("p_lat_", model)
-    uncertain_lng <- occdf[, lng_nme, drop = TRUE]
-    uncertain_lat <- occdf[, lat_nme, drop = TRUE]
+    uncertain_lng <- data[, lng_nme, drop = TRUE]
+    uncertain_lat <- data[, lat_nme, drop = TRUE]
 
     # Calculate palaeolatitudinal range
     range_p_lat <- vector("numeric")
@@ -639,7 +552,7 @@ palaeorotate_impl <- function(
       }
     }
     # Bind data
-    occdf <- cbind.data.frame(occdf, range_p_lat, max_dist)
+    data <- cbind.data.frame(data, range_p_lat, max_dist)
   }
 
   # Wrap up -----------------------------------------------------------------
@@ -648,7 +561,7 @@ palaeorotate_impl <- function(
   } else {
     cnames <- c("p_lng", "p_lat")
   }
-  if (anyNA(occdf[, cnames])) {
+  if (anyNA(data[, cnames])) {
     cli::cli_warn(
       c(
         "Palaeocoordinates could not be reconstructed for all points.",
@@ -657,5 +570,5 @@ palaeorotate_impl <- function(
     )
   }
   # Return data
-  return(occdf)
+  return(data)
 }
