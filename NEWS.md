@@ -22,6 +22,11 @@ guidance to update existing code.
 
 * New `space_bins()` to generate spatial bins. The output of this function can be passed
  to the `bins` argument of `bin_space()` (#344).
+
+* New `as_palaeoverse()` to define default values for arguments used in several `palaeoverse`
+  functions, so that it is no longer necessary to explicitly pass them. For example, 
+  after `as_palaeoverse(my_data, lat = "latitude")`, it is no longer necessary to specify
+  `lat` in `bin_lat(my_data)` (#295).
   
 ## Bug fixes
 
