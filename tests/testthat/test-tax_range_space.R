@@ -88,7 +88,6 @@ test_that("argument 'name' works", {
     tax_range_space(data = emptydf, name = "genus"),
     error = TRUE
   )
-  emptydf <- data
   emptydf$genus[1] <- "    "
   expect_snapshot(
     tax_range_space(data = emptydf, name = "genus"),
