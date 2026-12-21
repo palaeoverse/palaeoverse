@@ -281,13 +281,23 @@ test_that("'gcd' and 'con' methods work with coords = FALSE and custom coords co
     my_lng = c(0, 10, 10, 0, 30, 40, 100),
     my_lat = c(0, 0, 10, 10, 45, 50, -10)
   )
-  expect_named(
+  expect_equal(
     tax_range_space_con(data, lng = "my_lng", lat = "my_lat"),
-    c("taxon", "taxon_id", "area")
+    data.frame(
+      taxon = c("A", "B", "C"),
+      taxon_id = 1:3,
+      area = c(1227877.192, 0, 0),
+      row.names = c(1L, 5L, 7L)
+    )
   )
-  expect_named(
+  expect_equal(
     tax_range_space_gcd(data, lng = "my_lng", lat = "my_lat"),
-    c("taxon", "taxon_id", "gcd")
+    data.frame(
+      taxon = c("A", "B", "C"),
+      taxon_id = 1:3,
+      gcd = c(1570.278, 934.333, 0),
+      row.names = c(1L, 3L, 5L)
+    )
   )
 })
 
