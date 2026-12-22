@@ -71,7 +71,7 @@
       tax_range_space(data = emptydf, name = "genus")
     Condition
       Error in `tax_range_space()`:
-      ! Column "genus" in `data` must not have empty strings.
+      ! Column "genus" in `data` must not have empty strings or strings with whitespace(s) only.
 
 ---
 
@@ -79,7 +79,7 @@
       tax_range_space(data = emptydf, name = "genus")
     Condition
       Error in `tax_range_space()`:
-      ! Column "genus" in `data` must not have empty strings.
+      ! Column "genus" in `data` must not have empty strings or strings with whitespace(s) only.
 
 # argument 'lng' works
 

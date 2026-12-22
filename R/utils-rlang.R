@@ -74,7 +74,7 @@ check_empty_string <- function(data, column) {
       any(grepl("^\\s+$", values), na.rm = TRUE)
   ) {
     cli::cli_abort(
-      "Column {.val {column}} in {.arg {rlang::caller_arg(data)}} must not have empty strings.",
+      "Column {.val {column}} in {.arg {rlang::caller_arg(data)}} must not have empty strings or strings with whitespace(s) only.",
       call = rlang::caller_env()
     )
   }

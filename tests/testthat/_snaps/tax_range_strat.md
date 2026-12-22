@@ -112,7 +112,7 @@
       tax_range_strat(emptydf)
     Condition
       Error in `tax_range_strat()`:
-      ! Column "genus" in `data` must not have empty strings.
+      ! Column "genus" in `data` must not have empty strings or strings with whitespace(s) only.
 
 # argument 'level' works
 

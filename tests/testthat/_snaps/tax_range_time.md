@@ -71,7 +71,7 @@
       tax_range_time(emptydf, name = "species")
     Condition
       Error in `tax_range_time()`:
-      ! Column "species" in `data` must not have empty strings.
+      ! Column "species" in `data` must not have empty strings or strings with whitespace(s) only.
 
 ---
 
