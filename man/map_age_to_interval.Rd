@@ -17,7 +17,7 @@ the maximum age of the occurrences. Defaults to \code{"max_ma"}.}
 \item{min_ma}{\code{character}. Name of the column in \code{data} that contains
 the minimum age of the occurrences. Defaults to \code{"min_ma"}.}
 
-\item{scale}{\code{data.frame}. The timescale whose intervals are assigned,
+\item{scale}{\code{data.frame}. The timescale to which ages are assigned,
 such as the output of \code{\link[=time_bins]{time_bins()}}. It must contain at least the
 following named columns: \code{"interval_name"}, \code{"max_ma"} and \code{"min_ma"}
 (these columns must be \code{numeric}). Intervals must not overlap and ages
@@ -33,7 +33,7 @@ This function assigns observations to intervals of a geological timescale
 based on their maximum and minimum ages.
 }
 \details{
-Ages that fall outside of \code{scale} (or in a gap between its intervals) get
+Ages that fall outside of \code{scale} (or in a gap between its intervals) are assigned
 \code{NA} and a warning is raised.
 
 An age falling on the boundary between two intervals is assigned depending
