@@ -103,7 +103,7 @@ tax_certainty <- function(
   append = TRUE
 ) {
   ensure_args_are_named(exceptions = "data")
-  check_data_frame(data, allow_empty = FALSE)
+  check_data_frame(data)
   check_column_presence(data, name)
   check_class(data, name, "character")
 

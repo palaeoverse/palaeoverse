@@ -137,7 +137,7 @@ bin_space <- function(
     }
   }
 
-  check_data_frame(data, allow_empty = FALSE)
+  check_data_frame(data)
 
   if (!inherits(bins, "palaeoverse_space_bins")) {
     cli::cli_abort(

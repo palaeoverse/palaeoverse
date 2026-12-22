@@ -95,7 +95,7 @@ tax_range_strat <- function(
 ) {
   ensure_args_are_named(exceptions = "data")
 
-  check_data_frame(data, allow_empty = FALSE)
+  check_data_frame(data)
   check_column_presence(data, name)
   check_column_presence(data, level)
 

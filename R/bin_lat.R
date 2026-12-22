@@ -37,7 +37,7 @@
 bin_lat <- function(data, bins, lat = "lat", boundary = FALSE) {
   ensure_args_are_named()
 
-  check_data_frame(data, allow_empty = FALSE)
+  check_data_frame(data)
   check_data_frame(bins)
   rlang::check_bool(boundary)
 

@@ -129,7 +129,7 @@ look_up <- function(
 ) {
   ensure_args_are_named(exceptions = "data")
 
-  check_data_frame(data, allow_empty = FALSE)
+  check_data_frame(data)
 
   check_column_presence(data, early_interval)
   check_column_presence(data, late_interval)

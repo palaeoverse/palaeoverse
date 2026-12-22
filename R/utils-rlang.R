@@ -134,7 +134,7 @@ check_range <- function(data, column, min, max) {
 #' @param allow_empty If `FALSE`, this check errors if `data` has no rows.
 #'
 #' @noRd
-check_data_frame <- function(data, allow_empty = TRUE) {
+check_data_frame <- function(data, allow_empty = FALSE) {
   if (rlang::is_missing(data) || !is.data.frame(data)) {
     cli::cli_abort(
       "{.arg {rlang::caller_arg(data)}} must be of class {.cls data.frame}, not {obj_type_friendly(data)}.",

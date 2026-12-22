@@ -94,7 +94,7 @@ tax_check <- function(
 
   # ARGUMENT CHECKS --------------------------------------------------------- #
 
-  check_data_frame(data, allow_empty = FALSE)
+  check_data_frame(data)
   check_column_presence(data, name)
 
   # Replace missing values with NA

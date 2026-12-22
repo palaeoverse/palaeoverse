@@ -136,6 +136,7 @@ test_that("arg 'bins' works", {
   )
 
   # input checks
+  expect_snapshot(tax_expand_time(data, bins = data.frame(x = 1)), error = TRUE)
   expect_snapshot(tax_expand_time(data, bins = data.frame()), error = TRUE)
   expect_snapshot(tax_expand_time(data, bins = 1), error = TRUE)
   expect_snapshot(tax_expand_time(data, bins = NA), error = TRUE)
