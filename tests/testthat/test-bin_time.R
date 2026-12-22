@@ -127,56 +127,32 @@ test_that("bin_time_random() works", {
   set.seed(1234)
   bin_random <- bin_time_random(data = test_data, bins = test_bins, reps = 5)
 
-  # We test that:
-  # - all elements have the correct column names and columns
-  # - values that shouldn't change across samples are correct
-  # - all values in a single element of the list are correct
-  expect_type(bin_random, "list")
-  expect_length(bin_random, 5)
-  invisible(
-    lapply(bin_random, function(x) {
-      expect_s3_class(x, "data.frame")
-      expect_named(
-        x,
-        c(names(test_data), "id", "n_bins", "bin_assignment", "bin_midpoint")
-      )
-
-      # Those observations are contained in a single interval so they shouldn't
-      # change across elements
-      constant <- x[
-        c(1, 2, 7, 8),
-        c(
-          "name",
-          "id",
-          "n_bins",
-          "bin_assignment",
-          "bin_midpoint"
-        )
-      ]
-      expect_equal(
-        constant,
-        data.frame(
-          name = c("occ1", "occ2", "occ7", "occ8"),
-          id = c(1, 2, 7, 8),
-          n_bins = 1,
-          bin_assignment = rep(1:2, 2),
-          bin_midpoint = rep(c(5, 15), 2),
-          row.names = c(1L, 2L, 7L, 8L)
-        )
-      )
-    })
-  )
-  # Check one full dataframe:
+  # The 5 replications are stacked. occ1, occ2, occ7 and occ8 are contained in a
+  # single bin so they don't change across replications.
+  # fmt: skip
   expect_equal(
-    bin_random[[1]],
+    bin_random,
     data.frame(
-      name = c("occ1", "occ2", "occ3", "occ4", "occ5", "occ6", "occ7", "occ8"),
-      min_ma = c(2, 10, 5, 9, 5, 0, 0, 15),
-      max_ma = c(8, 20, 15, 19, 25, 50, 10, 15),
-      id = 1:8,
-      n_bins = c(1, 1, 2, 2, 3, 5, 1, 1),
-      bin_assignment = c(1, 2, 2, 2, 2, 4, 1, 2),
-      bin_midpoint = c(5, 15, 15, 15, 15, 35, 5, 15)
+      name = rep(c("occ1", "occ2", "occ3", "occ4", "occ5", "occ6", "occ7", "occ8"), 5),
+      min_ma = rep(c(2, 10, 5, 9, 5, 0, 0, 15), 5),
+      max_ma = rep(c(8, 20, 15, 19, 25, 50, 10, 15), 5),
+      id = rep(1:8, 5),
+      n_bins = rep(c(1, 1, 2, 2, 3, 5, 1, 1), 5),
+      rep = rep(1:5, each = 8),
+      bin_assignment = c(
+        1, 2, 2, 2, 2, 4, 1, 2,
+        1, 2, 2, 1, 3, 4, 1, 2,
+        1, 2, 2, 1, 2, 4, 1, 2,
+        1, 2, 2, 1, 2, 5, 1, 2,
+        1, 2, 1, 2, 2, 4, 1, 2
+      ),
+      bin_midpoint = c(
+        5, 15, 15, 15, 15, 35, 5, 15,
+        5, 15, 15, 5, 25, 35, 5, 15,
+        5, 15, 15, 5, 15, 35, 5, 15,
+        5, 15, 15, 5, 15, 45, 5, 15,
+        5, 15, 5, 15, 15, 35, 5, 15
+      )
     )
   )
 })
@@ -185,67 +161,38 @@ test_that("bin_time_point() works", {
   set.seed(1234)
   bin_point <- bin_time_point(data = test_data, bins = test_bins, reps = 5)
 
-  # We test that:
-  # - all elements have the correct column names and columns
-  # - values that shouldn't change across samples are correct
-  # - all values in a single element of the list are correct
-  expect_type(bin_point, "list")
-  expect_length(bin_point, 5)
-  invisible(
-    lapply(bin_point, function(x) {
-      expect_s3_class(x, "data.frame")
-      expect_named(
-        x,
-        c(
-          names(test_data),
-          "id",
-          "n_bins",
-          "bin_assignment",
-          "point_estimates"
-        )
-      )
-      expect_type(x$id, "integer")
-      expect_type(x$n_bins, "integer")
-      expect_type(x$bin_assignment, "integer")
-      expect_type(x$point_estimates, "double")
+  expect_type(bin_point$id, "integer")
+  expect_type(bin_point$n_bins, "integer")
+  expect_type(bin_point$rep, "integer")
+  expect_type(bin_point$bin_assignment, "integer")
+  expect_type(bin_point$point_estimates, "double")
 
-      # occ8 has min_ma == max_ma, so its point estimate is always exactly 15
-      constant <- x[
-        8,
-        c(
-          "name",
-          "id",
-          "n_bins",
-          "bin_assignment",
-          "point_estimates"
-        )
-      ]
-      expect_equal(
-        constant,
-        data.frame(
-          name = "occ8",
-          id = 8,
-          n_bins = 1,
-          bin_assignment = 2,
-          point_estimates = 15,
-          row.names = 8L
-        )
-      )
-    })
-  )
-
-  # Check one full dataframe:
+  # The 5 replications are stacked. occ8 has min_ma == max_ma, so its point
+  # estimate is always exactly 15.
   # fmt: skip
   expect_equal(
-    bin_point[[1]],
+    bin_point,
     data.frame(
-      name = c("occ1", "occ2", "occ3", "occ4", "occ5", "occ6", "occ7", "occ8"),
-      min_ma = c(2, 10, 5, 9, 5, 0, 0, 15),
-      max_ma = c(8, 20, 15, 19, 25, 50, 10, 15),
-      id = 1:8,
-      n_bins = c(1, 1, 2, 2, 3, 5, 1, 1),
-      bin_assignment = c(1, 2, 1, 2, 1, 3, 1, 2),
-      point_estimates = c(3.003, 12.373, 5.995, 18.594, 5.297, 20.191, 9.346, 15)
+      name = rep(c("occ1", "occ2", "occ3", "occ4", "occ5", "occ6", "occ7", "occ8"), 5),
+      min_ma = rep(c(2, 10, 5, 9, 5, 0, 0, 15), 5),
+      max_ma = rep(c(8, 20, 15, 19, 25, 50, 10, 15), 5),
+      id = rep(1:8, 5),
+      n_bins = rep(c(1, 1, 2, 2, 3, 5, 1, 1), 5),
+      rep = rep(1:5, each = 8),
+      bin_assignment = c(
+        1, 2, 1, 2, 1, 3, 1, 2,
+        1, 2, 1, 2, 1, 4, 1, 2,
+        1, 2, 1, 1, 3, 1, 1, 2,
+        1, 2, 1, 2, 1, 4, 1, 2,
+        1, 2, 1, 2, 1, 3, 1, 2
+      ),
+      point_estimates = c(
+        3.003, 12.373, 5.995, 18.594, 5.297, 20.191, 9.346, 15,
+        4.692, 14.365, 5.478, 16.983, 5.257, 36.999, 9.737, 15,
+        6.495, 12.621, 5.633, 9.13, 21.462, 0.958, 3.989, 15,
+        4.145, 13.971, 5.577, 10.013, 7.743, 34.025, 9.58, 15,
+        4.773, 15.331, 8.758, 12.911, 5.901, 21.013, 9.858, 15
+      )
     )
   )
 })
@@ -261,67 +208,30 @@ test_that("user can pass custom function to bin_time_point()", {
     sd = 0.25
   )
 
-  # We test that:
-  # - all elements have the correct column names and columns
-  # - values that shouldn't change across samples are correct
-  # - all values in a single element of the list are correct
-  expect_type(bin_point, "list")
-  expect_length(bin_point, 5)
-  invisible(
-    lapply(bin_point, function(x) {
-      expect_s3_class(x, "data.frame")
-      expect_named(
-        x,
-        c(
-          names(test_data),
-          "id",
-          "n_bins",
-          "bin_assignment",
-          "point_estimates"
-        )
-      )
-      expect_type(x$id, "integer")
-      expect_type(x$n_bins, "integer")
-      expect_type(x$bin_assignment, "integer")
-      expect_type(x$point_estimates, "double")
-
-      # This interval has the same min and max so it should never change
-      constant <- x[
-        8,
-        c(
-          "name",
-          "id",
-          "n_bins",
-          "bin_assignment",
-          "point_estimates"
-        )
-      ]
-      expect_equal(
-        constant,
-        data.frame(
-          name = "occ8",
-          id = 8,
-          n_bins = 1,
-          bin_assignment = 2,
-          point_estimates = 15,
-          row.names = 8L
-        )
-      )
-    })
-  )
-
-  # Check one full dataframe
   # fmt: skip
   expect_equal(
-    bin_point[[1]],
+    bin_point,
     data.frame(
-      name = c("occ1", "occ2", "occ3", "occ4", "occ5", "occ6", "occ7", "occ8"),
-      min_ma = c(2, 10, 5, 9, 5, 0, 0, 15),
-      max_ma = c(8, 20, 15, 19, 25, 50, 10, 15),
-      id = 1:8,
-      n_bins = c(1, 1, 2, 2, 3, 5, 1, 1),
-      bin_assignment = c(1, 2, 1, 2, 1, 3, 1, 2),
-      point_estimates = c(3.003, 12.373, 5.995, 14.027, 5.297, 20.191, 5.195, 15)
+      name = rep(c("occ1", "occ2", "occ3", "occ4", "occ5", "occ6", "occ7", "occ8"), 5),
+      min_ma = rep(c(2, 10, 5, 9, 5, 0, 0, 15), 5),
+      max_ma = rep(c(8, 20, 15, 19, 25, 50, 10, 15), 5),
+      id = rep(1:8, 5),
+      n_bins = rep(c(1, 1, 2, 2, 3, 5, 1, 1), 5),
+      rep = rep(1:5, each = 8),
+      bin_assignment = c(
+        1, 2, 1, 2, 1, 3, 1, 2,
+        1, 2, 1, 2, 2, 4, 1, 2,
+        1, 2, 1, 2, 3, 4, 1, 2,
+        1, 2, 2, 2, 1, 4, 1, 2,
+        1, 2, 1, 2, 1, 3, 1, 2
+      ),
+      point_estimates = c(
+        3.003, 12.373, 5.995, 14.027, 5.297, 20.191, 5.195, 15,
+        4.692, 14.365, 5.478, 16.983, 19.812, 36.999, 4.884, 15,
+        4.746, 12.621, 5.633, 16.404, 21.462, 36.715, 3.989, 15,
+        3.812, 13.971, 11.957, 10.013, 7.743, 34.025, 9.58, 15,
+        4.773, 15.331, 8.758, 12.911, 5.901, 21.013, 9.858, 15
+      )
     )
   )
 })
