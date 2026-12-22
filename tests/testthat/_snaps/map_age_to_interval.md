@@ -99,7 +99,7 @@
       map_age_to_interval(data.frame(max_ma = 1, min_ma = 2), scale = time_bins(rank = "stage"))
     Condition
       Error in `map_age_to_interval()`:
-      ! Maximum age must be larger than or equal to minimum age.
+      ! Maximum age must be greater than or equal to minimum age.
       i Row(s) of `data` where "max_ma" is smaller than "min_ma": 1.
 
 ---

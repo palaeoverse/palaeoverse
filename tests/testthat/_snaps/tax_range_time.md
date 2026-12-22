@@ -223,7 +223,7 @@
       tax_range_time(data)
     Condition
       Error in `tax_range_time()`:
-      ! Maximum age must be larger than or equal to minimum age.
+      ! Maximum age must be greater than or equal to minimum age.
       i Row(s) of `data` where "max_ma" is smaller than "min_ma": 2, 3.
 
 # argument 'group' works

@@ -163,7 +163,7 @@ check_min_lower_than_max <- function(data, min_column, max_column) {
     )
     cli::cli_abort(
       c(
-        "Maximum age must be larger than or equal to minimum age.",
+        "Maximum age must be greater than or equal to minimum age.",
         "i" = "Row(s) of {.arg {rlang::caller_arg(data)}} where {.val {max_column}} is smaller than {.val {min_column}}{truncated}: {.val {to_report}}."
       ),
       call = rlang::caller_env()
