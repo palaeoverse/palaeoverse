@@ -4,7 +4,7 @@
 \alias{map_age_to_interval}
 \title{Map numeric ages to interval names}
 \usage{
-map_age_to_interval(data, max_ma = "max_ma", min_ma = "min_ma", scale)
+map_age_to_interval(data, max_ma = "max_ma", min_ma = "min_ma", timescale)
 }
 \arguments{
 \item{data}{\code{data.frame}. A dataframe with \code{numeric} columns specifying
@@ -17,7 +17,7 @@ the maximum age of the observations. Defaults to \code{"max_ma"}.}
 \item{min_ma}{\code{character}. Name of the column in \code{data} that contains
 the minimum age of the observations. Defaults to \code{"min_ma"}.}
 
-\item{scale}{\code{data.frame}. The timescale to which ages are assigned,
+\item{timescale}{\code{data.frame}. The timescale to which ages are assigned,
 such as the output of \code{\link[=time_bins]{time_bins()}}. It must contain at least the
 following named columns: \code{"interval_name"}, \code{"max_ma"} and \code{"min_ma"}
 (these columns must be \code{numeric}). Intervals must not overlap and ages
@@ -25,15 +25,15 @@ must not be negative.}
 }
 \value{
 The input \code{data} with two appended columns: \code{early_interval}
-(interval of \code{scale} containing the maximum age) and
-\code{late_interval} (interval of \code{scale} containing the minimum age).
+(interval of \code{timescale} containing the maximum age) and
+\code{late_interval} (interval of \code{timescale} containing the minimum age).
 }
 \description{
 This function assigns observations to intervals of a geological timescale
 based on their maximum and minimum ages.
 }
 \details{
-Ages that fall outside of \code{scale} (or in a gap between its intervals) are assigned
+Ages that fall outside of \code{timescale} (or in a gap between its intervals) are assigned
 \code{NA} and a warning is raised.
 
 An age falling on the boundary between two intervals is assigned depending
@@ -47,6 +47,6 @@ data <- data.frame(
   max_ma = c(70, 80, 190),
   min_ma = c(66, 75, 40)
 )
-map_age_to_interval(data, scale = time_bins(rank = "stage"))
-map_age_to_interval(data, scale = time_bins(rank = "period"))
+map_age_to_interval(data, timescale = time_bins(rank = "stage"))
+map_age_to_interval(data, timescale = time_bins(rank = "period"))
 }

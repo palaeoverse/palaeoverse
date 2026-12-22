@@ -1,7 +1,7 @@
 test_that("basic behavior works", {
   data <- data.frame(max_ma = c(70, 80, 190), min_ma = c(68, 75, 40))
   expect_equal(
-    map_age_to_interval(data, scale = time_bins(rank = "stage")),
+    map_age_to_interval(data, timescale = time_bins(rank = "stage")),
     data.frame(
       max_ma = c(70, 80, 190),
       min_ma = c(68, 75, 40),
@@ -15,7 +15,7 @@ test_that("ages on boundaries stay within the age range of the occurrence", {
   data <- data.frame(max_ma = c(66, 0, 541), min_ma = c(66, 0, 541))
   # A minimum age at the base of the scale has no older interval.
   expect_warning(
-    out <- map_age_to_interval(data, scale = time_bins(rank = "stage")),
+    out <- map_age_to_interval(data, timescale = time_bins(rank = "stage")),
     "1 row of `data` has ages that could not be mapped"
   )
   expect_equal(
@@ -37,7 +37,7 @@ test_that("works with custom column names and custom scales", {
     min_ma = c(0, 20, 10)
   )
   expect_equal(
-    map_age_to_interval(data, max_ma = "a", min_ma = "b", scale = scale),
+    map_age_to_interval(data, max_ma = "a", min_ma = "b", timescale = scale),
     data.frame(
       a = c(5, 25),
       b = c(1, 15),
@@ -50,7 +50,7 @@ test_that("works with custom column names and custom scales", {
 test_that("ages outside of scale give NA and a warning", {
   data <- data.frame(max_ma = c(600, NA, 70), min_ma = c(0, 1, 68))
   expect_warning(
-    out <- map_age_to_interval(data, scale = time_bins(rank = "stage")),
+    out <- map_age_to_interval(data, timescale = time_bins(rank = "stage")),
     "1 row of `data` has ages that could not be mapped"
   )
   expect_equal(
@@ -67,7 +67,7 @@ test_that("ages outside of scale give NA and a warning", {
 test_that("missing ages give NA without warning", {
   data <- data.frame(max_ma = c(NA, NA, 70), min_ma = c(NA, 68, NA))
   expect_no_warning(
-    out <- map_age_to_interval(data, scale = time_bins(rank = "stage"))
+    out <- map_age_to_interval(data, timescale = time_bins(rank = "stage"))
   )
   expect_equal(
     out,
@@ -85,7 +85,7 @@ test_that("negative ages are forbidden", {
   expect_snapshot(
     map_age_to_interval(
       data.frame(max_ma = c(-1, 5), min_ma = c(-5, 1)),
-      scale = stages
+      timescale = stages
     ),
     error = TRUE
   )
@@ -95,14 +95,14 @@ test_that("negative ages are forbidden", {
       data.frame(a = c(NA, 5), b = c(-1, 1)),
       max_ma = "a",
       min_ma = "b",
-      scale = stages
+      timescale = stages
     ),
     error = TRUE
   )
   expect_snapshot(
     map_age_to_interval(
       data.frame(max_ma = 5, min_ma = 1),
-      scale = data.frame(
+      timescale = data.frame(
         interval_name = c("A", "B"),
         max_ma = c(0, 10),
         min_ma = c(-10, 0)
@@ -123,50 +123,54 @@ test_that("errors on wrong inputs", {
   data <- data.frame(max_ma = 70, min_ma = 68)
   expect_snapshot(map_age_to_interval(data), error = TRUE)
   expect_snapshot(
-    map_age_to_interval(1, scale = time_bins(rank = "stage")),
+    map_age_to_interval(1, timescale = time_bins(rank = "stage")),
     error = TRUE
   )
   expect_snapshot(
     map_age_to_interval(
       data,
       max_ma = "foo",
-      scale = time_bins(rank = "stage")
+      timescale = time_bins(rank = "stage")
     ),
     error = TRUE
   )
   expect_snapshot(
     map_age_to_interval(
       data.frame(max_ma = "a", min_ma = 1),
-      scale = time_bins(rank = "stage")
+      timescale = time_bins(rank = "stage")
     ),
     error = TRUE
   )
   expect_snapshot(
     map_age_to_interval(
       data.frame(max_ma = 1, min_ma = "a"),
-      scale = time_bins(rank = "stage")
+      timescale = time_bins(rank = "stage")
     ),
     error = TRUE
   )
   expect_snapshot(
     map_age_to_interval(
       data.frame(max_ma = 1, min_ma = 2),
-      scale = time_bins(rank = "stage")
+      timescale = time_bins(rank = "stage")
     ),
     error = TRUE
   )
-  expect_snapshot(map_age_to_interval(data, scale = GTS2020), error = TRUE)
+  expect_snapshot(map_age_to_interval(data, timescale = GTS2020), error = TRUE)
   expect_snapshot(
     map_age_to_interval(
       data,
-      scale = data.frame(interval_name = "A", max_ma = NA_real_, min_ma = 0)
+      timescale = data.frame(interval_name = "A", max_ma = NA_real_, min_ma = 0)
     ),
     error = TRUE
   )
   expect_snapshot(
     map_age_to_interval(
       data,
-      scale = data.frame(interval_name = "A", max_ma = 100, min_ma = NA_real_)
+      timescale = data.frame(
+        interval_name = "A",
+        max_ma = 100,
+        min_ma = NA_real_
+      )
     ),
     error = TRUE
   )

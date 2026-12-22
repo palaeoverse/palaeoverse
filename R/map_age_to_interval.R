@@ -10,14 +10,14 @@
 #' the maximum age of the observations. Defaults to `"max_ma"`.
 #' @param min_ma `character`. Name of the column in `data` that contains
 #' the minimum age of the observations. Defaults to `"min_ma"`.
-#' @param scale `data.frame`. The timescale to which ages are assigned,
+#' @param timescale `data.frame`. The timescale to which ages are assigned,
 #' such as the output of [time_bins()]. It must contain at least the
 #' following named columns: `"interval_name"`, `"max_ma"` and `"min_ma"`
 #' (these columns must be `numeric`). Intervals must not overlap and ages
 #' must not be negative.
 #'
 #' @details
-#' Ages that fall outside of `scale` (or in a gap between its intervals) are assigned
+#' Ages that fall outside of `timescale` (or in a gap between its intervals) are assigned
 #' `NA` and a warning is raised.
 #'
 #' An age falling on the boundary between two intervals is assigned depending
@@ -26,8 +26,8 @@
 #' the older interval.
 #'
 #' @return The input `data` with two appended columns: `early_interval`
-#' (interval of `scale` containing the maximum age) and
-#' `late_interval` (interval of `scale` containing the minimum age).
+#' (interval of `timescale` containing the maximum age) and
+#' `late_interval` (interval of `timescale` containing the minimum age).
 #'
 #' @export
 #' @examples
@@ -36,13 +36,13 @@
 #'   max_ma = c(70, 80, 190),
 #'   min_ma = c(66, 75, 40)
 #' )
-#' map_age_to_interval(data, scale = time_bins(rank = "stage"))
-#' map_age_to_interval(data, scale = time_bins(rank = "period"))
+#' map_age_to_interval(data, timescale = time_bins(rank = "stage"))
+#' map_age_to_interval(data, timescale = time_bins(rank = "period"))
 map_age_to_interval <- function(
   data,
   max_ma = "max_ma",
   min_ma = "min_ma",
-  scale
+  timescale
 ) {
   ensure_args_are_named(exceptions = "data")
 
@@ -61,17 +61,21 @@ map_age_to_interval <- function(
     }
   }
 
-  check_data_frame(scale)
-  check_column_presence(scale, "interval_name")
-  check_column_presence(scale, "max_ma")
-  check_column_presence(scale, "min_ma")
-  check_class(scale, "max_ma", "numeric")
-  check_class(scale, "min_ma", "numeric")
-  check_na(scale, "max_ma")
-  check_na(scale, "min_ma")
-  check_min_lower_than_max(scale, min_column = "min_ma", max_column = "max_ma")
+  check_data_frame(timescale)
+  check_column_presence(timescale, "interval_name")
+  check_column_presence(timescale, "max_ma")
+  check_column_presence(timescale, "min_ma")
+  check_class(timescale, "max_ma", "numeric")
+  check_class(timescale, "min_ma", "numeric")
+  check_na(timescale, "max_ma")
+  check_na(timescale, "min_ma")
+  check_min_lower_than_max(
+    timescale,
+    min_column = "min_ma",
+    max_column = "max_ma"
+  )
   # `max_ma` can't be negative either since it is larger than `min_ma`.
-  if (any(scale$min_ma < 0)) {
+  if (any(timescale$min_ma < 0)) {
     cli::cli_abort(
       "Column {.val min_ma} in {.arg scale} must not contain negative values."
     )
@@ -92,17 +96,17 @@ map_age_to_interval <- function(
   #    1   4
   #    5   6
   # -> overlap because all(c(2, 4) <= c(1, 5)) is false
-  scale <- scale[order(scale$min_ma), ]
-  overlap <- which(head(scale$max_ma, -1) > scale$min_ma[-1])
+  timescale <- timescale[order(timescale$min_ma), ]
+  overlap <- which(head(timescale$max_ma, -1) > timescale$min_ma[-1])
   if (length(overlap) > 0) {
     truncated <- if (length(overlap) > 3) " (first 3)" else ""
     overlap <- head(overlap, n = 3)
     # cli has no indented bullet type, so add the bullet to indented lines.
     pairs <- paste0(
       "{cli::symbol$bullet} {.val ",
-      scale$interval_name[overlap],
+      timescale$interval_name[overlap],
       "} and {.val ",
-      scale$interval_name[overlap + 1],
+      timescale$interval_name[overlap + 1],
       "}"
     )
     cli::cli_abort(
@@ -147,24 +151,28 @@ map_age_to_interval <- function(
   # A minimum age equal to 250 belongs to (older) interval A.
 
   # Find the index of the early interval
-  early_idx <- findInterval(max_vals, scale$min_ma, left.open = TRUE)
-  early_idx[max_vals %in% scale$min_ma[1]] <- 1 # The youngest boundary has no younger interval to fall back on.
-  early_idx[early_idx == 0 | max_vals > scale$max_ma[pmax(early_idx, 1)]] <- NA
+  early_idx <- findInterval(max_vals, timescale$min_ma, left.open = TRUE)
+  early_idx[max_vals %in% timescale$min_ma[1]] <- 1 # The youngest boundary has no younger interval to fall back on.
+  early_idx[
+    early_idx == 0 | max_vals > timescale$max_ma[pmax(early_idx, 1)]
+  ] <- NA
 
   # Find the index of the late interval
-  late_idx <- findInterval(min_vals, scale$min_ma)
-  late_idx[late_idx == 0 | min_vals >= scale$max_ma[pmax(late_idx, 1)]] <- NA
+  late_idx <- findInterval(min_vals, timescale$min_ma)
+  late_idx[
+    late_idx == 0 | min_vals >= timescale$max_ma[pmax(late_idx, 1)]
+  ] <- NA
 
   # Store the corresponding interval names in the output data
-  data$early_interval <- scale$interval_name[early_idx]
-  data$late_interval <- scale$interval_name[late_idx]
+  data$early_interval <- timescale$interval_name[early_idx]
+  data$late_interval <- timescale$interval_name[late_idx]
 
   n_unmatched <- sum(
     (is.na(early_idx) & !is.na(max_vals)) | (is.na(late_idx) & !is.na(min_vals))
   )
   if (n_unmatched > 0) {
     cli::cli_warn(
-      "{n_unmatched} row{?s} of {.arg data} {?has/have} ages that could not be mapped to an interval of {.arg scale}."
+      "{n_unmatched} row{?s} of {.arg data} {?has/have} ages that could not be mapped to an interval of {.arg timescale}."
     )
   }
 

@@ -1,7 +1,8 @@
 # negative ages are forbidden
 
     Code
-      map_age_to_interval(data.frame(max_ma = c(-1, 5), min_ma = c(-5, 1)), scale = stages)
+      map_age_to_interval(data.frame(max_ma = c(-1, 5), min_ma = c(-5, 1)),
+      timescale = stages)
     Condition
       Error in `map_age_to_interval()`:
       ! Column "max_ma" in `data` must not contain negative values.
@@ -10,7 +11,7 @@
 
     Code
       map_age_to_interval(data.frame(a = c(NA, 5), b = c(-1, 1)), max_ma = "a",
-      min_ma = "b", scale = stages)
+      min_ma = "b", timescale = stages)
     Condition
       Error in `map_age_to_interval()`:
       ! Column "b" in `data` must not contain negative values.
@@ -18,7 +19,7 @@
 ---
 
     Code
-      map_age_to_interval(data.frame(max_ma = 5, min_ma = 1), scale = data.frame(
+      map_age_to_interval(data.frame(max_ma = 5, min_ma = 1), timescale = data.frame(
         interval_name = c("A", "B"), max_ma = c(0, 10), min_ma = c(-10, 0)))
     Condition
       Error in `map_age_to_interval()`:
@@ -57,12 +58,12 @@
       map_age_to_interval(data)
     Condition
       Error in `map_age_to_interval()`:
-      ! `scale` must be of class <data.frame>, not absent.
+      ! `timescale` must be of class <data.frame>, not absent.
 
 ---
 
     Code
-      map_age_to_interval(1, scale = time_bins(rank = "stage"))
+      map_age_to_interval(1, timescale = time_bins(rank = "stage"))
     Condition
       Error in `map_age_to_interval()`:
       ! `data` must be of class <data.frame>, not the number 1.
@@ -70,7 +71,7 @@
 ---
 
     Code
-      map_age_to_interval(data, max_ma = "foo", scale = time_bins(rank = "stage"))
+      map_age_to_interval(data, max_ma = "foo", timescale = time_bins(rank = "stage"))
     Condition
       Error in `map_age_to_interval()`:
       ! Column "foo" not found in `data`.
@@ -78,7 +79,7 @@
 ---
 
     Code
-      map_age_to_interval(data.frame(max_ma = "a", min_ma = 1), scale = time_bins(
+      map_age_to_interval(data.frame(max_ma = "a", min_ma = 1), timescale = time_bins(
         rank = "stage"))
     Condition
       Error in `map_age_to_interval()`:
@@ -87,7 +88,7 @@
 ---
 
     Code
-      map_age_to_interval(data.frame(max_ma = 1, min_ma = "a"), scale = time_bins(
+      map_age_to_interval(data.frame(max_ma = 1, min_ma = "a"), timescale = time_bins(
         rank = "stage"))
     Condition
       Error in `map_age_to_interval()`:
@@ -96,7 +97,8 @@
 ---
 
     Code
-      map_age_to_interval(data.frame(max_ma = 1, min_ma = 2), scale = time_bins(rank = "stage"))
+      map_age_to_interval(data.frame(max_ma = 1, min_ma = 2), timescale = time_bins(
+        rank = "stage"))
     Condition
       Error in `map_age_to_interval()`:
       ! Maximum age must be greater than or equal to minimum age.
@@ -105,7 +107,7 @@
 ---
 
     Code
-      map_age_to_interval(data, scale = GTS2020)
+      map_age_to_interval(data, timescale = GTS2020)
     Condition
       Error in `map_age_to_interval()`:
       ! Intervals in `scale` must not overlap.
@@ -117,18 +119,18 @@
 ---
 
     Code
-      map_age_to_interval(data, scale = data.frame(interval_name = "A", max_ma = NA_real_,
+      map_age_to_interval(data, timescale = data.frame(interval_name = "A", max_ma = NA_real_,
         min_ma = 0))
     Condition
       Error in `map_age_to_interval()`:
-      ! Column "max_ma" in `scale` must not have missing values.
+      ! Column "max_ma" in `timescale` must not have missing values.
 
 ---
 
     Code
-      map_age_to_interval(data, scale = data.frame(interval_name = "A", max_ma = 100,
+      map_age_to_interval(data, timescale = data.frame(interval_name = "A", max_ma = 100,
         min_ma = NA_real_))
     Condition
       Error in `map_age_to_interval()`:
-      ! Column "min_ma" in `scale` must not have missing values.
+      ! Column "min_ma" in `timescale` must not have missing values.
 
