@@ -22,6 +22,7 @@ test_that("basic behaviour works", {
 
   # input checks
   expect_snapshot(tax_range_time(data = data.frame()), error = TRUE)
+  expect_snapshot(tax_range_time(data = data.frame(x = 1)), error = TRUE)
   expect_snapshot(tax_range_time(data = NULL), error = TRUE)
   expect_snapshot(tax_range_time(data = NA), error = TRUE)
   expect_snapshot(tax_range_time(data = "a"), error = TRUE)
@@ -204,13 +205,13 @@ test_that("argument 'group' works", {
   expect_equal(
     tax_range_time(data, group = "family"),
     data.frame(
+      family = c("F1", "F1", "F2", "F2"),
       taxon = c("B", "A", "C", "B"),
       taxon_id = 1:4,
       max_ma = c(6, 10, 3, 5),
       min_ma = c(5, 7, 2, 4),
       range_myr = c(1, 3, 1, 1),
-      n_occ = c(1L, 2L, 1L, 1L),
-      family = c("F1", "F1", "F2", "F2")
+      n_occ = c(1L, 2L, 1L, 1L)
     ),
     ignore_attr = TRUE
   )

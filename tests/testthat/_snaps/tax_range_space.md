@@ -4,6 +4,14 @@
       tax_range_space(data = data.frame())
     Condition
       Error in `tax_range_space()`:
+      ! `data` must have at least one row.
+
+---
+
+    Code
+      tax_range_space(data = data.frame(x = 1))
+    Condition
+      Error in `tax_range_space()`:
       ! Column "genus" not found in `data`.
 
 ---
