@@ -23,6 +23,14 @@
       tax_check(data.frame())
     Condition
       Error in `tax_check()`:
+      ! `data` must have at least one row.
+
+---
+
+    Code
+      tax_check(data.frame(x = 1))
+    Condition
+      Error in `tax_check()`:
       ! Column "genus" not found in `data`.
 
 ---
