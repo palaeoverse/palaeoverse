@@ -16,13 +16,18 @@
 #'
 #' @param data dataframe to check
 #' @param column A single column name to check.
+#' @param arg The value of `column` to report in the error message if necessary.
 #'
 #' @noRd
-check_column_presence <- function(data, column) {
+check_column_presence <- function(
+  data,
+  column,
+  arg = rlang::caller_arg(column)
+) {
   rlang::check_string(
     column,
     call = rlang::caller_env(),
-    arg = rlang::caller_arg(column)
+    arg = arg
   )
   if (!column %in% names(data)) {
     cli::cli_abort(
@@ -126,12 +131,19 @@ check_range <- function(data, column, min, max) {
 #' the error message to contain "be of class dataframe".
 #'
 #' @param data dataframe to check
+#' @param allow_empty If `FALSE`, this check errors if `data` has no rows.
 #'
 #' @noRd
-check_data_frame <- function(data) {
+check_data_frame <- function(data, allow_empty = FALSE) {
   if (rlang::is_missing(data) || !is.data.frame(data)) {
     cli::cli_abort(
       "{.arg {rlang::caller_arg(data)}} must be of class {.cls data.frame}, not {obj_type_friendly(data)}.",
+      call = rlang::caller_env()
+    )
+  }
+  if (!allow_empty && nrow(data) == 0) {
+    cli::cli_abort(
+      "{.arg {rlang::caller_arg(data)}} must have at least one row.",
       call = rlang::caller_env()
     )
   }

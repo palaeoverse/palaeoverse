@@ -64,7 +64,23 @@
       tax_certainty(data = data.frame(), name = "identified_name")
     Condition
       Error in `tax_certainty()`:
+      ! `data` must have at least one row.
+
+---
+
+    Code
+      tax_certainty(data = data.frame(x = 1), name = "identified_name")
+    Condition
+      Error in `tax_certainty()`:
       ! Column "identified_name" not found in `data`.
+
+# tax_certainty() handles single-row and zero-row data frames
+
+    Code
+      tax_certainty(data = zero_rows, name = "identified_name")
+    Condition
+      Error in `tax_certainty()`:
+      ! `data` must have at least one row.
 
 # arg 'name' works
 

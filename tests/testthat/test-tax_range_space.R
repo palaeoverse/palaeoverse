@@ -26,6 +26,7 @@ test_that("tax_range_space() works", {
 
   # input checks
   expect_snapshot(tax_range_space(data = data.frame()), error = TRUE)
+  expect_snapshot(tax_range_space(data = data.frame(x = 1)), error = TRUE)
   expect_snapshot(tax_range_space(data = NA), error = TRUE)
   expect_snapshot(tax_range_space(data = "a"), error = TRUE)
 })

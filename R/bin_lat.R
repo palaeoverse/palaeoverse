@@ -40,7 +40,10 @@ bin_lat <- function(data, bins, lat = "lat", boundary = FALSE) {
   check_data_frame(data)
   check_data_frame(bins)
   rlang::check_bool(boundary)
+
+  lat <- resolve_info(data, lat)
   check_column_presence(data, lat)
+
   check_column_presence(bins, "min")
   check_column_presence(bins, "max")
   check_column_presence(bins, "bin")

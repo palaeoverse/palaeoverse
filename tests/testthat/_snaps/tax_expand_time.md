@@ -4,6 +4,14 @@
       tax_expand_time(data.frame())
     Condition
       Error in `tax_expand_time()`:
+      ! `data` must have at least one row.
+
+---
+
+    Code
+      tax_expand_time(data.frame(x = 1))
+    Condition
+      Error in `tax_expand_time()`:
       ! Column "max_ma" not found in `data`.
 
 ---
@@ -95,10 +103,18 @@
 # arg 'bins' works
 
     Code
-      tax_expand_time(data, bins = data.frame())
+      tax_expand_time(data, bins = data.frame(x = 1))
     Condition
       Error in `tax_expand_time()`:
       ! Column "bin" not found in `bins`.
+
+---
+
+    Code
+      tax_expand_time(data, bins = data.frame())
+    Condition
+      Error in `tax_expand_time()`:
+      ! `bins` must have at least one row.
 
 ---
 

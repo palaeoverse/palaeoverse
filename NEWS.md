@@ -18,13 +18,23 @@ guidance to update existing code.
 
 * In `tax_range_time()`, the argument `by` is deprecated and replaced by `sort` (#383).
 
+* `bin_time()` is deprecated, use `bin_time_mid()`, `bin_time_majority()`,
+  `bin_time_all()`, `bin_time_random()`, or `bin_time_point()` instead.
+  `bin_time_random()` and `bin_time_point()` now return a `data.frame` instead
+  of a list of `data.frame`s (#400).
+
 ## New features
 
 * New `space_bins()` to generate spatial bins. The output of this function can be passed
  to the `bins` argument of `bin_space()` (#344).
 
-* New `map_age_to_interval()` to replace parts of the `look_up()` functionality (#404).
+* New `as_palaeoverse()` to define default values for arguments used in several `palaeoverse`
+  functions, so that it is no longer necessary to explicitly pass them. For example, 
+  after `as_palaeoverse(my_data, lat = "latitude")`, it is no longer necessary to specify
+  `lat` in `bin_lat(my_data)` (#295).
 
+* New `map_age_to_interval()` to replace parts of the `look_up()` functionality (#404).
+  
 ## Bug fixes
 
 * `lat_bins_area()` now errors if `r` is negative or if `min == max` (#321).
