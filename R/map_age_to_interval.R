@@ -38,6 +38,14 @@
 #' )
 #' map_age_to_interval(data, timescale = time_bins(rank = "stage"))
 #' map_age_to_interval(data, timescale = time_bins(rank = "period"))
+#'
+#' # Use a custom timescale
+#' my_timescale <- data.frame(
+#'   interval_name = c("Early", "Middle", "Late"),
+#'   max_ma = c(200, 100, 72),
+#'   min_ma = c(100, 72, 0)
+#' )
+#' map_age_to_interval(data, timescale = my_timescale)
 map_age_to_interval <- function(
   data,
   max_ma = "max_ma",
