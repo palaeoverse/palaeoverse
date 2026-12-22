@@ -169,6 +169,13 @@ test_that("argument 'group' works", {
   expect_snapshot(tax_range_strat(data, group = character(0)), error = TRUE)
   expect_snapshot(tax_range_strat(data, group = NA), error = TRUE)
   expect_snapshot(tax_range_strat(data, group = 1), error = TRUE)
+
+  # the "group" column must not contain empty strings
+  for (empty in c("", " ")) {
+    emptydf <- data
+    emptydf$class[1] <- empty
+    expect_snapshot(tax_range_strat(emptydf, group = "class"), error = TRUE)
+  }
 })
 
 test_that("argument 'certainty' works", {

@@ -111,6 +111,7 @@ tax_range_time <- function(
 
   if (!is.null(group)) {
     check_column_presence(data, group)
+    check_empty_string(data, group)
   }
 
   if (lifecycle::is_present(by)) {

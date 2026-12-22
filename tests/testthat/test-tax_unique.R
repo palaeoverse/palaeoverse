@@ -507,3 +507,60 @@ test_that("taxonomic columns must not contain punctuation", {
     error = TRUE
   )
 })
+
+test_that("arg 'binomial' works with any column name", {
+  dinosaurs <- data.frame(
+    binomial = c("Tyrannosaurus rex", "Spinosaurus aegyptiacus", NA),
+    family = c("Tyrannosauridae", "Spinosauridae", "Diplodocidae")
+  )
+  renamed <- dinosaurs
+  names(renamed)[1] <- "sp_name"
+
+  expect_equal(
+    tax_unique(renamed, binomial = "sp_name", family = "family"),
+    tax_unique(dinosaurs, binomial = "binomial", family = "family")
+  )
+})
+
+test_that("taxonomic columns must not contain empty strings", {
+  dinosaurs <- data.frame(
+    sp = c("rex", "aegyptiacus"),
+    gen = c("Tyrannosaurus", "Spinosaurus"),
+    full_name = c("Tyrannosaurus rex", "Spinosaurus aegyptiacus"),
+    fam = c("Tyrannosauridae", "Spinosauridae")
+  )
+
+  for (empty in c("", " ")) {
+    emptydf <- dinosaurs
+    emptydf$full_name[1] <- empty
+    expect_snapshot(
+      tax_unique(emptydf, binomial = "full_name", family = "fam"),
+      error = TRUE
+    )
+    expect_snapshot(
+      tax_unique(emptydf, name = "full_name", genus = "gen", family = "fam"),
+      error = TRUE
+    )
+
+    emptydf <- dinosaurs
+    emptydf$sp[1] <- empty
+    expect_snapshot(
+      tax_unique(emptydf, species = "sp", genus = "gen", family = "fam"),
+      error = TRUE
+    )
+
+    emptydf <- dinosaurs
+    emptydf$gen[1] <- empty
+    expect_snapshot(
+      tax_unique(emptydf, species = "sp", genus = "gen", family = "fam"),
+      error = TRUE
+    )
+
+    emptydf <- dinosaurs
+    emptydf$fam[1] <- empty
+    expect_snapshot(
+      tax_unique(emptydf, species = "sp", genus = "gen", family = "fam"),
+      error = TRUE
+    )
+  }
+})

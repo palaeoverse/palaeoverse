@@ -230,6 +230,13 @@ test_that("argument 'group' works", {
   expect_snapshot(tax_range_time(data, group = "nonexistent"), error = TRUE)
   expect_snapshot(tax_range_time(data, group = 1), error = TRUE)
   expect_snapshot(tax_range_time(data, group = NA), error = TRUE)
+
+  # the "group" column must not contain empty strings
+  for (empty in c("", " ")) {
+    emptydf <- data
+    emptydf$family[1] <- empty
+    expect_snapshot(tax_range_time(emptydf, group = "family"), error = TRUE)
+  }
 })
 
 test_that("argument 'sort' works", {

@@ -194,6 +194,22 @@
       Error in `tax_range_strat()`:
       ! `group` must be a single string, not the number 1.
 
+---
+
+    Code
+      tax_range_strat(emptydf, group = "class")
+    Condition
+      Error in `tax_range_strat()`:
+      ! Column "class" in `data` must not have empty strings or strings with whitespace(s) only.
+
+---
+
+    Code
+      tax_range_strat(emptydf, group = "class")
+    Condition
+      Error in `tax_range_strat()`:
+      ! Column "class" in `data` must not have empty strings or strings with whitespace(s) only.
+
 # argument 'certainty' works
 
     Code

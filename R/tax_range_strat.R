@@ -107,6 +107,7 @@ tax_range_strat <- function(
 
   if (!is.null(group)) {
     check_column_presence(data, group)
+    check_empty_string(data, group)
   }
 
   if (!is.null(certainty)) {
