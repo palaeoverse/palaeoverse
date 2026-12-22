@@ -156,16 +156,4 @@ plot(ex)
 op <- par(plot(ex))
 abline(v = 290, lty = 2, col = "red")
 par(op)
-
-# Compute ranges for several datasets at once. `data` must have at least one
-# row, so remove empty data frames from the list first.
-data_list <- list(
-  reptiles = subset(tetrapods, class == "Reptilia" & !is.na(genus)),
-  fish = subset(tetrapods, class == "Osteichthyes" & !is.na(genus)),
-  amphibians = subset(tetrapods, class == "Amphibia" & !is.na(genus))
-)
-# There are no amphibians in `tetrapods`
-sapply(data_list, nrow)
-data_list <- Filter(function(x) nrow(x) > 0, data_list)
-ranges <- lapply(data_list, tax_range_time)
 }
