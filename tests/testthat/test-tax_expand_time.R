@@ -390,3 +390,15 @@ test_that("arg 'ext_orig' works", {
   expect_snapshot(tax_expand_time(data, ext_orig = 1), error = TRUE)
   expect_snapshot(tax_expand_time(data, ext_orig = NA), error = TRUE)
 })
+
+test_that("tax_expand_time() informs about overwritten columns", {
+  data <- data.frame(name = "A", max_ma = 150, min_ma = 110, ext = "a")
+
+  expect_message(
+    out <- tax_expand_time(data),
+    'Overwriting column "ext".',
+    fixed = TRUE
+  )
+  expect_type(out$ext, "logical")
+  expect_no_message(tax_expand_time(data, ext_orig = FALSE))
+})

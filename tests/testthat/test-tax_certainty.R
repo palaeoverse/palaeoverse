@@ -192,3 +192,16 @@ test_that("arg 'append' works", {
     error = TRUE
   )
 })
+
+test_that("tax_certainty() informs about overwritten columns", {
+  data <- data.frame(name = c("Rex sp.", "Rex rex"), certainty = "a")
+
+  expect_message(
+    out <- tax_certainty(data, name = "name"),
+    'Overwriting column "certainty".',
+    fixed = TRUE
+  )
+  expect_equal(out$certainty, c(0, 1))
+  expect_no_message(tax_certainty(data["name"], name = "name"))
+  expect_no_message(tax_certainty(data, name = "name", append = FALSE))
+})

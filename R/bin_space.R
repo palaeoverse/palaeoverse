@@ -183,13 +183,10 @@ bin_space <- function(
   cent_lat_name <- paste0("cell_centroid_lat_", h3_resolution)
   cent_lon_name <- paste0("cell_centroid_lng_", h3_resolution)
 
-  overwritten <- intersect(
-    c(cell_name, cent_lat_name, cent_lon_name),
-    names(data)
+  inform_overwritten_columns(
+    data,
+    c(cell_name, cent_lat_name, cent_lon_name)
   )
-  if (length(overwritten) > 0) {
-    cli::cli_inform("Overwriting column{?s} {.val {overwritten}}.")
-  }
 
   # Point -> cell
   # Cell -> find centroid

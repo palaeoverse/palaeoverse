@@ -97,6 +97,10 @@ tax_expand_time <- function(
     cli::cli_abort("{.arg data} must not have duplicated rows.")
   }
 
+  if (ext_orig) {
+    inform_overwritten_columns(data, c("ext", "orig"))
+  }
+
   # add a taxon index column (since we can't guarantee there's a "name" column)
   # use a very unique column name so we don't clobber any existing columns
   data$this_is_a_unique_index_column_name <- seq_len(nrow(data))

@@ -32,6 +32,11 @@ guidance to update existing code.
   functions, so that it is no longer necessary to explicitly pass them. For example, 
   after `as_palaeoverse(my_data, lat = "latitude")`, it is no longer necessary to specify
   `lat` in `bin_lat(my_data)` (#295).
+
+* Functions that add columns to the input data now print a message listing the
+  existing columns that they overwrite. This applies to `bin_lat()`, `bin_time_*()`,
+  `look_up()`, `palaeorotate()`, `tax_certainty()`, `tax_expand_time()`, and
+  `tax_unique()`.
   
 ## Bug fixes
 

@@ -64,3 +64,20 @@ ensure_args_are_named <- function(exceptions = NULL) {
     )
   }
 }
+
+#' Inform the user about columns that are going to be overwritten.
+#'
+#' This must be called before the new columns are added to `data`. It doesn't do
+#' anything if none of the new columns already exist.
+#'
+#' @param data The data frame passed by the user.
+#' @param new_cols Names of the columns that the function adds to `data`.
+#'
+#' @noRd
+inform_overwritten_columns <- function(data, new_cols) {
+  overwritten <- intersect(new_cols, colnames(data))
+  if (length(overwritten) > 0) {
+    cli::cli_inform("Overwriting column{?s} {.val {overwritten}}.")
+  }
+  invisible(NULL)
+}

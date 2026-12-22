@@ -191,6 +191,11 @@ bin_time_mid <- function(data, min_ma = "min_ma", max_ma = "max_ma", bins) {
     ))
   }
 
+  inform_overwritten_columns(
+    data,
+    c("id", "n_bins", "bin_assignment", "bin_midpoint")
+  )
+
   # Generate id column for data (this is for tracking duplicate rows).
   data$id <- seq_len(nrow(data))
   data$n_bins <- lengths(compute_overlaps(data, bins, min_ma, max_ma))
@@ -228,6 +233,11 @@ bin_time_majority <- function(
   # fall in the `min_ma` - `max_ma` interval of this observation.
   overlaps <- compute_overlaps(data, bins, min_ma, max_ma)
   bins$mid_ma <- (bins[[max_ma]] + bins[[min_ma]]) / 2
+
+  inform_overwritten_columns(
+    data,
+    c("id", "n_bins", "bin_assignment", "bin_midpoint", "overlap_percentage")
+  )
 
   data$id <- seq_len(nrow(data))
   data$n_bins <- lengths(overlaps)
@@ -276,6 +286,11 @@ bin_time_all <- function(data, min_ma = "min_ma", max_ma = "max_ma", bins) {
   overlaps <- compute_overlaps(data, bins, min_ma, max_ma)
   bins$mid_ma <- (bins[[max_ma]] + bins[[min_ma]]) / 2
 
+  inform_overwritten_columns(
+    data,
+    c("id", "n_bins", "bin_assignment", "bin_midpoint")
+  )
+
   data$id <- seq_len(nrow(data))
   data$n_bins <- lengths(overlaps)
   data$bin_assignment <- NA
@@ -319,6 +334,11 @@ bin_time_random <- function(
   # fall in the `min_ma` - `max_ma` interval.
   overlaps <- compute_overlaps(data, bins, min_ma, max_ma)
   bins$mid_ma <- (bins[[max_ma]] + bins[[min_ma]]) / 2
+
+  inform_overwritten_columns(
+    data,
+    c("id", "n_bins", "rep", "bin_assignment", "bin_midpoint")
+  )
 
   data$id <- seq_len(nrow(data))
   data$n_bins <- lengths(overlaps)
@@ -379,6 +399,11 @@ bin_time_point <- function(
   }
 
   check_bin_time_args(data, min_ma, max_ma, bins)
+
+  inform_overwritten_columns(
+    data,
+    c("id", "n_bins", "rep", "bin_assignment", "point_estimates")
+  )
 
   data$id <- seq_len(nrow(data))
   data$n_bins <- lengths(compute_overlaps(data, bins, min_ma, max_ma))

@@ -234,6 +234,15 @@ palaeorotate <- function(
   }
 
   # Set-up ------------------------------------------------------------------
+  if (length(model) == 1) {
+    new_cols <- c("rot_model", "p_lng", "p_lat")
+  } else {
+    new_cols <- c(paste0("p_lng_", model), paste0("p_lat_", model))
+  }
+  # `match` is a temporary column but it still replaces an existing one.
+  new_cols <- c(new_cols, if (method == "grid") "rot_age" else "match")
+  inform_overwritten_columns(data, new_cols)
+
   # If only one model selected, add column of model name and set uncertainty
   # to FALSE
   if (length(model) == 1) {
