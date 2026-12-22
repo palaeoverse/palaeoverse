@@ -33,6 +33,21 @@ for guidance to update existing code.
   the argument `by` is deprecated and replaced by `sort`
   ([\#383](https://github.com/palaeoverse/palaeoverse/issues/383)).
 
+- [`bin_time()`](https://palaeoverse.palaeoverse.org/dev/reference/bin_time.md)
+  is deprecated, use
+  [`bin_time_mid()`](https://palaeoverse.palaeoverse.org/dev/reference/bin_time.md),
+  [`bin_time_majority()`](https://palaeoverse.palaeoverse.org/dev/reference/bin_time.md),
+  [`bin_time_all()`](https://palaeoverse.palaeoverse.org/dev/reference/bin_time.md),
+  [`bin_time_random()`](https://palaeoverse.palaeoverse.org/dev/reference/bin_time.md),
+  or
+  [`bin_time_point()`](https://palaeoverse.palaeoverse.org/dev/reference/bin_time.md)
+  instead.
+  [`bin_time_random()`](https://palaeoverse.palaeoverse.org/dev/reference/bin_time.md)
+  and
+  [`bin_time_point()`](https://palaeoverse.palaeoverse.org/dev/reference/bin_time.md)
+  now return a `data.frame` instead of a list of `data.frame`s
+  ([\#400](https://github.com/palaeoverse/palaeoverse/issues/400)).
+
 ### New features
 
 - New

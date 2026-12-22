@@ -101,7 +101,7 @@ bin_time_point(
 ## Value
 
 For `bin_time_mid()`, `bin_time_majority()` and `bin_time_all()`, a
-`dataframe` of the original input `data` with the following appended
+`data.frame` of the original input `data` with the following appended
 columns is returned: observation id (`id`), number of bins that the
 observation age range covers (`n_bins`), bin assignment
 (`bin_assignment`), and bin midpoint (`bin_midpoint`).
@@ -109,10 +109,11 @@ observation age range covers (`n_bins`), bin assignment
 For `bin_time_majority()`, an additional column of the majority
 percentage overlap (`overlap_percentage`) is also appended.
 
-For `bin_time_random()` and `bin_time_point()`, a list of length `reps`
-is returned with each element a copy of the `data` and appended columns
-(random method: `bin_assignment` and `bin_midpoint`; point method:
-`bin_assignment` and `point_estimates`).
+For `bin_time_random()` and `bin_time_point()`, a `data.frame` made of
+`reps` stacked copies of `data` is returned, with an extra column for
+the replication number (`rep`) and the bin midpoint (`bin_midpoint`).
+`bin_time_point()` also appends the point age estimates
+(`point_estimates`).
 
 ## Details
 
@@ -138,10 +139,9 @@ Five approaches (methods) exist for assigning observations to time bins:
   replacement) from the bins that the observation's age range covers
   with equal probability regardless of bin length. Its `reps` argument
   determines the number of times the sample process is repeated. All
-  replications are stored as individual elements within the returned
-  list with an appended `bin_assignment` and `bin_midpoint` column to
-  the original input `data`. If desired, users can easily bind this list
-  using `do.call(rbind, x)`.
+  replications are stacked in the returned dataframe and identified by
+  the `rep` column. If desired, users can split it into a list of
+  dataframes using `split(x, x$rep)`.
 
 - Point: `bin_time_point()` randomly samples X (`reps`) amount of point
   age estimates from the age range of the observation. Sampling follows
@@ -153,10 +153,9 @@ Five approaches (methods) exist for assigning observations to time bins:
   range of each observation. These values range between 0 and 1, and
   therefore function arguments should be scaled to be within these
   bounds. Its `reps` argument determines the number of times the sample
-  process is repeated. All replications are stored as individual
-  elements within the returned list with an appended `bin_assignment`
-  and `point_estimates` column to the original input `data`. If desired,
-  users can easily bind this list using `do.call(rbind, x)`.
+  process is repeated. All replications are stacked in the returned
+  dataframe and identified by the `rep` column. If desired, users can
+  split it into a list of dataframes using `split(x, x$rep)`.
 
 ## Developer(s)
 

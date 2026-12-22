@@ -161,15 +161,16 @@ within these bounds.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>For <code>bin_time_mid()</code>, <code>bin_time_majority()</code> and <code>bin_time_all()</code>, a <code>dataframe</code>
+    <p>For <code>bin_time_mid()</code>, <code>bin_time_majority()</code> and <code>bin_time_all()</code>, a <code>data.frame</code>
 of the original input <code>data</code> with the following appended columns is returned:
 observation id (<code>id</code>), number of bins that the observation age range covers (<code>n_bins</code>),
 bin assignment (<code>bin_assignment</code>), and bin midpoint (<code>bin_midpoint</code>).</p>
 <p>For <code>bin_time_majority()</code>, an additional column of the majority percentage overlap
 (<code>overlap_percentage</code>) is also appended.</p>
-<p>For <code>bin_time_random()</code> and <code>bin_time_point()</code>, a list of length <code>reps</code>
-is returned with each element a copy of the <code>data</code> and appended columns (random method:
-<code>bin_assignment</code> and <code>bin_midpoint</code>; point method: <code>bin_assignment</code> and <code>point_estimates</code>).</p>
+<p>For <code>bin_time_random()</code> and <code>bin_time_point()</code>, a <code>data.frame</code> made of <code>reps</code> stacked
+copies of <code>data</code> is returned, with an extra column for the replication
+number (<code>rep</code>) and the bin midpoint (<code>bin_midpoint</code>). <code>bin_time_point()</code> also
+appends the point age estimates (<code>point_estimates</code>).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -190,10 +191,9 @@ column <code>data$id</code> so that duplicates can be tracked. Additionally,
 replacement) from the bins that the observation's age range covers
 with equal probability regardless of bin length. Its <code>reps</code> argument
 determines the number of times the sample process is repeated. All
-replications are stored as individual elements within the returned list
-with an appended <code>bin_assignment</code> and <code>bin_midpoint</code> column to the
-original input <code>data</code>. If desired, users can easily bind this list using
-<code>do.call(rbind, x)</code>.</p></li>
+replications are stacked in the returned dataframe and identified by the
+<code>rep</code> column. If desired, users can split it into a list of dataframes
+using <code>split(x, x$rep)</code>.</p></li>
 <li><p>Point: <code>bin_time_point()</code> randomly samples X (<code>reps</code>) amount of point age
 estimates from the age range of the observation. Sampling follows a
 user-input probability density function such
@@ -204,10 +204,9 @@ values are input from the age range of each observation. These values
 range between 0 and 1, and therefore function arguments should be scaled
 to be within these bounds. Its <code>reps</code> argument determines the
 number of times the sample process is repeated. All replications are
-stored as individual elements within the returned list with an appended
-<code>bin_assignment</code> and <code>point_estimates</code> column to the original input
-<code>data</code>. If desired, users can easily bind this list using
-<code>do.call(rbind, x)</code>.</p></li>
+stacked in the returned dataframe and identified by the <code>rep</code> column. If
+desired, users can split it into a list of dataframes using
+<code>split(x, x$rep)</code>.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="developer-s-">Developer(s)<a class="anchor" aria-label="anchor" href="#developer-s-"></a></h2>
