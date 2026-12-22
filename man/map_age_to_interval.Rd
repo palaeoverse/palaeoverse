@@ -24,9 +24,9 @@ following named columns: \code{"interval_name"}, \code{"max_ma"} and \code{"min_
 must not be negative.}
 }
 \value{
-The input \code{data} with two appended columns: \code{early_interval_mapped}
+The input \code{data} with two appended columns: \code{early_interval}
 (interval of \code{scale} containing the maximum age) and
-\code{late_interval_mapped} (interval of \code{scale} containing the minimum age).
+\code{late_interval} (interval of \code{scale} containing the minimum age).
 }
 \description{
 This function assigns observations to intervals of a geological timescale

@@ -25,9 +25,9 @@
 #' belongs to the younger interval, and a minimum age on a boundary belongs to
 #' the older interval.
 #'
-#' @return The input `data` with two appended columns: `early_interval_mapped`
+#' @return The input `data` with two appended columns: `early_interval`
 #' (interval of `scale` containing the maximum age) and
-#' `late_interval_mapped` (interval of `scale` containing the minimum age).
+#' `late_interval` (interval of `scale` containing the minimum age).
 #'
 #' @export
 #' @examples
@@ -156,8 +156,8 @@ map_age_to_interval <- function(
   late_idx[late_idx == 0 | min_vals >= scale$max_ma[pmax(late_idx, 1)]] <- NA
 
   # Store the corresponding interval names in the output data
-  data$early_interval_mapped <- scale$interval_name[early_idx]
-  data$late_interval_mapped <- scale$interval_name[late_idx]
+  data$early_interval <- scale$interval_name[early_idx]
+  data$late_interval <- scale$interval_name[late_idx]
 
   n_unmatched <- sum(
     (is.na(early_idx) & !is.na(max_vals)) | (is.na(late_idx) & !is.na(min_vals))

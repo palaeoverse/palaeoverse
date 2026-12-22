@@ -5,8 +5,8 @@ test_that("basic behavior works", {
     data.frame(
       max_ma = c(70, 80, 190),
       min_ma = c(68, 75, 40),
-      early_interval_mapped = c("Maastrichtian", "Campanian", "Pliensbachian"),
-      late_interval_mapped = c("Maastrichtian", "Campanian", "Bartonian")
+      early_interval = c("Maastrichtian", "Campanian", "Pliensbachian"),
+      late_interval = c("Maastrichtian", "Campanian", "Bartonian")
     )
   )
 })
@@ -23,8 +23,8 @@ test_that("ages on boundaries stay within the age range of the occurrence", {
     data.frame(
       max_ma = c(66, 0, 541),
       min_ma = c(66, 0, 541),
-      early_interval_mapped = c("Danian", "Meghalayan", "Fortunian"),
-      late_interval_mapped = c("Maastrichtian", "Meghalayan", NA)
+      early_interval = c("Danian", "Meghalayan", "Fortunian"),
+      late_interval = c("Maastrichtian", "Meghalayan", NA)
     )
   )
 })
@@ -41,8 +41,8 @@ test_that("works with custom column names and custom scales", {
     data.frame(
       a = c(5, 25),
       b = c(1, 15),
-      early_interval_mapped = c("A", "B"),
-      late_interval_mapped = c("A", "C")
+      early_interval = c("A", "B"),
+      late_interval = c("A", "C")
     )
   )
 })
@@ -58,8 +58,8 @@ test_that("ages outside of scale give NA and a warning", {
     data.frame(
       max_ma = c(600, NA, 70),
       min_ma = c(0, 1, 68),
-      early_interval_mapped = c(NA, NA, "Maastrichtian"),
-      late_interval_mapped = c("Meghalayan", "Calabrian", "Maastrichtian")
+      early_interval = c(NA, NA, "Maastrichtian"),
+      late_interval = c("Meghalayan", "Calabrian", "Maastrichtian")
     )
   )
 })
@@ -74,8 +74,8 @@ test_that("missing ages give NA without warning", {
     data.frame(
       max_ma = c(NA, NA, 70),
       min_ma = c(NA, 68, NA),
-      early_interval_mapped = c(NA, NA, "Maastrichtian"),
-      late_interval_mapped = c(NA, "Maastrichtian", NA)
+      early_interval = c(NA, NA, "Maastrichtian"),
+      late_interval = c(NA, "Maastrichtian", NA)
     )
   )
 })
