@@ -10,14 +10,14 @@
 #' the maximum age of the occurrences. Defaults to `"max_ma"`.
 #' @param min_ma `character`. Name of the column in `data` that contains
 #' the minimum age of the occurrences. Defaults to `"min_ma"`.
-#' @param scale `data.frame`. The timescale whose intervals are assigned,
+#' @param scale `data.frame`. The timescale to which ages are assigned,
 #' such as the output of [time_bins()]. It must contain at least the
 #' following named columns: `"interval_name"`, `"max_ma"` and `"min_ma"`
 #' (these columns must be `numeric`). Intervals must not overlap and ages
 #' must not be negative.
 #'
 #' @details
-#' Ages that fall outside of `scale` (or in a gap between its intervals) get
+#' Ages that fall outside of `scale` (or in a gap between its intervals) are assigned
 #' `NA` and a warning is raised.
 #'
 #' An age falling on the boundary between two intervals is assigned depending
