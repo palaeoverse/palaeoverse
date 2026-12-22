@@ -7,9 +7,9 @@
 #' the maximum and minimum age of each observation. Ages can be missing but
 #' not negative.
 #' @param max_ma `character`. Name of the column in `data` that contains
-#' the maximum age of the occurrences. Defaults to `"max_ma"`.
+#' the maximum age of the observations. Defaults to `"max_ma"`.
 #' @param min_ma `character`. Name of the column in `data` that contains
-#' the minimum age of the occurrences. Defaults to `"min_ma"`.
+#' the minimum age of the observations. Defaults to `"min_ma"`.
 #' @param scale `data.frame`. The timescale to which ages are assigned,
 #' such as the output of [time_bins()]. It must contain at least the
 #' following named columns: `"interval_name"`, `"max_ma"` and `"min_ma"`
@@ -119,7 +119,7 @@ map_age_to_interval <- function(
 
   # How to find which interval an age falls into?
   #
-  # Here, the min and max ages in our occurrence data can be processed separately because
+  # Here, the min and max ages in our data can be processed separately because
   # each value can fall in a different interval, or be NA, independently from the other. So the
   # examples below consider a given value `x`.
   #

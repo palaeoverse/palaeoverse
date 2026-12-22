@@ -12,10 +12,10 @@ the maximum and minimum age of each observation. Ages can be missing but
 not negative.}
 
 \item{max_ma}{\code{character}. Name of the column in \code{data} that contains
-the maximum age of the occurrences. Defaults to \code{"max_ma"}.}
+the maximum age of the observations. Defaults to \code{"max_ma"}.}
 
 \item{min_ma}{\code{character}. Name of the column in \code{data} that contains
-the minimum age of the occurrences. Defaults to \code{"min_ma"}.}
+the minimum age of the observations. Defaults to \code{"min_ma"}.}
 
 \item{scale}{\code{data.frame}. The timescale to which ages are assigned,
 such as the output of \code{\link[=time_bins]{time_bins()}}. It must contain at least the
