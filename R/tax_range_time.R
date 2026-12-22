@@ -103,9 +103,7 @@ tax_range_time <- function(
   check_na(data, name)
   check_empty_string(data, name)
   check_na(data, min_ma)
-  check_empty_string(data, min_ma)
   check_na(data, max_ma)
-  check_empty_string(data, max_ma)
 
   check_class(data, min_ma, "numeric")
   check_class(data, max_ma, "numeric")

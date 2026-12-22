@@ -57,8 +57,8 @@ check_na <- function(data, column) {
 
 #' Check whether a column contains empty strings
 #'
-#' This errors if there are empty strings (`""`). Only character and factor
-#' columns are checked: other columns cannot contain empty strings.
+#' This errors if there are empty strings (`""`) or strings with whitespaces
+#' only.
 #'
 #' @param data dataframe to check
 #' @param column A single column name to check.
