@@ -94,7 +94,7 @@ https://goatcounter.com/help/domains
     
 <p><strong>Authors:</strong> <a href="https://palaeoverse.org/about/about-us" class="external-link">The Palaeoverse
 Development Team</a></p>
-<p><strong>Last updated:</strong> 2026-12-22</p>
+<p><strong>Last updated:</strong> 2026-12-23</p>
 <div style="text-align: justify">
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
@@ -362,14 +362,14 @@ dataset. We can use the <code>palaeorotate</code> function to do
 this.</p>
 <!--
 The following four chunks are here to handle the absence or the presence of an RDS file
-containing the results of palaeorotate():
-- if the RDS is present, then we don't evaluate palaeorotate() and read the RDS instead
-- if the RDS is absent, then we evaluate palaeorotate() and save its output in the RDS
+containing the results of palaeorotate_point():
+- if the RDS is present, then we don't evaluate palaeorotate_point() and read the RDS instead
+- if the RDS is absent, then we evaluate palaeorotate_point() and save its output in the RDS
 -->
 <div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Palaeorotate occurrences</span></span>
-<span><span class="va">maj_tetrapods</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/palaeorotate.html">palaeorotate</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">maj_tetrapods</span>, age <span class="op">=</span> <span class="st">"bin_midpoint"</span>,</span>
-<span>                              method <span class="op">=</span> <span class="st">"point"</span>, model <span class="op">=</span> <span class="st">"PALEOMAP"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">maj_tetrapods</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/palaeorotate.html">palaeorotate_point</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">maj_tetrapods</span>, age <span class="op">=</span> <span class="st">"bin_midpoint"</span>,</span>
+<span>                                    model <span class="op">=</span> <span class="st">"PALEOMAP"</span><span class="op">)</span></span></code></pre></div>
 <p>Now let’s check that it’s worked…</p>
 <div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Check palaeocoordinates</span></span>

@@ -3,7 +3,7 @@
 **Authors:** [The Palaeoverse Development
 Team](https://palaeoverse.org/#about-us)
 
-**Last updated:** 2026-12-22
+**Last updated:** 2026-12-23
 
 ## Introduction
 
@@ -298,8 +298,8 @@ with their respective palaeocoordinates. Let’s give it a shot:
 ``` r
 
 # Palaeorotate occurrences
-reefs <- palaeorotate(data = reefs, age = "bin_midpoint",
-                      method = "point", model = "PALEOMAP")
+reefs <- palaeorotate_point(data = reefs, age = "bin_midpoint",
+                            model = "PALEOMAP")
 ```
 
 ``` r
@@ -378,8 +378,8 @@ al. 2021).
 # First, let's define the models...
 models <- c("GOLONKA", "PALEOMAP", "MERDITH2021")
 # And now palaeorotate!
-reefs <- palaeorotate(data = reefs, age = "bin_midpoint",
-                      method = "point", model = models)
+reefs <- palaeorotate_point(data = reefs, age = "bin_midpoint",
+                            model = models)
 ```
 
 ``` r

@@ -1,9 +1,12 @@
 # Palaeorotate fossil occurrences
 
-A function to estimate palaeocoordinates for fossil occurrence data
+These functions estimate palaeocoordinates for fossil occurrence data
 (i.e. reconstruct the geographic distribution of organisms' remains at
 time of deposition). Each occurrence is assigned palaeocoordinates based
 on its current geographic position and age estimate.
+
+**\[deprecated\]** `palaeorotate()` is deprecated, use
+`palaeorotate_point()` or `palaeorotate_grid()` instead.
 
 ## Usage
 
@@ -15,6 +18,26 @@ palaeorotate(
   age = "age",
   model = "MERDITH2021",
   method = "point",
+  uncertainty = TRUE,
+  round = 3
+)
+
+palaeorotate_grid(
+  data,
+  lng = "lng",
+  lat = "lat",
+  age = "age",
+  model = "MERDITH2021",
+  uncertainty = TRUE,
+  round = 3
+)
+
+palaeorotate_point(
+  data,
+  lng = "lng",
+  lat = "lat",
+  age = "age",
+  model = "MERDITH2021",
   uncertainty = TRUE,
   round = 3
 )
@@ -52,9 +75,8 @@ palaeorotate(
 - method:
 
   `character`. Method used to calculate palaeocoordinates for fossil
-  occurrences. Either "grid" to use reconstruction files, or "point"
-  (default) to use the GPlates API service. See details section for
-  specific details.
+  occurrences: "point" (default) or "grid". This calls the corresponding
+  `palaeorotate_*()` function.
 
 - uncertainty:
 
@@ -68,7 +90,7 @@ palaeorotate(
 
   `numeric`. Numeric value indicating the number of decimal places
   `lng`, `lat` and `age` should be rounded to. This functionality is
-  only relevant for the "point" `method`. Rounding can speed up
+  mostly relevant for `palaeorotate_point()`. Rounding can speed up
   palaeorotation by reducing the number of unique coordinate pairs.
   Defaults to a value of 3. If no rounding is desired, set this value to
   `NULL`.
@@ -76,44 +98,45 @@ palaeorotate(
 ## Value
 
 A `data.frame` containing the original input occurrence `data.frame` and
-the reconstructed coordinates (i.e. "p_lng", "p_lat"). The "grid"
-`method` also returns the age of rotation ("rot_age") and the reference
-coordinates rotated ("rot_lng" and "rot_lat"). If only one model is
-requested, a column containing the rotation model used ("rot_model") is
-also appended. Otherwise, the name of each model is appended to the name
-of each column containing palaeocoordinates (e.g. "p_lng_GOLONKA"). If
-`uncertainty` is set to `TRUE`, the palaeolatitudinal range
-("range_p_lat") and the maximum geographic distance ("max_dist") in km
-between palaeocoordinates will also be returned (the latter calculated
-via [`distGeo`](https://rdrr.io/pkg/geosphere/man/distGeo.html)).
+the reconstructed coordinates (i.e. "p_lng", "p_lat").
+`palaeorotate_grid()` also returns the age of rotation ("rot_age") and
+the reference coordinates rotated ("rot_lng" and "rot_lat"). If only one
+model is requested, a column containing the rotation model used
+("rot_model") is also appended. Otherwise, the name of each model is
+appended to the name of each column containing palaeocoordinates (e.g.
+"p_lng_GOLONKA"). If `uncertainty` is set to `TRUE`, the
+palaeolatitudinal range ("range_p_lat") and the maximum geographic
+distance ("max_dist") in km between palaeocoordinates will also be
+returned (the latter calculated via
+[`distGeo`](https://rdrr.io/pkg/geosphere/man/distGeo.html)).
 
 ## Details
 
-This function can estimate palaeocoordinates using two different
-approaches (`method`):
+Palaeocoordinates can be estimated using two different approaches
+(methods):
 
-- Reconstruction files: The "grid" `method` uses reconstruction files
+- Reconstruction files: `palaeorotate_grid()` uses reconstruction files
   from Jones & Domeier (2024) to spatiotemporally link present-day
   geographic coordinates and age estimates with a discrete global grid
   rotated at one million-year time steps throughout the Phanerozoic
   (540–0 Ma). Here, resolution 3 (~119 km spacing) of the reconstruction
   files is used. All files, and the process used to generate them, are
   available and documented in Jones & Domeier (2024). If fine-scale
-  spatial analyses are being conducted, use of the "point" `method` (see
-  GPlates API below) may be preferred (particularly if occurrences are
-  close to plate boundaries). When using the "grid" `method`,
+  spatial analyses are being conducted, use of `palaeorotate_point()`
+  (see GPlates API below) may be preferred (particularly if occurrences
+  are close to plate boundaries). When using `palaeorotate_grid()`,
   coordinates within the same grid cell will be assigned equivalent
   palaeocoordinates due to spatial aggregation. However, this approach
   enables efficient estimation of the past distribution of fossil
   occurrences. Note: each reconstruction file is ~45 MB in size.
 
-- GPlates API: The "point" `method` uses the [GPlates Web
+- GPlates API: `palaeorotate_point()` uses the [GPlates Web
   Service](https://gwsdoc.gplates.org) to reconstruct palaeocoordinates
-  for point data. The use of this `method` is slower than the "grid"
-  `method` if many unique time intervals exist in your dataset. However,
-  it provides palaeocoordinates with higher precision.
+  for point data. It is slower than `palaeorotate_grid()` if many unique
+  time intervals exist in your dataset. However, it provides
+  palaeocoordinates with higher precision.
 
-Available models and timespan for each `method`:
+Available models and timespan for each method:
 
 - "MERDITH2021" (Merdith et al., 2021)
 
@@ -196,18 +219,17 @@ data <- data.frame(lng = c(2, -103, -66),
                 age = c(88, 125, 200))
 
 #Calculate palaeocoordinates using reconstruction files
-ex1 <- palaeorotate(data = data, method = "grid")
+ex1 <- palaeorotate_grid(data = data)
 
 #Calculate palaeocoordinates using the GPlates API
-ex2 <- palaeorotate(data = data, method = "point")
+ex2 <- palaeorotate_point(data = data)
 
 #Calculate uncertainity in palaeocoordinates from models
-ex3 <- palaeorotate(data = data,
-                    method = "grid",
-                    model = c("MERDITH2021",
-                              "GOLONKA",
-                              "PALEOMAP"),
-                    uncertainty = TRUE)
+ex3 <- palaeorotate_grid(data = data,
+                         model = c("MERDITH2021",
+                                   "GOLONKA",
+                                   "PALEOMAP"),
+                         uncertainty = TRUE)
 
 #Now with some real fossil occurrence data!
 
@@ -218,13 +240,13 @@ data(tetrapods)
 tetrapods$age <- (tetrapods$max_ma + tetrapods$min_ma)/2
 
 #Rotate the data
-ex3 <- palaeorotate(data = tetrapods)
+ex3 <- palaeorotate_point(data = tetrapods)
 
 #Calculate uncertainity in palaeocoordinates from models
-ex4 <- palaeorotate(data = tetrapods,
-                    model = c("MERDITH2021",
-                              "GOLONKA",
-                              "PALEOMAP"),
-                    uncertainty = TRUE)
+ex4 <- palaeorotate_point(data = tetrapods,
+                          model = c("MERDITH2021",
+                                    "GOLONKA",
+                                    "PALEOMAP"),
+                          uncertainty = TRUE)
 } # }
 ```

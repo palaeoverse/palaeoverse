@@ -105,7 +105,9 @@ downstream analyses.
   : Filter occurrences to unique taxa
 
 - [`palaeorotate()`](https://palaeoverse.palaeoverse.org/dev/reference/palaeorotate.md)
-  : Palaeorotate fossil occurrences
+  [`palaeorotate_grid()`](https://palaeoverse.palaeoverse.org/dev/reference/palaeorotate.md)
+  [`palaeorotate_point()`](https://palaeoverse.palaeoverse.org/dev/reference/palaeorotate.md)
+  **\[deprecated\]** : Palaeorotate fossil occurrences
 
 - [`look_up()`](https://palaeoverse.palaeoverse.org/dev/reference/look_up.md)
   : Look up geological intervals and assign geological stages

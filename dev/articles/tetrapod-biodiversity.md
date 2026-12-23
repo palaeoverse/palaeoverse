@@ -3,7 +3,7 @@
 **Authors:** [The Palaeoverse Development
 Team](https://palaeoverse.org/about/about-us)
 
-**Last updated:** 2026-12-22
+**Last updated:** 2026-12-23
 
 ## Introduction
 
@@ -329,8 +329,8 @@ dataset. We can use the `palaeorotate` function to do this.
 ``` r
 
 # Palaeorotate occurrences
-maj_tetrapods <- palaeorotate(data = maj_tetrapods, age = "bin_midpoint",
-                              method = "point", model = "PALEOMAP")
+maj_tetrapods <- palaeorotate_point(data = maj_tetrapods, age = "bin_midpoint",
+                                    model = "PALEOMAP")
 ```
 
 Now let’s check that it’s worked…
