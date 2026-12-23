@@ -457,3 +457,28 @@ test_that("good error message if GPlates or Zenodo are not available", {
     error = TRUE
   )
 })
+
+test_that("palaeorotate_point() works with one-row data", {
+  skip_if_offline(host = "gws.gplates.org")
+  skip_if_not_installed("vcr")
+  skip_if_not_installed("tibble")
+
+  # Same first row as in the test for arg 'model', so that we can reuse its cassette.
+  data <- data.frame(lng = 2, lat = 46, age = 88)
+  models <- c("PALEOMAP", "GOLONKA")
+
+  vcr::use_cassette("palaeorotate-multi", {
+    one_model <- palaeorotate_point(data, model = "PALEOMAP")
+  })
+  vcr::use_cassette("palaeorotate-multi", {
+    two_models <- palaeorotate_point(data, model = models)
+  })
+  vcr::use_cassette("palaeorotate-multi", {
+    two_models_tbl <- palaeorotate_point(
+      tibble::as_tibble(data),
+      model = models
+    )
+  })
+
+  expect_equal(two_models_tbl, two_models)
+})

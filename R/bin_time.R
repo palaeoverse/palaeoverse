@@ -250,8 +250,8 @@ bin_time_majority <- function(
     percentage <- vector()
     for (j in seq_len(nrow(tmpbin))) {
       percentage[j] <- (length(which(
-        occ_seq >= tmpbin[j, min_ma] &
-          occ_seq <= tmpbin[j, max_ma]
+        occ_seq >= tmpbin[[min_ma]][j] &
+          occ_seq <= tmpbin[[max_ma]][j]
       )) /
         10000) *
         100
@@ -298,7 +298,7 @@ bin_time_all <- function(data, min_ma = "min_ma", max_ma = "max_ma", bins) {
   # If rownames are indices, stacking dataframes will add suffixes,
   # e.g. "1", "1.1", "1.2", etc.
   # We reset rownames instead.
-  rownames(data) <- seq_len(nrow(data))
+  rownames(data) <- NULL
   data
 }
 
