@@ -207,7 +207,7 @@ tax_range_space_con <- function(
     spat_df <- unique(spat_df)
   }
 
-  spat_df
+  return(spat_df)
 }
 
 #' @rdname tax_range_space
@@ -247,7 +247,7 @@ tax_range_space_lat <- function(
     digits = 3
   )
 
-  lat_df
+  return(lat_df)
 }
 
 #' @rdname tax_range_space
@@ -308,7 +308,7 @@ tax_range_space_gcd <- function(
     gcd_df <- unique(gcd_df)
   }
 
-  gcd_df
+  return(gcd_df)
 }
 
 #' @rdname tax_range_space
@@ -363,7 +363,7 @@ tax_range_space_occ <- function(
     digits = 3
   )
 
-  oc_df
+  return(oc_df)
 }
 
 check_tax_range_space_args <- function(
