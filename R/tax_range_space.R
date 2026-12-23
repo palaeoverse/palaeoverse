@@ -214,7 +214,7 @@ tax_range_space_con <- function(
     spat_df <- unique(spat_df)
   }
 
-  spat_df
+  return(spat_df)
 }
 
 #' @rdname tax_range_space
@@ -234,12 +234,14 @@ tax_range_space_lat <- function(
   max_lat <- unname(vapply(lat_by_taxon, max, numeric(1)))
   min_lat <- unname(vapply(lat_by_taxon, min, numeric(1)))
 
-  data.frame(
-    taxon = unique_taxa,
-    taxon_id = seq(1, length(unique_taxa), 1),
-    max_lat = round(max_lat, digits = 3),
-    min_lat = round(min_lat, digits = 3),
-    range_lat = round(max_lat - min_lat, digits = 3)
+  return(
+    data.frame(
+      taxon = unique_taxa,
+      taxon_id = seq(1, length(unique_taxa), 1),
+      max_lat = round(max_lat, digits = 3),
+      min_lat = round(min_lat, digits = 3),
+      range_lat = round(max_lat - min_lat, digits = 3)
+    )
   )
 }
 
@@ -298,7 +300,7 @@ tax_range_space_gcd <- function(
     gcd_df <- unique(gcd_df)
   }
 
-  gcd_df
+  return(gcd_df)
 }
 
 #' @rdname tax_range_space
@@ -337,12 +339,14 @@ tax_range_space_occ <- function(
   )
   n_cells <- unname(n_cells)
 
-  data.frame(
-    taxon = unique_taxa,
-    taxon_id = seq(1, length(unique_taxa), 1),
-    n_cells = n_cells,
-    proportional_occ = round(n_cells / length(unique(cells)), digits = 3),
-    spacing = grid[["avg_cendist_km"]]
+  return(
+    data.frame(
+      taxon = unique_taxa,
+      taxon_id = seq(1, length(unique_taxa), 1),
+      n_cells = n_cells,
+      proportional_occ = round(n_cells / length(unique(cells)), digits = 3),
+      spacing = grid[["avg_cendist_km"]]
+    )
   )
 }
 
