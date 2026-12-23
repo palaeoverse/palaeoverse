@@ -1,3 +1,15 @@
+# set up data to test plotting
+periods <- subset(GTS2020, rank == "period")
+epochs <- subset(GTS2020, rank == "epoch")
+
+reef_df <- palaeoverse::look_up(
+  data = reefs,
+  early_interval = "interval",
+  late_interval = "interval",
+  int_key = interval_key
+)
+
+
 test_that("axis_geo() works", {
   expect_doppelganger("axis_geo()", function() {
     plot(

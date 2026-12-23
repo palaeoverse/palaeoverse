@@ -66,10 +66,8 @@ or GTS2020. A column \code{interval_mid_ma} is appended to provide the midpoint
 ages of the intervals.
 }
 \description{
-A function that uses interval names to assign either
-\href{https://stratigraphy.org/ICSchart/ChronostratChart2022-02.pdf}{international geological stages}
-and numeric ages from the International Commission on Stratigraphy (ICS), or
-user-defined intervals, to fossil occurrences.
+\strong{This function is defunct. Use \code{\link[=map_age_to_interval]{map_age_to_interval()}} or \code{\link[=map_interval_to_age]{map_interval_to_age()}}
+instead.}
 }
 \details{
 If \code{int_key} is set to \code{FALSE} (default), this function can be used to
@@ -100,46 +98,3 @@ Kilian Eichenseer & William Gearty
 Lewis A. Jones & Christopher D. Dean
 }
 
-\examples{
-## Just use GTS2020 (default):
-# create exemplary dataframe
-data <- data.frame(name = c("A", "B", "C"),
-early_interval = c("Maastrichtian", "Campanian", "Sinemurian"),
-late_interval = c("Maastrichtian", "Campanian", "Bartonian"))
-# assign stages and numerical ages
-data <- look_up(data)
-
-## Use exemplary int_key
-# Get internal reef data
-data <- reefs
- # assign stages and numerical ages
-data <- look_up(data,
-                early_interval = "interval",
-                late_interval = "interval",
-                int_key = interval_key)
-
-## Use exemplary int_key and return unassigned
-# Get internal tetrapod data
-data <- tetrapods
-# assign stages and numerical ages
-data <- look_up(data, int_key = palaeoverse::interval_key)
-# return unassigned intervals
-unassigned <- look_up(data, int_key = palaeoverse::interval_key,
-                      return_unassigned = TRUE)
-
-## Use own key and GTS2012:
-# create example data
-data <- data.frame(
-  stage = c("any Permian", "first Permian stage",
-            "any Permian", "Roadian"))
-# create example key
-interval_key <- data.frame(
-  interval_name = c("any Permian", "first Permian stage"),
-  early_stage = c("Asselian", "Asselian"),
-  late_stage = c("Changhsingian", "Asselian"))
-# assign stages and numerical ages:
-data <- look_up(data,
-                 early_interval = "stage", late_interval = "stage",
-                 int_key = interval_key, assign_with_GTS = "GTS2012")
-
-}
