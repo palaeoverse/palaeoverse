@@ -20,6 +20,14 @@
       group_apply(data = data.frame(), group = "cc", fun = nrow)
     Condition
       Error in `group_apply()`:
+      ! `data` must have at least one row.
+
+---
+
+    Code
+      group_apply(data = data.frame(x = 1), group = "cc", fun = nrow)
+    Condition
+      Error in `group_apply()`:
       ! Column "cc" not found in `data`.
 
 # group_apply errors with unnamed args

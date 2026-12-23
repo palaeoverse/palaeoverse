@@ -24,6 +24,14 @@
       tax_unique(data.frame())
     Condition
       Error in `tax_unique()`:
+      ! `data` must have at least one row.
+
+---
+
+    Code
+      tax_unique(data.frame(x = 1))
+    Condition
+      Error in `tax_unique()`:
       ! At least one higher taxonomic level must be supplied (e.g. `family = "family"`).
 
 ---

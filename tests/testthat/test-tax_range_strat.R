@@ -24,6 +24,7 @@ test_that("basic behavior works", {
 
   # input checks
   expect_snapshot(tax_range_strat(data.frame()), error = TRUE)
+  expect_snapshot(tax_range_strat(data.frame(x = 1)), error = TRUE)
   expect_snapshot(tax_range_strat(NULL), error = TRUE)
   expect_snapshot(tax_range_strat(NA), error = TRUE)
   expect_snapshot(tax_range_strat("a"), error = TRUE)

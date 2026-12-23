@@ -4,6 +4,14 @@
       tax_range_strat(data.frame())
     Condition
       Error in `tax_range_strat()`:
+      ! `data` must have at least one row.
+
+---
+
+    Code
+      tax_range_strat(data.frame(x = 1))
+    Condition
+      Error in `tax_range_strat()`:
       ! Column "genus" not found in `data`.
 
 ---
