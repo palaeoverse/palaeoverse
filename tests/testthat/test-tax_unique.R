@@ -525,11 +525,7 @@ test_that("tax_unique() informs about overwritten columns", {
     )
   }
 
-  expect_message(
-    out <- run(append = TRUE),
-    'Overwriting column "unique_name".',
-    fixed = TRUE
-  )
+  expect_snapshot(out <- run(append = TRUE))
   expect_equal(out$unique_name, c("Tyrannosaurus sp.", "Spinosaurus sp."))
   expect_no_message(run(append = FALSE))
 })

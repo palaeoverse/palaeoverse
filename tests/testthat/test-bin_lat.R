@@ -113,11 +113,7 @@ test_that("bin_lat() informs about overwritten columns", {
   bins <- lat_bins_degrees(size = 10)
   data <- data.frame(lat = c(5, 15), lat_bin = "a", lat_mid = "b")
 
-  expect_message(
-    out <- bin_lat(data = data, bins = bins),
-    'Overwriting columns "lat_bin" and "lat_mid".',
-    fixed = TRUE
-  )
+  expect_snapshot(out <- bin_lat(data = data, bins = bins))
   expect_equal(out$lat_mid, c(5, 15))
   expect_no_message(bin_lat(data = data["lat"], bins = bins))
 })

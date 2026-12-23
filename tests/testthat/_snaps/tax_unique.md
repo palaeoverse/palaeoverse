@@ -263,3 +263,10 @@
       Error in `tax_unique()`:
       ! Column "species" must not contain punctuation.
 
+# tax_unique() informs about overwritten columns
+
+    Code
+      out <- run(append = TRUE)
+    Message
+      Overwriting column "unique_name".
+

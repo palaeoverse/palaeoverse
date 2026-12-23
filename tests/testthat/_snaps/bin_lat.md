@@ -125,3 +125,10 @@
       Error in `bin_lat()`:
       ! Column "lat" not found in `data`.
 
+# bin_lat() informs about overwritten columns
+
+    Code
+      out <- bin_lat(data = data, bins = bins)
+    Message
+      Overwriting columns "lat_bin" and "lat_mid".
+

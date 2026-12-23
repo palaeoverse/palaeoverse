@@ -499,11 +499,7 @@ test_that("look_up() informs about overwritten columns", {
     interval_mid_ma = 1
   )
 
-  expect_message(
-    out <- look_up(data),
-    'Overwriting columns "early_stage" and "interval_mid_ma".',
-    fixed = TRUE
-  )
+  expect_snapshot(out <- look_up(data))
   expect_equal(out$early_stage, "Induan")
   expect_no_message(look_up(data[c("early_interval", "late_interval")]))
 
@@ -513,27 +509,19 @@ test_that("look_up() informs about overwritten columns", {
     early_stage = c("Induan", "Olenekian"),
     late_stage = c("Induan", "Olenekian")
   )
-  expect_message(
-    out <- look_up(data, int_key = int_key, assign_with_GTS = FALSE),
-    'Overwriting column "early_stage".',
-    fixed = TRUE
+  expect_snapshot(
+    out <- look_up(data, int_key = int_key, assign_with_GTS = FALSE)
   )
   expect_equal(out$interval_mid_ma, 1)
 
   # The midpoint is recomputed if the input data already has both ages
   data$interval_max_ma <- 10
   data$interval_min_ma <- 0
-  expect_message(
-    out <- look_up(data, int_key = int_key, assign_with_GTS = FALSE),
-    'Overwriting columns "early_stage" and "interval_mid_ma".',
-    fixed = TRUE
+  expect_snapshot(
+    out <- look_up(data, int_key = int_key, assign_with_GTS = FALSE)
   )
   expect_equal(out$interval_mid_ma, 5)
 
   # Data isn't returned so nothing is overwritten
-  expect_message(
-    look_up(data, return_unassigned = TRUE),
-    "All intervals have been assigned"
-  ) |>
-    expect_no_message(message = "Overwriting")
+  expect_snapshot(look_up(data, return_unassigned = TRUE))
 })

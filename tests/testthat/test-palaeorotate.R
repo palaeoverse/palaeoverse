@@ -470,23 +470,18 @@ test_that("palaeorotate_*() functions inform about overwritten columns", {
     rot_age = 1,
     match = 1
   )
-  messages <- function(expr) {
-    trimws(capture_messages(
-      try(suppressWarnings(expr), silent = TRUE)
-    ))
-  }
 
-  point_msg <- 'Overwriting columns "p_lng" and "match".'
-  grid_msg <- 'Overwriting columns "p_lng" and "rot_age".'
-  expect_identical(messages(palaeorotate_point(data)), point_msg)
-  expect_identical(messages(palaeorotate_grid(data)), grid_msg)
+  expect_snapshot(palaeorotate_point(data), error = TRUE)
+  expect_snapshot(palaeorotate_grid(data), error = TRUE)
+  expect_snapshot(
+    palaeorotate_point(data, model = c("PALEOMAP", "GOLONKA")),
+    error = TRUE
+  )
 
   # The message is shown only once with the deprecated function
-  expect_identical(messages(palaeorotate(data)), point_msg)
-  expect_identical(messages(palaeorotate(data, method = "grid")), grid_msg)
-
-  expect_identical(
-    messages(palaeorotate_point(data, model = c("PALEOMAP", "GOLONKA"))),
-    'Overwriting columns "p_lat_GOLONKA" and "match".'
+  expect_snapshot(suppressWarnings(palaeorotate(data)), error = TRUE)
+  expect_snapshot(
+    suppressWarnings(palaeorotate(data, method = "grid")),
+    error = TRUE
   )
 })

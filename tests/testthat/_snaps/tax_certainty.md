@@ -122,3 +122,10 @@
       Error in `tax_certainty()`:
       ! `append` must be `TRUE` or `FALSE`, not `NA`.
 
+# tax_certainty() informs about overwritten columns
+
+    Code
+      out <- tax_certainty(data, name = "name")
+    Message
+      Overwriting column "certainty".
+
