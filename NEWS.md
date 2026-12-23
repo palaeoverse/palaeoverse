@@ -32,6 +32,8 @@ guidance to update existing code.
   functions, so that it is no longer necessary to explicitly pass them. For example, 
   after `as_palaeoverse(my_data, lat = "latitude")`, it is no longer necessary to specify
   `lat` in `bin_lat(my_data)` (#295).
+
+* New `map_age_to_interval()` to replace parts of the `look_up()` functionality (#404).
   
 ## Bug fixes
 

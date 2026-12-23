@@ -76,7 +76,7 @@
       bin_time_mid(data = data, bins = bins)
     Condition
       Error in `bin_time_mid()`:
-      ! Maximum age must be larger than or equal to minimum age.
+      ! Maximum age must be greater than or equal to minimum age.
       i Row(s) of `data` where "max_ma" is smaller than "min_ma": 2, 3.
 
 ---
@@ -85,7 +85,7 @@
       bin_time_mid(data = data, bins = bins)
     Condition
       Error in `bin_time_mid()`:
-      ! Maximum age must be larger than or equal to minimum age.
+      ! Maximum age must be greater than or equal to minimum age.
       i Row(s) of `bins` where "max_ma" is smaller than "min_ma": 2, 3.
 
 # wrong input for reps
