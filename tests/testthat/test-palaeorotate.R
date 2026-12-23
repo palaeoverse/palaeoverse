@@ -10,15 +10,15 @@ test_that("arg 'data' works", {
 
   # A valid data returns the same number of rows
   vcr::use_cassette("palaeorotate-paleomap", {
-    paleomap <- palaeorotate(data = data, model = "PALEOMAP")
+    paleomap <- palaeorotate_point(data = data, model = "PALEOMAP")
   })
   expect_equal(nrow(paleomap), 3)
 
   # input checks
-  expect_snapshot(palaeorotate(data = 10), error = TRUE)
-  expect_snapshot(palaeorotate(data = NA), error = TRUE)
+  expect_snapshot(palaeorotate_point(data = 10), error = TRUE)
+  expect_snapshot(palaeorotate_point(data = NA), error = TRUE)
   expect_snapshot(
-    palaeorotate(data = data.frame(lng = 10, lat = 5)),
+    palaeorotate_point(data = data.frame(lng = 10, lat = 5)),
     error = TRUE
   )
 })
@@ -34,21 +34,21 @@ test_that("piping and not piping the first argument give the same result", {
   )
 
   vcr::use_cassette("palaeorotate-paleomap", {
-    piped <- data |> palaeorotate(model = "PALEOMAP")
+    piped <- data |> palaeorotate_point(model = "PALEOMAP")
   })
   vcr::use_cassette("palaeorotate-paleomap", {
-    not_piped <- palaeorotate(data, model = "PALEOMAP")
+    not_piped <- palaeorotate_point(data, model = "PALEOMAP")
   })
 
   expect_equal(piped, not_piped)
 })
 
-test_that("palaeorotate errors with unnamed args", {
+test_that("palaeorotate_point() errors with unnamed args", {
   data <- data.frame(lng = c(2, -103), lat = c(46, 35), age = c(88, 125))
-  expect_snapshot(palaeorotate(data, "lng"), error = TRUE)
-  expect_snapshot(palaeorotate(data = data, "lng"), error = TRUE)
-  expect_snapshot(palaeorotate(data, "lng", "lat"), error = TRUE)
-  expect_snapshot(palaeorotate(data, "lng", lat = "lat"), error = TRUE)
+  expect_snapshot(palaeorotate_point(data, "lng"), error = TRUE)
+  expect_snapshot(palaeorotate_point(data = data, "lng"), error = TRUE)
+  expect_snapshot(palaeorotate_point(data, "lng", "lat"), error = TRUE)
+  expect_snapshot(palaeorotate_point(data, "lng", lat = "lat"), error = TRUE)
 })
 
 test_that("Large data inputs are chunked before being sent to the API", {
@@ -63,7 +63,7 @@ test_that("Large data inputs are chunked before being sent to the API", {
   )
   expect_warning(
     vcr::use_cassette("palaeorotate-paleomap-chunksize", {
-      paleomap <- palaeorotate(data = big_data, model = "PALEOMAP")
+      paleomap <- palaeorotate_point(data = big_data, model = "PALEOMAP")
     }),
     regexp = "Palaeocoordinates"
   )
@@ -72,45 +72,45 @@ test_that("Large data inputs are chunked before being sent to the API", {
 
 test_that("input checks for longitude", {
   expect_snapshot(
-    palaeorotate(data = data.frame(lng = 210, lat = 40, age = 25)),
+    palaeorotate_point(data = data.frame(lng = 210, lat = 40, age = 25)),
     error = TRUE
   )
   expect_snapshot(
-    palaeorotate(data = data.frame(lng = NA, lat = 40, age = 25)),
+    palaeorotate_point(data = data.frame(lng = NA, lat = 40, age = 25)),
     error = TRUE
   )
   expect_snapshot(
-    palaeorotate(data = data.frame(lng = "a", lat = 40, age = 25)),
+    palaeorotate_point(data = data.frame(lng = "a", lat = 40, age = 25)),
     error = TRUE
   )
 })
 
 test_that("input checks for latitude", {
   expect_snapshot(
-    palaeorotate(data = data.frame(lng = 160, lat = 200, age = 25)),
+    palaeorotate_point(data = data.frame(lng = 160, lat = 200, age = 25)),
     error = TRUE
   )
   expect_snapshot(
-    palaeorotate(data = data.frame(lng = 40, lat = NA, age = 25)),
+    palaeorotate_point(data = data.frame(lng = 40, lat = NA, age = 25)),
     error = TRUE
   )
   expect_snapshot(
-    palaeorotate(data = data.frame(lng = 40, lat = "a", age = 25)),
+    palaeorotate_point(data = data.frame(lng = 40, lat = "a", age = 25)),
     error = TRUE
   )
 })
 
 test_that("input checks values for age", {
   expect_snapshot(
-    palaeorotate(data = data.frame(lng = 160, lat = 40, age = -1)),
+    palaeorotate_point(data = data.frame(lng = 160, lat = 40, age = -1)),
     error = TRUE
   )
   expect_snapshot(
-    palaeorotate(data = data.frame(lng = 160, lat = 40, age = NA)),
+    palaeorotate_point(data = data.frame(lng = 160, lat = 40, age = NA)),
     error = TRUE
   )
   expect_snapshot(
-    palaeorotate(data = data.frame(lng = 160, lat = 40, age = "a")),
+    palaeorotate_point(data = data.frame(lng = 160, lat = 40, age = "a")),
     error = TRUE
   )
 })
@@ -126,7 +126,7 @@ test_that("arg 'lng' works", {
   )
 
   vcr::use_cassette("palaeorotate-custom-lng", {
-    out <- palaeorotate(data = data, lng = "longitude")
+    out <- palaeorotate_point(data = data, lng = "longitude")
   })
   expect_equal(nrow(out), 3)
 })
@@ -142,7 +142,7 @@ test_that("arg 'lat' works", {
   )
 
   vcr::use_cassette("palaeorotate-custom-lat", {
-    out <- palaeorotate(data = data, lat = "latitude")
+    out <- palaeorotate_point(data = data, lat = "latitude")
   })
   expect_equal(nrow(out), 3)
 })
@@ -158,7 +158,7 @@ test_that("arg 'age' works", {
   )
 
   vcr::use_cassette("palaeorotate-custom-age", {
-    out <- palaeorotate(data = data, age = "custom_age")
+    out <- palaeorotate_point(data = data, age = "custom_age")
   })
   expect_equal(nrow(out), 3)
 })
@@ -178,7 +178,7 @@ test_that("arg 'model' works", {
   # --- point method ---
   # Multiple models return one set of palaeocoordinates per model
   vcr::use_cassette("palaeorotate-multi", {
-    multi <- palaeorotate(data = data, model = c("PALEOMAP", "GOLONKA"))
+    multi <- palaeorotate_point(data = data, model = c("PALEOMAP", "GOLONKA"))
   })
   # fmt: skip
   expect_named(
@@ -200,7 +200,7 @@ test_that("arg 'model' works", {
   )
   expect_warning(
     vcr::use_cassette("palaeorotate-temporal", {
-      paleomap <- palaeorotate(data = outside, model = "GOLONKA")$p_lng
+      paleomap <- palaeorotate_point(data = outside, model = "GOLONKA")$p_lng
     }),
     regexp = "Palaeocoordinates"
   )
@@ -214,9 +214,8 @@ test_that("arg 'model' works", {
   )
   expect_warning(
     vcr::use_cassette("palaeorotate-multi-point", {
-      palaeorotate(
+      palaeorotate_point(
         data = data_old,
-        method = "point",
         model = c("GOLONKA", "PALEOMAP")
       )
     }),
@@ -227,9 +226,8 @@ test_that("arg 'model' works", {
   # Multiple models return one set of palaeocoordinates per model.
   # This live call also caches the reconstruction files used by the
   # cassette-backed test below.
-  grid_multi <- palaeorotate(
+  grid_multi <- palaeorotate_grid(
     data = data,
-    method = "grid",
     model = c("PALEOMAP", "GOLONKA")
   )
   # fmt: skip
@@ -249,10 +247,9 @@ test_that("arg 'model' works", {
   )
   expect_warning(
     vcr::use_cassette("palaeorotate-grid-temporal", {
-      grid_temporal <- palaeorotate(
+      grid_temporal <- palaeorotate_grid(
         data = data_grid,
-        model = "GOLONKA",
-        method = "grid"
+        model = "GOLONKA"
       )
     }),
     regexp = "Palaeocoordinates"
@@ -261,27 +258,27 @@ test_that("arg 'model' works", {
 
   # input checks
   expect_snapshot(
-    palaeorotate(data = data, method = "point", model = NA),
+    palaeorotate_point(data = data, model = NA),
     error = TRUE
   )
   expect_snapshot(
-    palaeorotate(data = data, method = "point", model = character(0)),
+    palaeorotate_point(data = data, model = character(0)),
     error = TRUE
   )
 
   # Previously available models have been removed
   expect_snapshot(
-    palaeorotate(data = data, method = "point", model = "MULLER2022"),
+    palaeorotate_point(data = data, model = "MULLER2022"),
     error = TRUE
   )
   # Unknown models are rejected
   expect_snapshot(
-    palaeorotate(data = data, method = "point", model = "GPlates"),
+    palaeorotate_point(data = data, model = "GPlates"),
     error = TRUE
   )
 })
 
-test_that("arg 'method' works", {
+test_that("palaeorotate() is deprecated but still works", {
   skip_if_offline(host = "gws.gplates.org")
   skip_if_offline(host = "zenodo.org")
   skip_on_cran()
@@ -293,27 +290,53 @@ test_that("arg 'method' works", {
     age = c(88, 125, 300)
   )
 
-  # The "point" method returns the same number of rows
+  # "point" method (the default)
   vcr::use_cassette("palaeorotate-paleomap", {
-    point <- palaeorotate(data = data, model = "PALEOMAP", method = "point")
+    lifecycle::expect_deprecated(
+      old <- palaeorotate(data = data, model = "PALEOMAP")
+    )
   })
-  expect_equal(nrow(point), 3)
+  vcr::use_cassette("palaeorotate-paleomap", {
+    new <- palaeorotate_point(data = data, model = "PALEOMAP")
+  })
+  expect_equal(old, new)
 
-  # The "grid" method returns the same number of rows
-  expect_equal(
-    nrow(palaeorotate(data = data, model = "PALEOMAP", method = "grid")),
-    3
+  # "grid" method
+  lifecycle::expect_deprecated(
+    old <- palaeorotate(data = data, model = "PALEOMAP", method = "grid")
+  )
+  new <- palaeorotate_grid(data = data, model = "PALEOMAP")
+  expect_equal(old, new)
+})
+
+test_that("palaeorotate() checks its inputs", {
+  data <- data.frame(
+    lng = c(2, -103, -66),
+    lat = c(46, 35, -7),
+    age = c(88, 125, 300)
   )
 
-  # input checks
-  expect_snapshot(palaeorotate(data = data, method = "foo"), error = TRUE)
-  expect_snapshot(palaeorotate(data = data, method = NA), error = TRUE)
   expect_snapshot(
-    palaeorotate(data = data, method = character(0)),
+    suppressWarnings(palaeorotate(data = data, method = "foo")),
     error = TRUE
   )
   expect_snapshot(
-    palaeorotate(data = data, method = c("point", "grid")),
+    suppressWarnings(palaeorotate(data = data, method = NA)),
+    error = TRUE
+  )
+  expect_snapshot(
+    suppressWarnings(palaeorotate(data = data, method = character(0))),
+    error = TRUE
+  )
+  expect_snapshot(
+    suppressWarnings(palaeorotate(data = data, method = c("point", "grid"))),
+    error = TRUE
+  )
+
+  # Input errors are reported from `palaeorotate()`, not the method it
+  # dispatches to
+  expect_snapshot(
+    palaeorotate(data = data.frame(lng = 210, lat = 40, age = 25)),
     error = TRUE
   )
 })
@@ -336,7 +359,7 @@ test_that("arg 'uncertainty' works", {
   )
   expect_warning(
     vcr::use_cassette("palaeorotate-multi-outside-range", {
-      paleomap <- palaeorotate(
+      paleomap <- palaeorotate_point(
         data = outside,
         model = c("PALEOMAP", "GOLONKA"),
         uncertainty = TRUE
@@ -353,17 +376,15 @@ test_that("arg 'uncertainty' works", {
     age = rep(700, 3)
   )
   # Ensure reconstruction files are cached before the cassette-backed call
-  # invisible(palaeorotate(
+  # invisible(palaeorotate_grid(
   #   data = data.frame(lng = c(2, -103), lat = c(46, 35), age = c(88, 125)),
-  #   model = c("PALEOMAP", "GOLONKA"),
-  #   method = "grid"
+  #   model = c("PALEOMAP", "GOLONKA")
   # ))
   expect_warning(
     vcr::use_cassette("palaeorotate-grid-temporal-outside-range", {
-      grid_temporal <- palaeorotate(
+      grid_temporal <- palaeorotate_grid(
         data = data_grid,
         model = c("PALEOMAP", "GOLONKA"),
-        method = "grid",
         uncertainty = TRUE
       )
     }),
@@ -374,14 +395,14 @@ test_that("arg 'uncertainty' works", {
   # input checks
   dat <- data.frame(lng = 110, lat = 40, age = 25)
   expect_snapshot(
-    palaeorotate(data = dat, uncertainty = "GOONTHEN"),
+    palaeorotate_point(data = dat, uncertainty = "GOONTHEN"),
     error = TRUE
   )
   expect_snapshot(
-    palaeorotate(data = dat, uncertainty = character(0)),
+    palaeorotate_point(data = dat, uncertainty = character(0)),
     error = TRUE
   )
-  expect_snapshot(palaeorotate(data = dat, uncertainty = 1), error = TRUE)
+  expect_snapshot(palaeorotate_point(data = dat, uncertainty = 1), error = TRUE)
 })
 
 test_that("arg 'round' works", {
@@ -396,15 +417,22 @@ test_that("arg 'round' works", {
 
   # Disabling rounding still returns palaeocoordinates for every occurrence
   vcr::use_cassette("palaeorotate-paleomap", {
-    paleomap <- palaeorotate(data = data, model = "PALEOMAP", round = NULL)
+    paleomap <- palaeorotate_point(
+      data = data,
+      model = "PALEOMAP",
+      round = NULL
+    )
   })
   expect_equal(nrow(paleomap), 3)
 
   # input checks
-  expect_snapshot(palaeorotate(data = data, round = TRUE), error = TRUE)
-  expect_snapshot(palaeorotate(data = data, round = NA), error = TRUE)
-  expect_snapshot(palaeorotate(data = data, round = numeric(0)), error = TRUE)
-  expect_snapshot(palaeorotate(data = data, round = 1:2), error = TRUE)
+  expect_snapshot(palaeorotate_point(data = data, round = TRUE), error = TRUE)
+  expect_snapshot(palaeorotate_point(data = data, round = NA), error = TRUE)
+  expect_snapshot(
+    palaeorotate_point(data = data, round = numeric(0)),
+    error = TRUE
+  )
+  expect_snapshot(palaeorotate_point(data = data, round = 1:2), error = TRUE)
 })
 
 test_that("good error message if GPlates or Zenodo are not available", {
@@ -420,12 +448,12 @@ test_that("good error message if GPlates or Zenodo are not available", {
   )
   # GPlates
   expect_snapshot(
-    palaeorotate(data = data, model = "PALEOMAP"),
+    palaeorotate_point(data = data, model = "PALEOMAP"),
     error = TRUE
   )
   # Zenodo
   expect_snapshot(
-    palaeorotate(data = data, model = "PALEOMAP", method = "grid"),
+    palaeorotate_grid(data = data, model = "PALEOMAP"),
     error = TRUE
   )
 })
