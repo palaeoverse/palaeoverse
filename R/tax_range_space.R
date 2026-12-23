@@ -384,6 +384,7 @@ check_tax_range_space_args <- function(
   check_column_presence(data, lat)
 
   check_na(data, name)
+  check_empty_string(data, name)
   check_na(data, lat)
   check_na(data, lng)
 

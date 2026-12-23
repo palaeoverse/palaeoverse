@@ -263,3 +263,83 @@
       Error in `tax_unique()`:
       ! Column "species" must not contain punctuation.
 
+# taxonomic columns must not contain empty strings
+
+    Code
+      tax_unique(emptydf, binomial = "full_name", family = "fam")
+    Condition
+      Error in `tax_unique()`:
+      ! Column "full_name" in `data` must not have empty strings or strings with whitespace(s) only.
+
+---
+
+    Code
+      tax_unique(emptydf, name = "full_name", genus = "gen", family = "fam")
+    Condition
+      Error in `tax_unique()`:
+      ! Column "full_name" in `data` must not have empty strings or strings with whitespace(s) only.
+
+---
+
+    Code
+      tax_unique(emptydf, species = "sp", genus = "gen", family = "fam")
+    Condition
+      Error in `tax_unique()`:
+      ! Column "sp" in `data` must not have empty strings or strings with whitespace(s) only.
+
+---
+
+    Code
+      tax_unique(emptydf, species = "sp", genus = "gen", family = "fam")
+    Condition
+      Error in `tax_unique()`:
+      ! Column "gen" in `data` must not have empty strings or strings with whitespace(s) only.
+
+---
+
+    Code
+      tax_unique(emptydf, species = "sp", genus = "gen", family = "fam")
+    Condition
+      Error in `tax_unique()`:
+      ! Column "fam" in `data` must not have empty strings or strings with whitespace(s) only.
+
+---
+
+    Code
+      tax_unique(emptydf, binomial = "full_name", family = "fam")
+    Condition
+      Error in `tax_unique()`:
+      ! Column "full_name" in `data` must not have empty strings or strings with whitespace(s) only.
+
+---
+
+    Code
+      tax_unique(emptydf, name = "full_name", genus = "gen", family = "fam")
+    Condition
+      Error in `tax_unique()`:
+      ! Column "full_name" in `data` must not have empty strings or strings with whitespace(s) only.
+
+---
+
+    Code
+      tax_unique(emptydf, species = "sp", genus = "gen", family = "fam")
+    Condition
+      Error in `tax_unique()`:
+      ! Column "sp" in `data` must not have empty strings or strings with whitespace(s) only.
+
+---
+
+    Code
+      tax_unique(emptydf, species = "sp", genus = "gen", family = "fam")
+    Condition
+      Error in `tax_unique()`:
+      ! Column "gen" in `data` must not have empty strings or strings with whitespace(s) only.
+
+---
+
+    Code
+      tax_unique(emptydf, species = "sp", genus = "gen", family = "fam")
+    Condition
+      Error in `tax_unique()`:
+      ! Column "fam" in `data` must not have empty strings or strings with whitespace(s) only.
+

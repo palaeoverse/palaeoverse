@@ -154,6 +154,28 @@ test_that("argument 'name' works", {
     tax_range_space_lat(data = nadf, name = "genus"),
     error = TRUE
   )
+  emptydf <- data
+  emptydf$genus[1] <- ""
+  expect_snapshot(
+    tax_range_space(data = emptydf, name = "genus"),
+    error = TRUE
+  )
+  emptydf$genus[1] <- "    "
+  expect_snapshot(
+    tax_range_space(data = emptydf, name = "genus"),
+    error = TRUE
+  )
+  emptydf$genus <- "    a"
+  expect_equal(
+    tax_range_space(data = emptydf, name = "genus"),
+    data.frame(
+      taxon = "    a",
+      taxon_id = 1,
+      max_lat = 50,
+      min_lat = -10,
+      range_lat = 60
+    )
+  )
 })
 
 test_that("argument 'lng' works", {

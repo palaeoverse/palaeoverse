@@ -114,6 +114,14 @@
       Error in `tax_range_strat()`:
       ! Column "genus" in `data` must not have missing values.
 
+---
+
+    Code
+      tax_range_strat(emptydf)
+    Condition
+      Error in `tax_range_strat()`:
+      ! Column "genus" in `data` must not have empty strings or strings with whitespace(s) only.
+
 # argument 'level' works
 
     Code
@@ -193,6 +201,22 @@
     Condition
       Error in `tax_range_strat()`:
       ! `group` must be a single string, not the number 1.
+
+---
+
+    Code
+      tax_range_strat(emptydf, group = "class")
+    Condition
+      Error in `tax_range_strat()`:
+      ! Column "class" in `data` must not have empty strings or strings with whitespace(s) only.
+
+---
+
+    Code
+      tax_range_strat(emptydf, group = "class")
+    Condition
+      Error in `tax_range_strat()`:
+      ! Column "class" in `data` must not have empty strings or strings with whitespace(s) only.
 
 # argument 'certainty' works
 

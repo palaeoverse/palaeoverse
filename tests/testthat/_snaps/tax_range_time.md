@@ -76,6 +76,14 @@
 ---
 
     Code
+      tax_range_time(emptydf, name = "species")
+    Condition
+      Error in `tax_range_time()`:
+      ! Column "species" in `data` must not have empty strings or strings with whitespace(s) only.
+
+---
+
+    Code
       tax_range_time(data, name = c("Species", "max_ma"))
     Condition
       Error in `tax_range_time()`:
@@ -265,6 +273,22 @@
     Condition
       Error in `tax_range_time()`:
       ! `group` must be a single string, not `NA`.
+
+---
+
+    Code
+      tax_range_time(emptydf, group = "family")
+    Condition
+      Error in `tax_range_time()`:
+      ! Column "family" in `data` must not have empty strings or strings with whitespace(s) only.
+
+---
+
+    Code
+      tax_range_time(emptydf, group = "family")
+    Condition
+      Error in `tax_range_time()`:
+      ! Column "family" in `data` must not have empty strings or strings with whitespace(s) only.
 
 # argument 'sort' works
 

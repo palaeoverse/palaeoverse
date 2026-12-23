@@ -55,6 +55,31 @@ check_na <- function(data, column) {
   }
 }
 
+#' Check whether a column contains empty strings
+#'
+#' This errors if there are empty strings (`""`) or strings with whitespaces
+#' only.
+#'
+#' @param data dataframe to check
+#' @param column A single column name to check.
+#'
+#' @noRd
+check_empty_string <- function(data, column) {
+  values <- data[[column]]
+  if (!is.character(values) && !is.factor(values)) {
+    return(invisible())
+  }
+  if (
+    any(values == "", na.rm = TRUE) ||
+      any(grepl("^\\s+$", values), na.rm = TRUE)
+  ) {
+    cli::cli_abort(
+      "Column {.val {column}} in {.arg {rlang::caller_arg(data)}} must not have empty strings or strings with whitespace(s) only.",
+      call = rlang::caller_env()
+    )
+  }
+}
+
 #' Check whether a column is of a particular class
 #'
 #' This errors if the column doesn't inherit this class.

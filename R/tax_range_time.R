@@ -101,6 +101,7 @@ tax_range_time <- function(
   check_column_presence(data, max_ma)
 
   check_na(data, name)
+  check_empty_string(data, name)
   check_na(data, min_ma)
   check_na(data, max_ma)
 
@@ -110,6 +111,7 @@ tax_range_time <- function(
 
   if (!is.null(group)) {
     check_column_presence(data, group)
+    check_empty_string(data, group)
   }
 
   if (lifecycle::is_present(by)) {

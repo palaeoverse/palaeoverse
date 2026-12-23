@@ -150,15 +150,19 @@ tax_unique <- function(
 
   if (!is.null(binomial)) {
     check_column_presence(data, binomial)
+    check_empty_string(data, binomial)
   }
   if (!is.null(species)) {
     check_column_presence(data, species)
+    check_empty_string(data, species)
   }
   if (!is.null(genus)) {
     check_column_presence(data, genus)
+    check_empty_string(data, genus)
   }
   if (!is.null(name)) {
     check_column_presence(data, name)
+    check_empty_string(data, name)
   }
 
   higher_args <- list(...)
@@ -174,6 +178,7 @@ tax_unique <- function(
     col_name <- higher_args[[level_label]]
     rlang::check_string(col_name, arg = level_label)
     check_column_presence(data, col_name)
+    check_empty_string(data, col_name)
     #Substitute labels used in PBDB downloads
     data[[col_name]] <-
       gsub(
@@ -255,7 +260,7 @@ tax_unique <- function(
 
   #Change underscores in binomials to spaces
   if (!is.null(binomial)) {
-    occurrences$binomial <- gsub("_", " ", data$binomial)
+    occurrences$binomial <- gsub("_", " ", occurrences$binomial)
   }
   if (!is.null(name)) {
     occurrences$name <- gsub("_", " ", occurrences$name)
