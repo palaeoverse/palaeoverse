@@ -114,7 +114,6 @@ tax_certainty <- function(
   }
   rlang::check_bool(append)
 
-  # If `append = FALSE`, existing columns are dropped rather than overwritten.
   if (append) {
     inform_overwritten_columns(data, "certainty")
   }
