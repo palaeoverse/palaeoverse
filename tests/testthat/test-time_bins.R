@@ -570,3 +570,18 @@ test_that("good error message if Macrostrat is down", {
     error = TRUE
   )
 })
+
+test_that("grouping intervals works if 'scale' is a tibble", {
+  skip_if_not_installed("tibble")
+  scale <- data.frame(
+    interval_name = c("a", "b", "c", "d"),
+    max_ma = c(40, 30, 20, 10),
+    min_ma = c(30, 20, 10, 0)
+  )
+  out <- suppressMessages(time_bins(scale = scale, n_bins = 2))
+  out_tbl <- suppressMessages(
+    time_bins(scale = tibble::as_tibble(scale), n_bins = 2)
+  )
+  expect_equal(out_tbl$intervals, c("a, b", "c, d"))
+  expect_equal(out_tbl, out)
+})

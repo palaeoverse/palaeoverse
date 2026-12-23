@@ -488,3 +488,30 @@ test_that("bin_time() is deprecated but still works", {
   test_data[["max_ma"]] <- test_data[["max_ma"]] + 1000
   expect_snapshot(bin_time(data = test_data, bins = test_bins), error = TRUE)
 })
+
+test_that("bin_time_*() give the same results with data.frames and tibbles", {
+  skip_if_not_installed("tibble")
+
+  # The first occurrence mostly overlaps with the second bin.
+  dat <- data.frame(min_ma = c(8, 21, 2), max_ma = c(19, 29, 28))
+  bins <- data.frame(
+    bin = 1:3,
+    min_ma = c(0, 10, 20),
+    max_ma = c(10, 20, 30)
+  )
+  dat_tbl <- tibble::as_tibble(dat)
+  bins_tbl <- tibble::as_tibble(bins)
+
+  majority <- bin_time_majority(dat, bins = bins)
+  expect_equal(majority$bin_assignment, c(2, 3, 2))
+  expect_equal(majority$overlap_percentage[1], 81.82, tolerance = 1e-3)
+
+  for (fun in list(bin_time_mid, bin_time_majority, bin_time_all)) {
+    expected <- fun(dat, bins = bins)
+    expect_equal(fun(dat, bins = bins_tbl), expected)
+    expect_equal(
+      as.data.frame(fun(dat_tbl, bins = bins_tbl)),
+      expected
+    )
+  }
+})
