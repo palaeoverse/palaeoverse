@@ -80,6 +80,10 @@ test_that("tax_range_space_occ() works", {
       spacing = 103.595444
     )
   )
+  expect_snapshot(tax_range_space_occ(data = data.frame()), error = TRUE)
+  expect_snapshot(tax_range_space_occ(data = data.frame(x = 1)), error = TRUE)
+  expect_snapshot(tax_range_space_occ(data = NA), error = TRUE)
+  expect_snapshot(tax_range_space_occ(data = "a"), error = TRUE)
 })
 
 test_that("piping and not piping the first argument give the same result", {

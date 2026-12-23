@@ -4,6 +4,14 @@
       tax_range_space_lat(data = data.frame())
     Condition
       Error in `tax_range_space_lat()`:
+      ! `data` must have at least one row.
+
+---
+
+    Code
+      tax_range_space_lat(data = data.frame(x = 1))
+    Condition
+      Error in `tax_range_space_lat()`:
       ! Column "genus" not found in `data`.
 
 ---
@@ -20,6 +28,102 @@
       tax_range_space_lat(data = "a")
     Condition
       Error in `tax_range_space_lat()`:
+      ! `data` must be of class <data.frame>, not the string "a".
+
+# tax_range_space_con() works
+
+    Code
+      tax_range_space_con(data = data.frame())
+    Condition
+      Error in `tax_range_space_con()`:
+      ! `data` must have at least one row.
+
+---
+
+    Code
+      tax_range_space_con(data = data.frame(x = 1))
+    Condition
+      Error in `tax_range_space_con()`:
+      ! Column "genus" not found in `data`.
+
+---
+
+    Code
+      tax_range_space_con(data = NA)
+    Condition
+      Error in `tax_range_space_con()`:
+      ! `data` must be of class <data.frame>, not `NA`.
+
+---
+
+    Code
+      tax_range_space_con(data = "a")
+    Condition
+      Error in `tax_range_space_con()`:
+      ! `data` must be of class <data.frame>, not the string "a".
+
+# tax_range_space_gcd() works
+
+    Code
+      tax_range_space_gcd(data = data.frame())
+    Condition
+      Error in `tax_range_space_gcd()`:
+      ! `data` must have at least one row.
+
+---
+
+    Code
+      tax_range_space_gcd(data = data.frame(x = 1))
+    Condition
+      Error in `tax_range_space_gcd()`:
+      ! Column "genus" not found in `data`.
+
+---
+
+    Code
+      tax_range_space_gcd(data = NA)
+    Condition
+      Error in `tax_range_space_gcd()`:
+      ! `data` must be of class <data.frame>, not `NA`.
+
+---
+
+    Code
+      tax_range_space_gcd(data = "a")
+    Condition
+      Error in `tax_range_space_gcd()`:
+      ! `data` must be of class <data.frame>, not the string "a".
+
+# tax_range_space_occ() works
+
+    Code
+      tax_range_space_occ(data = data.frame())
+    Condition
+      Error in `tax_range_space_occ()`:
+      ! `data` must have at least one row.
+
+---
+
+    Code
+      tax_range_space_occ(data = data.frame(x = 1))
+    Condition
+      Error in `tax_range_space_occ()`:
+      ! Column "genus" not found in `data`.
+
+---
+
+    Code
+      tax_range_space_occ(data = NA)
+    Condition
+      Error in `tax_range_space_occ()`:
+      ! `data` must be of class <data.frame>, not `NA`.
+
+---
+
+    Code
+      tax_range_space_occ(data = "a")
+    Condition
+      Error in `tax_range_space_occ()`:
       ! `data` must be of class <data.frame>, not the string "a".
 
 # tax_range_space_*() functions error with unnamed args
