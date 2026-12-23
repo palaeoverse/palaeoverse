@@ -244,21 +244,33 @@ test_that("wrong input for data", {
   expect_snapshot(bin_time_mid(data = c(50, 20, 10)), error = TRUE)
   expect_snapshot(bin_time_mid(bins = c(50, 20, 10)), error = TRUE)
   expect_snapshot(
-    bin_time_mid(data = data.frame(), bins = c(50, 20, 10)),
+    bin_time_mid(data = data.frame(), bins = time_bins()),
     error = TRUE
   )
   expect_snapshot(
-    bin_time_mid(data = data.frame(), bins = data.frame()),
+    bin_time_mid(data = data.frame(x = 1), bins = c(50, 20, 10)),
+    error = TRUE
+  )
+  expect_snapshot(
+    bin_time_mid(data = data.frame(x = 1), bins = data.frame()),
+    error = TRUE
+  )
+  expect_snapshot(
+    bin_time_mid(data = data.frame(x = 1), bins = data.frame(x = 1)),
     error = TRUE
   )
   expect_snapshot(
     bin_time_mid(data = test_data, bins = data.frame()),
     error = TRUE
   )
+  expect_snapshot(
+    bin_time_mid(data = test_data, bins = data.frame(x = 1)),
+    error = TRUE
+  )
 
   # dataframe that doesn't have the expected columns
   expect_snapshot(
-    bin_time_mid(bins = mtcars, data = c(50, 20, 10)),
+    bin_time_mid(bins = mtcars, data = data.frame(x = 1)),
     error = TRUE
   )
 

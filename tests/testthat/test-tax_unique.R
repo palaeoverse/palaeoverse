@@ -65,6 +65,7 @@ test_that("basic behaviour works", {
 
   # input checks
   expect_snapshot(tax_unique(data.frame()), error = TRUE)
+  expect_snapshot(tax_unique(data.frame(x = 1)), error = TRUE)
   expect_snapshot(tax_unique(100), error = TRUE)
   expect_snapshot(tax_unique(NA), error = TRUE)
   skip_if(getRversion() < "4.3.0")

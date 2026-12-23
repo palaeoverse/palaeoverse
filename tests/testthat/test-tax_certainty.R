@@ -29,6 +29,10 @@ test_that("tax_certainty() basic behavior", {
     tax_certainty(data = data.frame(), name = "identified_name"),
     error = TRUE
   )
+  expect_snapshot(
+    tax_certainty(data = data.frame(x = 1), name = "identified_name"),
+    error = TRUE
+  )
 })
 
 test_that("tax_certainty() handles single-row and zero-row data frames", {
@@ -45,9 +49,9 @@ test_that("tax_certainty() handles single-row and zero-row data frames", {
   )
 
   zero_rows <- data.frame(identified_name = character())
-  expect_equal(
+  expect_snapshot(
     tax_certainty(data = zero_rows, name = "identified_name"),
-    data.frame(identified_name = character(), certainty = numeric())
+    error = TRUE
   )
 })
 

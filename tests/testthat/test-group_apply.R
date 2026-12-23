@@ -43,6 +43,10 @@ test_that("error handling for argument 'data'", {
     group_apply(data = data.frame(), group = "cc", fun = nrow),
     error = TRUE
   )
+  expect_snapshot(
+    group_apply(data = data.frame(x = 1), group = "cc", fun = nrow),
+    error = TRUE
+  )
 })
 
 test_that("piping and not piping the first argument give the same result", {
