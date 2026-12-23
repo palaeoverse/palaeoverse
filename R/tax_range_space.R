@@ -266,8 +266,8 @@ tax_range_space_gcd <- function(
     vals <- geosphere::distm(
       x = data[rows, c(lng, lat), drop = FALSE],
       fun = geosphere::distHaversine
-    ) /
-      10^3
+    )
+    vals <- vals / 10^3
     gcd <- max(vals)
     # Rows of the two points with max GCD
     loc <- which(vals == gcd, arr.ind = TRUE)
@@ -276,8 +276,6 @@ tax_range_space_gcd <- function(
   pair_rows <- unlist(lapply(max_dist, `[[`, "rows"))
   gcd <- vapply(max_dist, `[[`, numeric(1), "gcd")
 
-  # Build the output once, rather than appending to it for each taxon. There
-  # are two rows per taxon, one for each of the two most distant points.
   gcd_df <- cbind.data.frame(
     taxon = rep(unique_taxa, each = 2),
     taxon_id = rep(seq_along(unique_taxa), each = 2),
@@ -285,10 +283,8 @@ tax_range_space_gcd <- function(
     gcd = rep(unname(gcd), each = 2)
   )
 
-  # Remove row names
   row.names(gcd_df) <- NULL
 
-  # Round off values
   gcd_df[, c(lng, lat, "gcd")] <- round(
     x = gcd_df[, c(lng, lat, "gcd")],
     digits = 3
