@@ -508,3 +508,24 @@ test_that("taxonomic columns must not contain punctuation", {
     error = TRUE
   )
 })
+
+test_that("tax_unique() informs about overwritten columns", {
+  data <- data.frame(
+    genus = c("Tyrannosaurus", "Spinosaurus"),
+    family = c("Tyrannosauridae", "Spinosauridae"),
+    unique_name = "a"
+  )
+  run <- function(append) {
+    tax_unique(
+      data,
+      genus = "genus",
+      family = "family",
+      resolution = "genus",
+      append = append
+    )
+  }
+
+  expect_snapshot(out <- run(append = TRUE))
+  expect_equal(out$unique_name, c("Tyrannosaurus sp.", "Spinosaurus sp."))
+  expect_no_message(run(append = FALSE))
+})

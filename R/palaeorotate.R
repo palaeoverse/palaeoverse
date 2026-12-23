@@ -238,6 +238,8 @@ palaeorotate_grid <- function(
     round
   )
 
+  inform_palaeorotate_columns(data, model, "rot_age")
+
   # This is used in error messages to report in which function call the error occurred. We save it
   # here so that we don't need to use e.g. `rlang::caller_env(4)` when running `cli::cli_abort()`
   # in `tryCatch()`.
@@ -388,6 +390,9 @@ palaeorotate_point <- function(
     uncertainty,
     round
   )
+
+  # `match` is a temporary column but it still replaces an existing one.
+  inform_palaeorotate_columns(data, model, "match")
 
   # This is used in error messages to report in which function call the error occurred. We save it
   # here so that we don't need to use e.g. `rlang::caller_env(4)` when running `cli::cli_abort()`
@@ -620,6 +625,16 @@ check_palaeorotate_args <- function(
   }
 
   model
+}
+
+# `method_col` is the column that is specific to the grid or point method.
+inform_palaeorotate_columns <- function(data, model, method_col) {
+  if (length(model) == 1) {
+    new_cols <- c("rot_model", "p_lng", "p_lat")
+  } else {
+    new_cols <- c(paste0("p_lng_", model), paste0("p_lat_", model))
+  }
+  inform_overwritten_columns(data, c(new_cols, method_col))
 }
 
 # Uncertainty is only computed when more than one model is requested.

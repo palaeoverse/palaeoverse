@@ -284,3 +284,58 @@
       ! Zenodo is not available.
       i Either the website is down or you are not connected to the internet.
 
+# palaeorotate_*() functions inform about overwritten columns
+
+    Code
+      palaeorotate_point(data)
+    Message
+      Overwriting columns "p_lng" and "match".
+    Condition
+      Error in `palaeorotate_point()`:
+      ! GPlates Web Service is not available.
+      i Either the website is down or you are not connected to the internet.
+
+---
+
+    Code
+      palaeorotate_grid(data)
+    Message
+      Overwriting columns "p_lng" and "rot_age".
+    Condition
+      Error in `palaeorotate_grid()`:
+      ! Zenodo is not available.
+      i Either the website is down or you are not connected to the internet.
+
+---
+
+    Code
+      palaeorotate_point(data, model = c("PALEOMAP", "GOLONKA"))
+    Message
+      Overwriting columns "p_lat_GOLONKA" and "match".
+    Condition
+      Error in `palaeorotate_point()`:
+      ! GPlates Web Service is not available.
+      i Either the website is down or you are not connected to the internet.
+
+---
+
+    Code
+      suppressWarnings(palaeorotate(data))
+    Message
+      Overwriting columns "p_lng" and "match".
+    Condition
+      Error in `palaeorotate_point()`:
+      ! GPlates Web Service is not available.
+      i Either the website is down or you are not connected to the internet.
+
+---
+
+    Code
+      suppressWarnings(palaeorotate(data, method = "grid"))
+    Message
+      Overwriting columns "p_lng" and "rot_age".
+    Condition
+      Error in `palaeorotate_grid()`:
+      ! Zenodo is not available.
+      i Either the website is down or you are not connected to the internet.
+

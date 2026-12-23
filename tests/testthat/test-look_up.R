@@ -490,3 +490,38 @@ test_that("'early_interval' and 'late_interval' can point to the same column", {
     )
   )
 })
+
+test_that("look_up() informs about overwritten columns", {
+  data <- data.frame(
+    early_interval = "Induan",
+    late_interval = "Olenekian",
+    early_stage = "a",
+    interval_mid_ma = 1
+  )
+
+  expect_snapshot(out <- look_up(data))
+  expect_equal(out$early_stage, "Induan")
+  expect_no_message(look_up(data[c("early_interval", "late_interval")]))
+
+  # Ages are not added if they are neither in `int_key` nor taken from GTS
+  int_key <- data.frame(
+    interval_name = c("Induan", "Olenekian"),
+    early_stage = c("Induan", "Olenekian"),
+    late_stage = c("Induan", "Olenekian")
+  )
+  expect_snapshot(
+    out <- look_up(data, int_key = int_key, assign_with_GTS = FALSE)
+  )
+  expect_equal(out$interval_mid_ma, 1)
+
+  # The midpoint is recomputed if the input data already has both ages
+  data$interval_max_ma <- 10
+  data$interval_min_ma <- 0
+  expect_snapshot(
+    out <- look_up(data, int_key = int_key, assign_with_GTS = FALSE)
+  )
+  expect_equal(out$interval_mid_ma, 5)
+
+  # Data isn't returned so nothing is overwritten
+  expect_snapshot(look_up(data, return_unassigned = TRUE))
+})

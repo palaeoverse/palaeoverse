@@ -225,3 +225,31 @@
       Error in `look_up()`:
       ! `assign_with_GTS` must be "GTS2020" or "GTS2012" when `int_key = FALSE`.
 
+# look_up() informs about overwritten columns
+
+    Code
+      out <- look_up(data)
+    Message
+      Overwriting columns "early_stage" and "interval_mid_ma".
+
+---
+
+    Code
+      out <- look_up(data, int_key = int_key, assign_with_GTS = FALSE)
+    Message
+      Overwriting column "early_stage".
+
+---
+
+    Code
+      out <- look_up(data, int_key = int_key, assign_with_GTS = FALSE)
+    Message
+      Overwriting columns "early_stage" and "interval_mid_ma".
+
+---
+
+    Code
+      look_up(data, return_unassigned = TRUE)
+    Message
+      All intervals have been assigned.
+

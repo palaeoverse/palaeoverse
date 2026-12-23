@@ -457,3 +457,31 @@ test_that("good error message if GPlates or Zenodo are not available", {
     error = TRUE
   )
 })
+
+test_that("palaeorotate_*() functions inform about overwritten columns", {
+  # Stop before any download, the message is shown before that.
+  local_mocked_bindings(nslookup = function(...) stop("offline"))
+  data <- data.frame(
+    lng = 2,
+    lat = 46,
+    age = 88,
+    p_lng = 1,
+    p_lat_GOLONKA = 1,
+    rot_age = 1,
+    match = 1
+  )
+
+  expect_snapshot(palaeorotate_point(data), error = TRUE)
+  expect_snapshot(palaeorotate_grid(data), error = TRUE)
+  expect_snapshot(
+    palaeorotate_point(data, model = c("PALEOMAP", "GOLONKA")),
+    error = TRUE
+  )
+
+  # The message is shown only once with the deprecated function
+  expect_snapshot(suppressWarnings(palaeorotate(data)), error = TRUE)
+  expect_snapshot(
+    suppressWarnings(palaeorotate(data, method = "grid")),
+    error = TRUE
+  )
+})

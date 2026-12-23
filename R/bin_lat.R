@@ -54,6 +54,10 @@ bin_lat <- function(data, bins, lat = "lat", boundary = FALSE) {
   check_range(data, lat, -90, 90)
 
   #=== Set up ===
+  inform_overwritten_columns(
+    data,
+    c("lat_bin", "lat_max", "lat_mid", "lat_min")
+  )
   # Add mid bin
   bins$mid <- (bins$max + bins$min) / 2
   data$lat_bin <- NA

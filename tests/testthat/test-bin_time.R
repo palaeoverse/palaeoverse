@@ -488,3 +488,33 @@ test_that("bin_time() is deprecated but still works", {
   test_data[["max_ma"]] <- test_data[["max_ma"]] + 1000
   expect_snapshot(bin_time(data = test_data, bins = test_bins), error = TRUE)
 })
+
+test_that("bin_time_*() functions inform about overwritten columns", {
+  data <- data.frame(min_ma = 2, max_ma = 8)
+
+  # All columns added by the first call are overwritten by the second one.
+  expect_no_message(out <- bin_time_mid(data = data, bins = test_bins))
+  expect_snapshot(x <- bin_time_mid(data = out, bins = test_bins))
+
+  expect_no_message(out <- bin_time_majority(data = data, bins = test_bins))
+  expect_snapshot(x <- bin_time_majority(data = out, bins = test_bins))
+
+  expect_no_message(out <- bin_time_all(data = data, bins = test_bins))
+  expect_snapshot(x <- bin_time_all(data = out, bins = test_bins))
+
+  expect_no_message(
+    out <- bin_time_random(data = data, bins = test_bins, reps = 2)
+  )
+  expect_snapshot(x <- bin_time_random(data = out, bins = test_bins, reps = 2))
+
+  expect_no_message(
+    out <- bin_time_point(data = data, bins = test_bins, reps = 2)
+  )
+  expect_snapshot(x <- bin_time_point(data = out, bins = test_bins, reps = 2))
+
+  # The deprecated function only informs once.
+  data$id <- "a"
+  expect_snapshot(
+    x <- suppressWarnings(bin_time(data = data, bins = test_bins))
+  )
+})

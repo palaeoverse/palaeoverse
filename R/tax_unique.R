@@ -419,6 +419,7 @@ tax_unique <- function(
 
   if (append) {
     # Convert back to original dataframe
+    inform_overwritten_columns(data, "unique_name")
     data$unique_name <- NA
     for (i in seq_len(nrow(to_retain))) {
       data$unique_name[to_retain$rows[[i]]] <- to_retain$unique_name[i]

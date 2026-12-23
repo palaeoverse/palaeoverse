@@ -348,3 +348,10 @@
       Error in `tax_expand_time()`:
       ! `ext_orig` must be `TRUE` or `FALSE`, not `NA`.
 
+# tax_expand_time() informs about overwritten columns
+
+    Code
+      out <- tax_expand_time(data)
+    Message
+      Overwriting column "ext".
+

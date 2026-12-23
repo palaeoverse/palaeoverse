@@ -114,6 +114,10 @@ tax_certainty <- function(
   }
   rlang::check_bool(append)
 
+  if (append) {
+    inform_overwritten_columns(data, "certainty")
+  }
+
   # Create temporary data column to not replace original values
   data$certainty <- data[[name]]
   # Replace empty rows with NA

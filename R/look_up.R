@@ -185,6 +185,24 @@ look_up <- function(
     )
   }
 
+  # `return_unassigned = TRUE` doesn't return the data, so nothing is overwritten.
+  if (!return_unassigned) {
+    new_cols <- c("early_stage", "late_stage")
+    if ("max_ma" %in% colnames(int_key) || is.character(assign_with_GTS)) {
+      new_cols <- c(new_cols, "interval_max_ma")
+    }
+    if ("min_ma" %in% colnames(int_key) || is.character(assign_with_GTS)) {
+      new_cols <- c(new_cols, "interval_min_ma")
+    }
+    # The midpoint is computed as soon as both columns exist, even if one of them
+    # comes from the input data.
+    age_cols <- c("interval_max_ma", "interval_min_ma")
+    if (all(age_cols %in% c(colnames(data), new_cols))) {
+      new_cols <- c(new_cols, "interval_mid_ma")
+    }
+    inform_overwritten_columns(data, new_cols)
+  }
+
   # add columns to output data frame
   data$early_stage <- rep(NA_character_, nrow(data))
   data$late_stage <- rep(NA_character_, nrow(data))

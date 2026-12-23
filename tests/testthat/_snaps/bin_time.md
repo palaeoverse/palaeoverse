@@ -238,3 +238,45 @@
       Error in `bin_time()`:
       ! Maximum age of occurrence data (1050) surpasses maximum age of bins (50).
 
+# bin_time_*() functions inform about overwritten columns
+
+    Code
+      x <- bin_time_mid(data = out, bins = test_bins)
+    Message
+      Overwriting columns "id", "n_bins", "bin_assignment", and "bin_midpoint".
+
+---
+
+    Code
+      x <- bin_time_majority(data = out, bins = test_bins)
+    Message
+      Overwriting columns "id", "n_bins", "bin_assignment", "bin_midpoint", and "overlap_percentage".
+
+---
+
+    Code
+      x <- bin_time_all(data = out, bins = test_bins)
+    Message
+      Overwriting columns "id", "n_bins", "bin_assignment", and "bin_midpoint".
+
+---
+
+    Code
+      x <- bin_time_random(data = out, bins = test_bins, reps = 2)
+    Message
+      Overwriting columns "id", "n_bins", "rep", "bin_assignment", and "bin_midpoint".
+
+---
+
+    Code
+      x <- bin_time_point(data = out, bins = test_bins, reps = 2)
+    Message
+      Overwriting columns "id", "n_bins", "rep", "bin_assignment", and "point_estimates".
+
+---
+
+    Code
+      x <- suppressWarnings(bin_time(data = data, bins = test_bins))
+    Message
+      Overwriting column "id".
+
