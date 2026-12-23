@@ -26,6 +26,7 @@ test_that("tax_range_space_lat() works", {
 
   # input checks
   expect_snapshot(tax_range_space_lat(data = data.frame()), error = TRUE)
+  expect_snapshot(tax_range_space_lat(data = data.frame(x = 1)), error = TRUE)
   expect_snapshot(tax_range_space_lat(data = NA), error = TRUE)
   expect_snapshot(tax_range_space_lat(data = "a"), error = TRUE)
 })
@@ -45,6 +46,12 @@ test_that("tax_range_space_con() works", {
       row.names = c(1L, 5L, 7L)
     )
   )
+
+  # input checks
+  expect_snapshot(tax_range_space_con(data = data.frame()), error = TRUE)
+  expect_snapshot(tax_range_space_con(data = data.frame(x = 1)), error = TRUE)
+  expect_snapshot(tax_range_space_con(data = NA), error = TRUE)
+  expect_snapshot(tax_range_space_con(data = "a"), error = TRUE)
 })
 
 test_that("tax_range_space_gcd() works", {
@@ -62,6 +69,12 @@ test_that("tax_range_space_gcd() works", {
       row.names = c(1L, 3L, 5L)
     )
   )
+
+  # input checks
+  expect_snapshot(tax_range_space_gcd(data = data.frame()), error = TRUE)
+  expect_snapshot(tax_range_space_gcd(data = data.frame(x = 1)), error = TRUE)
+  expect_snapshot(tax_range_space_gcd(data = NA), error = TRUE)
+  expect_snapshot(tax_range_space_gcd(data = "a"), error = TRUE)
 })
 
 test_that("tax_range_space_occ() works", {
