@@ -250,8 +250,8 @@ bin_time_majority <- function(
     percentage <- vector()
     for (j in seq_len(nrow(tmpbin))) {
       percentage[j] <- (length(which(
-        occ_seq >= tmpbin[j, min_ma] &
-          occ_seq <= tmpbin[j, max_ma]
+        occ_seq >= tmpbin[[min_ma]][j] &
+          occ_seq <= tmpbin[[max_ma]][j]
       )) /
         10000) *
         100

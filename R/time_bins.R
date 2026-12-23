@@ -452,17 +452,17 @@ time_bins <- function(
     # Iterate over bins
     for (i in seq_along(bins)) {
       bin_intervals <- bins[[i]]
-      bin_max_ma <- max(df[bin_intervals, "max_ma"])
-      bin_min_ma <- min(df[bin_intervals, "min_ma"])
+      bin_max_ma <- max(df[["max_ma"]][bin_intervals])
+      bin_min_ma <- min(df[["min_ma"]][bin_intervals])
       # Collect data for each bin in a list
       bin_data_list[[i]] <- data.frame(
         bin = as.integer(i),
         max_ma = as.numeric(bin_max_ma),
         mid_ma = as.numeric((bin_min_ma + bin_max_ma) / 2),
         min_ma = as.numeric(bin_min_ma),
-        duration_myr = as.numeric(sum(df[bin_intervals, "duration_myr"])),
+        duration_myr = as.numeric(sum(df[["duration_myr"]][bin_intervals])),
         grouping_rank = rank,
-        intervals = toString(df[bin_intervals, "interval_name"]),
+        intervals = toString(df[["interval_name"]][bin_intervals]),
         stringsAsFactors = FALSE
       )
     }

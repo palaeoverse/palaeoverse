@@ -550,8 +550,7 @@ palaeorotate_point <- function(
     data[, colnames(x)] <- x[mch, ]
   }
 
-  # Drop match column
-  data <- data[, -which(colnames(data) == "match"), drop = TRUE]
+  data <- data[, -which(colnames(data) == "match"), drop = FALSE]
 
   data <- add_palaeorotate_uncertainty(data, model, uncertainty, round)
   warn_missing_palaeocoordinates(data, model)
@@ -628,8 +627,8 @@ add_palaeorotate_uncertainty <- function(data, model, uncertainty, round) {
     # Calculate uncertainty (range)
     lng_nme <- paste0("p_lng_", model)
     lat_nme <- paste0("p_lat_", model)
-    uncertain_lng <- data[, lng_nme, drop = TRUE]
-    uncertain_lat <- data[, lat_nme, drop = TRUE]
+    uncertain_lng <- data[, lng_nme, drop = FALSE]
+    uncertain_lat <- data[, lat_nme, drop = FALSE]
 
     # Calculate palaeolatitudinal range
     range_p_lat <- vector("numeric")
